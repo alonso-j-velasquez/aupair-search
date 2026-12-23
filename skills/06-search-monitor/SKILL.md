@@ -19,27 +19,28 @@ If those capabilities are missing, do not offer this. Skip silently.
 ## Inputs
 
 - Saved searches (Cultural Care: named saved searches)
-- Tracker `au_pair_id` list
+- Tracker rows, keyed by `original_profile_link` or `(first_name, last_name, country)`
 - Rubric and threshold
 - Adapter navigation notes
 
 ## Outputs
 
 - Short digest of candidates that are newly added, newly active, or newly have high chat availability, **and** score at or above the threshold
-- New rows with stage `New` if parents agree
+- New 8-column tracker rows if parents agree
 
 ## Common rules
 
 - Read `family_rubric.md` and the current tracker before acting.
 - Use the agency adapter for navigation.
-- Every candidate is keyed by `(agency, au_pair_id)`.
+- Dedupe by `original_profile_link`, or by `(first_name, last_name, country)` when no link is available.
 - Never invent facts.
 - Default alert score threshold: **70** (`alert_score_threshold` in the rubric).
 - Default check frequency: **twice daily**. Keep checks infrequent and respect agency site load.
+- New rows use only: `first_name,last_name,age,country,original_profile_link,earliest_target_date,latest_target_date,notes`. Put a short score summary in `notes`.
 
 ## Workflow
 
-1. Diff results against existing `(agency, au_pair_id)` in the tracker.
+1. Diff results against existing tracker rows by `original_profile_link`, or by `(first_name, last_name, country)` when a card has no profile link.
 2. Surface only **newly added**, **newly active**, or **newly high "Most available chats"** candidates above the score threshold.
 3. Read-only on the agency site: never hide candidates, favorite, message, or change saved searches.
 4. **Card-first scoring:** on Cultural Care, opening a profile marks it viewed (`matching/viewed`). Score from list cards first.

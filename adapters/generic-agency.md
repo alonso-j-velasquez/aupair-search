@@ -2,49 +2,46 @@
 
 Fallback for any agency other than Cultural Care.
 
-Agency label for the tracker: use the agency's public name, or `Other` if the family prefers.
-
 ## Defaults
 
 - Intake: **Path B** (paste, screenshots, or print-to-PDF) unless the agent has a browser the family can sign into **and** the family asks you to open the site.
 - Never store credentials. Never ask for a password during install or scoring.
 - Stay read-only on any agency site unless the parent approves a specific action.
+- The tracker is a lean 8-column shortlist. Full profile details stay on the agency profile linked by `original_profile_link`.
 
 ## Candidate identity
 
-1. Ask the family for the candidate ID as the agency shows it. Keep leading zeros.
-2. If no ID exists, do not guess. Ask, or use `UNKNOWN-<n>` only with parent consent, and note it.
-3. Key remains `(agency, au_pair_id)`.
-4. The same person on two agencies is two rows. Mention the possible duplicate in chat.
+1. Capture `original_profile_link` when the agency shows a profile URL.
+2. If no link is available, identify the candidate by `(first_name, last_name, country)`. Leave `last_name` blank if the agency hides last names.
+3. If neither a link nor enough name/country identity is available, ask the family. Do not guess.
+4. Dedupe rules live in `skills/03-pipeline-crm/SKILL.md`.
 
 ## Field mapping
 
-Map whatever fields exist to the 34-column schema in `skills/03-pipeline-crm/SKILL.md`.
+Map whatever fields exist to the 8-column schema in `skills/03-pipeline-crm/SKILL.md`:
+
+`first_name,last_name,age,country,original_profile_link,earliest_target_date,latest_target_date,notes`
 
 Typical mappings:
 
 | If the profile shows | Tracker column |
 | --- | --- |
-| Candidate ID | `au_pair_id` |
 | First name | `first_name` |
+| Last name | `last_name` (blank if hidden) |
 | Age | `age` |
-| Country of origin | `home_country` |
-| Current location | `current_location` |
-| Arrival window | `earliest_arrival`, `latest_arrival` |
-| English / language notes | `english_level`, `other_languages` |
-| Driving | `driving_experience`, `driving_frequency`, `licensed_since` |
-| Ages they will care for | `comfortable_ages` |
-| Swimming | `swimming` |
-| Lived away from home | `lived_away_from_home` |
-| References | `references_summary` |
+| Country of origin | `country` |
+| Profile URL | `original_profile_link` |
+| Earliest arrival / match date | `earliest_target_date` |
+| Latest arrival / match date | `latest_target_date` |
+| Anything else the family wants to keep | `notes` |
 
-Mark missing fields `Unknown`. Leave not-applicable fields blank.
+Use driving, languages, swimming, references, and other profile facts for scoring in chat. Do not add extra tracker columns. Mark missing tracker fields `Unknown`. Leave not-applicable fields blank.
 
 ## Path B intake
 
 Ask for the profile in sections, a few pastes or screenshots at a time:
 
-1. ID and basic facts
+1. Name, age, country, dates, and the profile link if they can copy it
 2. Bio / about
 3. Childcare experience
 4. Motivation / why au pair
@@ -52,7 +49,7 @@ Ask for the profile in sections, a few pastes or screenshots at a time:
 6. Personality or agency assessment, if any
 7. References
 
-Score when the family says **"done"**. Put verbatim quotes in `evidence_quotes`. Never invent missing sections.
+Score when the family says **"done"**. Show verbatim quotes in chat. Put a short score summary in `notes`. Never invent missing sections.
 
 ## Path A (only if the family asks and a browser is available)
 
@@ -65,4 +62,5 @@ Score when the family says **"done"**. Put verbatim quotes in `evidence_quotes`.
 
 - Draft messages for the parent to send.
 - Track follow-ups from what the family reports if you cannot read the agency chat.
+- If a reminder should persist, append it to `notes` and preserve family-written notes.
 - If the agency uses a response-time cutoff, warn before it using the rubric's `followup_warning_hours` (default 36).

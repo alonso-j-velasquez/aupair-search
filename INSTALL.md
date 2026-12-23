@@ -48,7 +48,7 @@ Graceful degradation (from the spec):
 
 | Capability | A. Full agent | B. Files only | C. Free web chat |
 | --- | --- | --- | --- |
-| Install | Copy skills into skill store | Keep files in working folder; read per task | User uploads/pastes `bundles/web-chat-starter-prompt.md` |
+| Install | Register or copy skills into the skill store; keep `adapters/` and `templates/` in a working folder | Keep files in working folder; read per task | User uploads/pastes `bundles/web-chat-starter-prompt.md` |
 | Persistence | Skill store + tracker file | Tracker file | Project/Gem instructions + tracker the user re-uploads or links |
 | Candidate intake | Path A: browser, user signs in | Path B: paste / screenshots / print-to-PDF | Path B |
 | Tracker write | Write CSV, or edit Sheet if a connector exists | Write CSV | Print new/updated CSV rows for the user to paste; or edit Sheet if connected |
@@ -61,8 +61,12 @@ Graceful degradation (from the spec):
 
 Examples: Grok Bot, Claude Code, Cursor, and similar agents that persist skills.
 
-1. For each object in `manifest.json` → `skills`, copy `skills/<id>/SKILL.md` into the agent's skill location, keeping the folder name `<id>`.
-2. Copy `adapters/`, `templates/`, and `bundles/` beside the skills (or into the working folder the skills will read).
+Some agents keep skills as folders. Others keep a **tool-based skill store** and expect skills to be registered through that skill tool. Folder copy alone is not enough on those agents.
+
+1. For each object in `manifest.json` → `skills`:
+   - If the agent uses a folder-based skill store, copy `skills/<id>/SKILL.md` into the agent's skill location, keeping the folder name `<id>`.
+   - If the agent uses a tool-based skill store, register each skill through that skill tool.
+2. Keep `adapters/` and `templates/` in a working folder the skills will read. Copy `bundles/` there as well when useful.
 3. Record the installed catalog version (`manifest.json` → `version`) in the skill store or working folder.
 4. Keep `templates/aupair_pipeline_template.csv` available for onboarding.
 5. Do not create a live `aupair_pipeline.csv` or `family_rubric.md` until onboarding asks for them.
