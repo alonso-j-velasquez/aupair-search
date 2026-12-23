@@ -1,0 +1,13 @@
+# Personal Cursor rules, commands, and local agent workflow files (never commit to public repo)
+.cursor/
+
+# Local family data & candidate trackers (keep private)
+aupair_pipeline.csv
+family_rubric.md
+local/
+data/
+*.local.*
+
+# OS junk
+.DS_Store
+Thumbs.db
