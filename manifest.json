@@ -7,13 +7,13 @@
   "install_doc": "INSTALL.md",
   "web_chat_bundle": "bundles/web-chat-starter-prompt.md",
   "skills": [
-    { "id": "00-onboarding",        "path": "skills/00-onboarding/SKILL.md",        "required": true,  "capabilities": [] },
-    { "id": "01-family-rubric",     "path": "skills/01-family-rubric/SKILL.md",     "required": true,  "capabilities": [] },
-    { "id": "02-candidate-scoring", "path": "skills/02-candidate-scoring/SKILL.md", "required": true,  "capabilities": [] },
-    { "id": "03-pipeline-crm",      "path": "skills/03-pipeline-crm/SKILL.md",      "required": true,  "capabilities": [] },
-    { "id": "04-outreach-followup", "path": "skills/04-outreach-followup/SKILL.md", "required": true,  "capabilities": [] },
-    { "id": "05-interview-coach",   "path": "skills/05-interview-coach/SKILL.md",   "required": true,  "capabilities": [] },
-    { "id": "06-search-monitor",    "path": "skills/06-search-monitor/SKILL.md",    "required": false, "capabilities": ["browser", "routines"] }
+    { "id": "00-onboarding",        "path": "skills/00-onboarding/SKILL.md",        "required": true,  "capabilities": [], "description": "Use when the family says \"let's start\", pastes the repo URL, or setup is incomplete. Do NOT use when scoring a pasted profile, comparing the shortlist, drafting outreach, or prepping an interview." },
+    { "id": "01-family-rubric",     "path": "skills/01-family-rubric/SKILL.md",     "required": true,  "capabilities": [], "description": "Use when capturing or changing must-haves, dealbreakers, weights, or the family pitch, including during onboarding. Do NOT use when scoring a candidate profile or updating shortlist rows." },
+    { "id": "02-candidate-scoring", "path": "skills/02-candidate-scoring/SKILL.md", "required": true,  "capabilities": [], "description": "Use when the family pastes, screenshots, or opens a profile to evaluate, or asks to score or re-score one candidate. Do NOT use when comparing already-scored candidates, adding tracker rows, or drafting outreach." },
+    { "id": "03-pipeline-crm",      "path": "skills/03-pipeline-crm/SKILL.md",      "required": true,  "capabilities": [], "description": "Use when comparing scored candidates, adding or updating shortlist rows, or showing who is waiting. Do NOT use when scoring a new profile from scratch or drafting a message to send." },
+    { "id": "04-outreach-followup", "path": "skills/04-outreach-followup/SKILL.md", "required": true,  "capabilities": [], "description": "Use when drafting a first message or reply, or checking 36-hour / 48-hour follow-ups. Do NOT use when scoring a profile or writing tracker identity fields." },
+    { "id": "05-interview-coach",   "path": "skills/05-interview-coach/SKILL.md",   "required": true,  "capabilities": [], "description": "Use when prepping for an interview or debriefing after a call. Do NOT use when scoring a profile that has not been interviewed or drafting first outreach." },
+    { "id": "06-search-monitor",    "path": "skills/06-search-monitor/SKILL.md",    "required": false, "capabilities": ["browser", "routines"], "description": "Use when checking saved searches or scoring pasted search-result cards for new matches. Do NOT use when deeply scoring one full profile the family already opened." }
   ],
   "adapters": [
     { "id": "cultural-care",  "path": "adapters/cultural-care.md",  "default_for": ["Cultural Care"] },

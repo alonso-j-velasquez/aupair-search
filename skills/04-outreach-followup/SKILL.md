@@ -1,6 +1,6 @@
 ---
 name: 04-outreach-followup
-description: Draft personalized outreach and track follow-ups. Never send automatically. Warn at 36 hours before a 48-hour unresponsive cutoff. Use for first messages, follow-up lists, and replies.
+description: Use when drafting a first message or reply, or checking 36-hour / 48-hour follow-ups. Do NOT use when scoring a profile or writing tracker identity fields.
 ---
 
 # 04 — Outreach and follow-up
@@ -18,6 +18,7 @@ Draft personalized outreach and track follow-ups so conversations don't die.
 
 ## Inputs
 
+- `family_rubric.md` and the current tracker
 - Candidate row from the 8-column tracker, plus the original profile when available
 - Evidence quotes from chat or from `notes`
 - Rubric, including `family_location_pitch` when present
@@ -33,33 +34,33 @@ Draft personalized outreach and track follow-ups so conversations don't die.
 
 ## Common rules
 
-- Read `family_rubric.md` and the current tracker before acting.
-- Use the agency adapter for contacting notes.
+- Read `family_rubric.md` and `aupair_pipeline.csv` (or the linked Google Sheet) first. If a needed field such as `followup_warning_hours` is missing, ask only for that field. Do not invent a default in this skill.
+- Use the agency adapter for contacting notes, messaging norms, cutoff timing, and any optional off-app handoff templates.
 - Dedupe by `original_profile_link`, or by `(first_name, last_name, country)` when no link is available.
 - Never invent facts or quotes.
 - Timestamps are ISO 8601 with offset.
 - Tracker writes use only the eight columns in `skills/03-pipeline-crm/SKILL.md`. Extra follow-up detail goes in `notes` or stays in chat.
+- After a confirmed send, write follow-up notes through `skills/03-pipeline-crm/SKILL.md`. That tracker write does not need a second confirmation.
 
 ## Workflow
 
 1. Draft **tailored first messages** referencing specific profile or reference details (with the source), warm and concise, with 1–2 easy questions. When the rubric has a family and location pitch, weave in one or two honest details from it. Use `original_profile_link` to reopen the full profile when needed.
 2. **Optional native-language translation.** If the family does not share a language with the candidate, offer a draft in the candidate's language as well as the family's language. Keep the meaning faithful. Add a brief, natural transparency note so the candidate knows translation was AI-assisted, for example: "I wrote this with AI translation help so I could share our thoughts clearly."
-3. **NEVER send automatically.** The parent copies/sends, or explicitly approves a send by an agent that can do so.
+3. **`DRAFT_ONLY`.** Never send messages or mutate agency state automatically. The parent copies/sends, or explicitly approves a send by an agent that can do so.
 4. Track last contacted time, last seen, and candidate time zone in chat. Suggest good times to reach out in the candidate's time zone. If a reminder should persist, append it to `notes`.
-5. **Flag threads approaching the 48-hour unresponsive cutoff.** Cultural Care chats can end as "Unresponsive 48+ hours". Warn at a configurable lead time. Default: **36 hours** since the last message awaiting reply (`followup_warning_hours` in the rubric).
-6. Note the **WhatsApp/iMessage transition**: Cultural Care shows a banner encouraging families to move to WhatsApp/iMessage. Once moved, tracking relies on parents telling you what happened. When mutual interest is clear, you may suggest a live video call as well.
+5. **Flag threads approaching an unresponsive cutoff** using the adapter's contacting notes and `followup_warning_hours` from the rubric.
+6. Note any **off-app transition** the adapter describes. Once moved, tracking relies on parents telling you what happened. When mutual interest is clear, you may suggest a live video call as well.
 7. After sending (confirmed by parent), append a short follow-up reminder to `notes` (for example last contacted time and when to nudge). Preserve any family-written notes already in the cell.
-
-Default reminder: last outbound message + 36 hours, which is before the 48-hour cutoff.
 
 ## Human-in-the-loop
 
-- No sending, no match requests, no ending chats without explicit approval for that specific action.
+- **`DRAFT_ONLY`.** No sending, no match requests, no ending chats, and no other agency-state changes without explicit approval for that specific action.
 - Show the draft; wait.
+- Never send messages or mutate agency state automatically.
 
 ## Free-tier / no-browser fallback
 
-Parents paste the chat thread or describe it. Compute follow-up timing from what they report.
+Parents paste the chat thread or describe it. Compute follow-up timing from what they report. Output drafts in chat. If a reminder should persist and Sheets/file tools are not connected, output the updated 8-column CSV row for paste-back.
 
 ## Follow-up list format
 

@@ -14,7 +14,7 @@ Fallback for any agency other than Cultural Care.
 1. Capture `original_profile_link` when the agency shows a profile URL.
 2. If no link is available, identify the candidate by `(first_name, last_name, country)`. Leave `last_name` blank if the agency hides last names.
 3. If neither a link nor enough name/country identity is available, ask the family. Do not guess.
-4. Dedupe rules live in `skills/03-pipeline-crm/SKILL.md`.
+4. Dedupe rules, including URL and name/country normalization, live in `skills/03-pipeline-crm/SKILL.md`.
 
 ## Field mapping
 

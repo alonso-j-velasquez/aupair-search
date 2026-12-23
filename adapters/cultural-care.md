@@ -63,17 +63,48 @@ Do not apply religion, national origin, or other sensitive filters as scoring cr
 - Always expand `Read full interview`, `Read full report`, and `Read more` on references to get the full text.
 - Leave `last_name` blank if Cultural Care hides last names.
 - Driving, languages, swimming, current location, au pair ID, and other profile facts stay on the agency profile. Use them for scoring in chat. Do not copy the full profile into the tracker.
-- **Side effect:** opening a profile calls `matching/viewed` (marks it as viewed on the account). Mention this once during onboarding. The search monitor scores from list cards first and opens profiles only as the family configured.
+- **Side effect / view guard:** opening a full profile calls `matching/viewed` (marks it as viewed on the account) and can surface activity. Mention this once during onboarding. Score from list cards first. Open a full profile only as the family configured.
+
+## Optional agency-specific profile signals
+
+`01-family-rubric` and `02-candidate-scoring` may use these Cultural Care signals when Cultural Care is the active agency. They are optional adapter-level inputs, not extra tracker columns.
+
+| Signal | Where it appears | How to use |
+| --- | --- | --- |
+| **NeuroColor** personality profile | `NeuroColor results` + `Read full report` | Personality-fit scoring and interview probes. Missing report = `Unknown`. |
+| **English proficiency evaluation** | `Interview with Cultural Care` English level + full interview | Language / communication scoring. Missing evaluation = `Unknown`. |
+| Childcare hours | Childcare experience, references, list-card facts when shown | Experience scoring. Unverified hours = `Unknown`. |
+| Driving hours | Driving experience / frequency on the profile or cards | Driving scoring. Unverified hours = `Unknown`. |
+| Health confirmations | Agency screening confirmations when shown on the profile | Note as present, missing, or unverified. Do not invent a pass. |
+
+If a signal is missing or unverified, score it `Unknown`. Never treat a missing Cultural Care signal as `0` or as a pass.
 
 ## 7.7 Chat and Archive mechanics (`#/home`, `#/archived-chats`)
 
 - Plain text + attachment messaging; shows `Last seen` and the au pair's local time; video/phone call icons; system match-request events.
+- **App-first messaging:** Cultural Care chat is the first channel. Keep early outreach inside the agency app unless the family chooses an off-app handoff.
+- Families report **pre-reply messaging limits and friction** in agency chat: early threads can stall before the candidate replies, and a stalled thread is easy to lose.
 - Banner encouraging families to move to WhatsApp/iMessage.
 - Chats frequently end for: *Unresponsive 48+ hours*, *Arrival date*, *Close to decision with another host family*. If the family wants that recorded, append it to `notes`.
 - No native message templates, follow-up reminders, notes, or interview scheduler.
 - The Chat `⋮` menu was not inspected in the audit. Do not assume its actions.
 
-Follow-up default: warn at **36 hours** since the last message awaiting reply, before the 48-hour unresponsive cutoff. Persist a reminder in `notes` when useful.
+Follow-up default: warn at **36 hours** since the last message awaiting reply, before the **48-hour** unresponsive cutoff. Persist a reminder in `notes` when useful.
+
+## Optional off-app handoff templates
+
+Use only if the family wants to share an off-app contact. Drafts only; the parent sends.
+
+**First or second message slot** (optional):
+
+> If it's easier, we can continue on WhatsApp or email at [family contact]. Here is our family profile: [family profile PDF link].
+
+Keep the first agency-app message short. Offer the off-app contact and family profile PDF in the first or second message only when the family asks.
+
+## Lead times
+
+- **Out-of-country candidates:** typically **6–8 weeks** for J-1 visa and travel logistics. Recommend **8–10+ weeks** of lead time.
+- **In-country rematch candidates:** can arrive much sooner. Use the profile's arrival window rather than the out-of-country lead time.
 
 ## 7.8 Dual intake modes
 
@@ -110,6 +141,7 @@ Record `original_profile_link` as the profile URL when known. If no URL is avail
 
 ## Contacting notes
 
-- Drafts only. The parent sends.
+- Drafts only. The parent sends. Never send or change agency chat state automatically.
+- App-first: start in Cultural Care chat. Watch for pre-reply friction, warn at 36 hours, and treat 48 hours as the unresponsive cutoff.
 - After a confirmed send, append a follow-up reminder to `notes`. Preserve family-written notes already in the cell.
 - If the family moves to WhatsApp/iMessage, ask them to report replies; the agency chat may no longer be the source of truth.

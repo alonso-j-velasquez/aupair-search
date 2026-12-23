@@ -1,6 +1,6 @@
 ---
 name: 03-pipeline-crm
-description: Own the lean 8-column aupair_pipeline CSV or Google Sheet. Add, update, dedupe by original_profile_link or (first_name, last_name, country), preserve notes, compare candidates, and export rows for web chats.
+description: Use when comparing scored candidates, adding or updating shortlist rows, or showing who is waiting. Do NOT use when scoring a new profile from scratch or drafting a message to send.
 ---
 
 # 03 — Pipeline CRM
@@ -23,6 +23,7 @@ Families use the spreadsheet to orient themselves and compare candidates at a gl
 ## Inputs
 
 - Current tracker
+- `family_rubric.md`
 - Rows from scoring
 - Family instructions
 
@@ -33,9 +34,9 @@ Families use the spreadsheet to orient themselves and compare candidates at a gl
 
 ## Common rules
 
-- Read `family_rubric.md` and the current tracker before acting.
+- Read `family_rubric.md` and `aupair_pipeline.csv` (or the linked Google Sheet) first. If a needed field is missing, ask only for that field. Do not invent defaults.
 - Re-read the tracker immediately before every write.
-- Dedupe by `original_profile_link`, or by `(first_name, last_name, country)` when no link is available.
+- Dedupe by normalized `original_profile_link`, or by normalized `(first_name, last_name, country)` when no link is available.
 - Never invent facts; mark unknowns as `Unknown`.
 - Dates are ISO 8601 (`YYYY-MM-DD`).
 - Keep `notes` preserved or appended-to. Never overwrite family-written notes on update.
@@ -67,10 +68,33 @@ first_name,last_name,age,country,original_profile_link,earliest_target_date,late
 
 ## Deduplication
 
-1. If `original_profile_link` is present, that link is the key. Compare after trimming whitespace. Ignore trivial URL differences only when they clearly point to the same profile.
-2. If no link is available, key = `(first_name, last_name, country)`, compared case-insensitively after trimming whitespace. A blank `last_name` is allowed when the agency hides last names.
-3. If a matching row exists, update it; never append a duplicate.
-4. If neither a link nor enough name/country identity is available, ask the family. Do not guess.
+Normalize before matching. Then compare.
+
+### `original_profile_link`
+
+If a link is present, that normalized link is the key. Normalize by:
+
+1. Trim whitespace.
+2. Lowercase the URL.
+3. Normalize scheme and host (treat `http`/`https` as the same host identity; lowercase the host).
+4. Strip URL query parameters, including tracking params such as `?utm_...`.
+5. Strip fragments (`#...`), except keep a hash-routing path when the agency uses hash routes to identify the profile.
+6. Strip trailing slashes.
+
+### Fallback key `(first_name, last_name, country)`
+
+If no link is available, key = `(first_name, last_name, country)`. Before comparing:
+
+1. Lowercase each part.
+2. Trim whitespace.
+3. Strip accents / diacritics.
+
+A blank `last_name` is allowed when the agency hides last names.
+
+### Match rules
+
+1. If a matching row exists, update it; never append a duplicate.
+2. If neither a link nor enough name/country identity is available, ask the family. Do not guess.
 
 ## Notes (preserve on update)
 
@@ -81,6 +105,14 @@ first_name,last_name,age,country,original_profile_link,earliest_target_date,late
 - Never overwrite `notes` unless the family explicitly asks to rewrite them.
 
 Identity fields, dates, and the profile link may be refreshed when the source profile changes. If a refreshed value contradicts a previous one, mention it in chat.
+
+## Tracker writes
+
+Write, append, and update rows **directly** on the family's tracker. Do not ask for confirmation on every row. This assistant manages the tracker file; repeated permission prompts cause families to abandon the flow.
+
+- When Sheets, Drive, or file tools are available: read and write the tracker directly.
+- Preserve family-written `notes` on every write.
+- Still confirm before deleting a row or removing someone from active consideration.
 
 ## Safe-update rules
 
@@ -96,14 +128,20 @@ Markdown table in chat for 2–5 candidates, using the eight tracker fields. If 
 
 ## CSV diff/export for free web chats
 
-Return the changed rows **with header** and say whether each is **new** or **updated**, plus the key (`original_profile_link`, or `(first_name, last_name, country)`), so the user can paste into the right row.
+When Sheets or file tools are not connected, return the changed rows **with header** and say whether each is **new** or **updated**, plus the key (`original_profile_link`, or `(first_name, last_name, country)`), so the user can paste into the right row. Do not refuse the skill or claim it cannot run.
+
+## Tool-boundary fallbacks
+
+- **Sheets / Drive / file tools available:** read and write the tracker directly.
+- **Web or voice chat without live file, Sheets, browser, or routine tools:** output copy-pasteable 8-column CSV rows (header plus changed rows). Do not refuse or claim this skill cannot run.
 
 ## Free-tier / no-browser fallback
 
-Ask the user to upload/paste the current CSV (or share the Sheet link if the chat can read it), then output updated rows.
+If the current CSV or Sheet is not already in the chat, ask the user to paste or upload it once. Then output updated rows for paste-back. Do not ask again for permission to format each row.
 
 ## Human-in-the-loop
 
 - Confirm before removing someone from active consideration; prefer a note over deleting the row.
 - Never delete rows unless the family asks.
 - Never commit real candidate data to the public repo.
+- Tracker row writes are not external actions. Sending messages and changing agency state stay behind the draft-only gate in `skills/04-outreach-followup/SKILL.md`.

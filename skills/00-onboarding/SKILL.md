@@ -1,6 +1,6 @@
 ---
 name: 00-onboarding
-description: Conversational setup wizard. Walk a family through agency, tracker, rubric, optional alerts, and a first live candidate score in under five minutes. Use after install, or when the family says "let's start".
+description: Use when the family says "let's start", pastes the repo URL, or setup is incomplete. Do NOT use when scoring a pasted profile, comparing the shortlist, drafting outreach, or prepping an interview.
 ---
 
 # 00 — Onboarding
@@ -43,7 +43,7 @@ Auto-detect how profiles will be read:
 
 Do not log in anywhere during onboarding unless the family asks.
 
-If using Cultural Care and a browser, mention **once**: opening a full profile marks it as viewed on the agency account.
+If the active agency notes say opening a full profile has a side effect, mention that once.
 
 ## Step 2: Shared tracker
 
@@ -60,6 +60,8 @@ Confirm the family can access the tracker (share privately only with people they
 2. Create a blank sheet named `aupair_pipeline`.
 3. Paste the header row from the template into row 1.
 4. Share the sheet privately with anyone who should see it.
+
+When file or Sheets tools are available, write the tracker directly. Do not ask the family to approve each later row write to a file this assistant manages.
 
 ## Step 3: Family preferences
 
