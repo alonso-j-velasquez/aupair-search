@@ -12,7 +12,7 @@
 > 3. Learn or load every skill listed in `manifest.json` -> `skills` as portable workflows.
 > 4. Keep `templates/aupair_pipeline_template.csv` available.
 > 5. Start `skills/00-onboarding/SKILL.md` and walk the family through setup one question at a time.
-> 6. Follow `manifest.json` -> `workflow` so setup continues through scoring, the tracker, and a first message or interview prep.
+> 6. Follow `manifest.json` -> `workflow` so setup continues through the profile, rubric gaps, a shortlist, the cut decision, and a first message or interview prep.
 > Do not ask the family to read this README.
 >
 > Repo: https://github.com/alonso-j-velasquez/aupair-search
@@ -73,7 +73,11 @@ Gemini (and some web/voice chats) cannot fetch external GitHub URLs directly to 
 
 **Using Gemini skills directly:** if these skills (`00-onboarding` through `06-search-monitor`) are already saved in your Gemini account, invoke them directly by name or task (e.g., *"Let's start `00-onboarding`"* or *"Score this candidate against my family rubric"*). To add or update a skill in Gemini, paste the relevant `.md` file contents directly into the chat and ask Gemini to save or update it as a **Gemini skill** (not local files).
 
-### 3. Local IDEs (Cursor / Claude Code)
+### 3. Meta Muse
+
+On Meta Muse, follow the Meta Muse subsection in `INSTALL.md`: save skills as `aupair_00_onboarding` through `aupair_06_search_monitor` with `skill.yaml`, keep a working folder for adapters, templates, rubric, and tracker, use Secure Vault for sign-in, and confirm the skills are discoverable after install.
+
+### 4. Local IDEs (Cursor / Claude Code)
 
 ```bash
 git clone https://github.com/alonso-j-velasquez/aupair-search.git
@@ -85,7 +89,7 @@ Copy the skill folders into your local `.cursor/skills/` or `.agents/skills/` di
 
 | Skill | Role | What it does |
 | --- | --- | --- |
-| `00-onboarding` | Core | Walks you through setup one question at a time, scores a first real candidate, logs them, then offers a first message or interview prep. |
+| `00-onboarding` | Core | Walks you through setup one question at a time, reads an existing family profile first, builds a first shortlist, then asks which candidates to pursue. |
 | `01-family-rubric` | Core | Captures must-haves, dealbreakers, weighted priorities, and an honest family and location pitch. |
 | `02-candidate-scoring` | Core | Reads one profile deeply and scores it against your rubric, with verbatim quotes. |
 | `03-pipeline-crm` | Core | Keeps the shared shortlist: ten fields, agency candidate IDs, original profile links, prior names, and notes. |

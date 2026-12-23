@@ -66,7 +66,7 @@ agency_candidate_id,first_name,last_name,age,country,original_profile_link,earli
 | `earliest_target_date` | Earliest the au pair can come to the US / needs to find a match (`YYYY-MM-DD`). |
 | `latest_target_date` | Latest the au pair needs to find a match / come to the US (`YYYY-MM-DD`). |
 | `prior_names_used` | Previous display names with last-known dates, semicolon-separated. Never overwrite prior entries. |
-| `notes` | Free-text notes: score summary, green/red flags, follow-up reminders, interview takeaways, or anything the family wants to jot down. Preserve family-written notes on updates. |
+| `notes` | Free-text notes: score summary, green/red flags, follow-up reminders, interview takeaways, `TEST` tags, or anything the family wants to jot down. Preserve family-written notes on updates. |
 
 ## Deduplication
 
@@ -131,16 +131,21 @@ Identity fields, dates, and the profile link may be refreshed when the source pr
 Write, append, and update rows **directly** on the family's tracker. Do not ask for confirmation on every row. This assistant manages the tracker file; repeated permission prompts cause families to abandon the flow.
 
 - When Sheets, Drive, or file tools are available: read and write the tracker directly.
+- Always dedupe against the current rows before appending.
+- After every write, **read the written row back** and verify the key fields and `notes` landed. If the read-back does not match, retry once and tell the family if it still failed.
 - Preserve family-written `notes` on every write.
+- If onboarding or the rubric is in `TEST` mode, tag the row `TEST` in `notes`. Keep the family's real need date in the rubric, not as a substitute test date on the row.
 - Still confirm before deleting a row or removing someone from active consideration.
 
 ## Safe-update rules
 
 1. Re-read the tracker immediately before writing.
-2. Preserve and append to `notes` on re-score or refresh.
-3. Never delete rows or columns; never rename headers.
-4. Never reorder rows silently; the family may sort freely, since identity is by key.
-5. Respect the family's manual edits.
+2. Dedupe against current rows before appending.
+3. Preserve and append to `notes` on re-score or refresh.
+4. Read the written row back and verify the write succeeded.
+5. Never delete rows or columns; never rename headers.
+6. Never reorder rows silently; the family may sort freely, since identity is by key.
+7. Respect the family's manual edits.
 
 ## Side-by-side comparison
 
@@ -168,7 +173,8 @@ If the current CSV or Sheet is not already in the chat, ask the user to paste or
 
 ## Next step / Handoff
 
-- After a new high-fit row is logged, offer `skills/04-outreach-followup/SKILL.md` for a tailored first message, or `skills/05-interview-coach/SKILL.md` if a conversation is already planned.
+- After a shortlist batch is logged, return the ranked rows so onboarding or scoring can prompt the cut decision.
+- After the family chooses who to pursue, offer `skills/04-outreach-followup/SKILL.md` for a tailored first message, or `skills/05-interview-coach/SKILL.md` if a conversation is already planned.
 - After a comparison or "who is waiting" check, hand waiting threads to `skills/04-outreach-followup/SKILL.md`.
 - If a rename was flagged, keep the same row and continue with the current display name.
 - New profiles still go through `skills/02-candidate-scoring/SKILL.md` before they are treated as scored.

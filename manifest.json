@@ -40,10 +40,10 @@
       "feeds": ["02-candidate-scoring", "03-pipeline-crm", "04-outreach-followup"]
     },
     "handoffs": {
-      "00-onboarding": "Run 01, then score the first candidate with 02, log it with 03, and offer 04 or 05.",
-      "01-family-rubric": "Return to 00 during onboarding, or go to 02 if a profile is ready. If outreach found a thin pitch, return to 04 after saving.",
-      "02-candidate-scoring": "Write the row with 03, then offer 04 for a high-fit candidate or 05 if an interview is planned.",
-      "03-pipeline-crm": "After logging or listing waiting threads, offer 04. New profiles still go through 02 first.",
+      "00-onboarding": "Run 01 from the host-family profile, screen a list, deep-score a batch with 02, log rows with 03, then prompt the cut decision and carry chosen candidates into 04 and later 05.",
+      "01-family-rubric": "Read the host-family profile first and ask only gaps. Return to 00 during onboarding, or go to 02 if candidate profiles are ready. If outreach found a thin pitch, return to 04 after saving.",
+      "02-candidate-scoring": "Write the row with 03. After a ranked shortlist, prompt the cut decision, then carry chosen candidates into 04. Use 05 if an interview is planned.",
+      "03-pipeline-crm": "Dedupe, write, and read back each row. After a shortlist batch, return ranked rows for the cut decision. New profiles still go through 02 first.",
       "04-outreach-followup": "On a booked conversation, go to 05. On timeout, draft a light follow-up or move to the next high-fit candidate via 02 and 03.",
       "05-interview-coach": "After debrief, update notes with 03. If the family continues, draft the next message with 04.",
       "06-search-monitor": "Feed surfaced candidates into 02, then 03, then offer 04. Never message from the digest."

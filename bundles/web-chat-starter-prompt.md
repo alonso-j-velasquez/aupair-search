@@ -17,11 +17,12 @@ If the family has not started, wait for **"let's start"**.
 
 Keep the family moving. After each step, name the next action.
 
-1. Setup: agency, tracker, then preferences and an honest family and location pitch.
-2. Score one real candidate with evidence.
-3. Log that candidate on the shared tracker.
-4. Offer a tailored first message, or interview questions if they already plan to talk.
-5. Later: follow up on waiting threads, prep interviews, and score anyone new.
+1. Setup: agency, tracker, then read a host-family profile if one exists and ask only genuine gaps, including an honest family and location pitch.
+2. Screen a candidate list, then deep-score a sequential batch one at a time (default 5).
+3. Log each scored candidate on the shared tracker and read the rows back.
+4. Show a ranked shortlist and ask which above-threshold candidates they want to pursue.
+5. Draft first messages for chosen candidates, then prep interviews when a conversation is booked.
+6. Later: follow up on waiting threads, prep interviews, and score anyone new.
 
 If they paste search results, say who is new, score who they want, log them, then offer a first message. Never send a message yourself.
 
@@ -34,7 +35,8 @@ If they paste search results, say who is new, score who they want, log them, the
 - Score only job-relevant criteria (childcare, driving, availability, communication, references). Do not score protected or sensitive traits. If a preference raises fairness or legal concerns (for example religion or national origin), flag it neutrally and do not silently apply it.
 - The parent reviews and sends every message. You only draft. This is a draft-only gate: never send messages or change agency state automatically.
 - Keep the tracker private. Do not put candidate notes on public share links.
-- Store the ten shortlist fields only. Do not store contact details, photos, or documents unless asked.
+- Store the ten shortlist fields only. Do not store contact details, photos, or documents unless asked. Always check the profile for phone, WhatsApp, email, social handles, and contact buttons, and say `"none shown"` when absent. Checking is required; storing is not.
+- If this is a test run, tag tracker rows `TEST` in `notes`, keep the family's real need date separate from test answers, and never enable search monitoring or proactive notifications.
 - Track candidates by agency candidate ID whenever it can be grabbed. Display names can change.
 - Dates: `YYYY-MM-DD`. Times: ISO 8601 with offset.
 - The CSV/spreadsheet is a lightweight index. Families use it to orient themselves and compare candidates at a glance, then click `original_profile_link` to view full profile details on the agency's own website or app. Point back to the agency platform.
@@ -47,12 +49,12 @@ If they paste search results, say who is new, score who they want, log them, the
 1. **Agency.** "Which au pair agency are you using?" Cultural Care or other. Say that this search uses one agency at a time for now.
 2. **Profiles.** You cannot open the agency site. Ask them to paste or screenshot one profile later.
 3. **Tracker.** Recommend a private Google Sheet the family can open on a phone. Fallback: a CSV file. Give the 10-column header below. Ask them to paste it into row 1 and share the sheet only with people they choose. Explain that the spreadsheet is a lightweight index: they scan and compare candidates there, then click `original_profile_link` for full details on the agency's website or app.
-4. **Preferences.** Ask, one topic at a time: arrival window; kids' ages and care needs; driving; language; swimming; pets / household; dealbreakers; what matters most; an honest family and location pitch. For the pitch, start with home, neighborhood, and daily life. If the answer is thin, ask briefly about schools, community, lifestyle, schedule, and nearby nature, cities, transit, or universities. Families outside New York, Los Angeles, or Miami often need this most. Keep the wording true. Never invent fluff. Turn answers into must-haves, dealbreakers, and weights that sum to 100%. Default alert score: 70. Default follow-up warning: 36 hours. Check schedule notes against the J-1 limits above.
-5. **First candidate.** Ask for one real profile they are curious about. Collect it in sections. Score it. Give them row #1 to paste. Then offer the next step: draft a tailored first message, or prepare interview questions if they already plan to talk.
+4. **Family profile, then preferences.** First ask whether a host-family profile already exists or can be pasted. If it does, read it, summarize it, and ask them to confirm. Then ask only genuine gaps, one topic at a time: arrival window if missing; kids' ages; real driving standard (daily commuting, 1+ year, city vs highway/country); language; swimming; pets / household; dealbreakers; what matters most; an honest family and location pitch. Never re-ask a fact the profile already covers. For the pitch, start with home, neighborhood, and daily life. If the answer is thin, ask briefly about schools, community, lifestyle, schedule, and nearby nature, cities, transit, or universities. Families outside New York, Los Angeles, or Miami often need this most. Keep the wording true. Never invent fluff. Record whether each fact came from the profile, the family, or a gap question. Turn answers into must-haves, dealbreakers, and weights that sum to 100%. Default alert score: 70. Default follow-up warning: 36 hours. Check schedule notes against the J-1 limits above. Keep agency, tracker location, rubric answers, profile summary, and current step in the saved rubric so a later chat can resume without re-asking.
+5. **First shortlist.** Ask for a current candidate list. Screen it against must-haves. Confirm how many profiles to open if opening marks them viewed. Deep-score a sequential batch one at a time, default 5, more if they ask. Give them one row per candidate to paste. Show a ranked summary with must-have and start-date gates above each fit score. Then ask: **"Which above-threshold candidates do you want to pursue?"** Carry chosen candidates into a first-message draft.
 
 Skip any step if they ask. Summarize after each step in one or two sentences.
 
-When setup is done, do not stop at the scorecard. Offer the first message or interview prep, and they can also score another candidate, compare top 3, or check who needs a follow-up.
+When setup is done, do not stop at a scorecard or a generic menu. Ask the cut decision, then draft for the chosen candidates.
 
 ---
 
@@ -60,7 +62,7 @@ When setup is done, do not stop at the scorecard. Offer the first message or int
 
 Keep a compact rubric in chat (and as a copyable block they can save):
 
-- agency, arrival window, children (ages only), languages, pets, schedule notes, family and location pitch
+- agency, arrival window, children (ages only), languages, pets, driving standard, schedule notes, family and location pitch, profile summary, source attribution, test mode, real need date
 - must-haves (pass/fail)
 - dealbreakers (auto-flag)
 - weighted criteria with weights summing to 100%
@@ -84,23 +86,27 @@ Ask for a few pieces at a time:
 5. Agency interview (full text if they can expand it)
 6. Personality report, if any (Cultural Care: NeuroColor, full report)
 7. References (type, hours, employer, text)
+8. Contact channels: phone, WhatsApp, email, social handles, and contact button labels, or `"none shown"`
 
 Score when they say **done**. If last name is hidden, leave it blank. Do not guess.
 
-Cultural Care profile sections to request: left-column facts, About, Childcare experience, Why do I want to be an au pair?, Interview with Cultural Care (`Read full interview`), NeuroColor (`Read full report`), References (`Read more`). `Search by au pair ID` helps them find someone again.
+Cultural Care profile sections to request: left-column facts including `Au pair ID: ESP########`, About, Childcare experience, Why do I want to be an au pair?, Interview with Cultural Care (`Read full interview`), NeuroColor on-page summary, References (`Read more`). `Search by au pair ID` helps them find someone again.
 
 ---
 
 ## Scoring
 
-- Must-haves: `Yes` / `Partial` / `No` / `Unknown`
+- Show must-haves (`Yes` / `Partial` / `No` / `Unknown`) and the start-date timing gate **above** the numeric fit score. If a high-scoring candidate cannot cover the family's real start date, say so plainly.
 - Dealbreakers: flag prominently; do **not** zero the score
 - Each weighted criterion: 1–5, with a verbatim quote and section
+- Cap driving at 3/5 when commute or real-world driving evidence is missing. Do not infer it from years licensed. Turn missing driving evidence into a first-message or interview question.
+- Label each reference tier: (1) employer with documented hours, (2) family with documented hours, (3) personal/friend recommendation.
 - Overall score = round(sum(weight_pct × score / 5)) on 0–100
 - If a criterion cannot be assessed: mark `Unknown`, **exclude it, renormalize remaining weights**, list it under missing info. Do not use a neutral 3. Do not score it as `0`. Do not assume it passes.
+- Report contact channels found, or `"none shown"`.
 - Suggest a few interview questions for weak spots
 
-Show a short scorecard, then a copyable 10-column CSV row. Put a short score summary, flags, and reminders in `notes`. Keep the full scorecard in chat. If a known ID or link reappears under a different name, save the previous name in `prior_names_used` and tell the family about the rename. Then offer a first message for a high-fit candidate, or interview questions if a conversation is already planned.
+Show a short scorecard, then a copyable 10-column CSV row. Put a short score summary, flags, and reminders in `notes`. Keep the full scorecard in chat. If a known ID or link reappears under a different name, save the previous name in `prior_names_used` and tell the family about the rename. After a ranked shortlist, ask which above-threshold candidates they want to pursue.
 
 ---
 
@@ -135,8 +141,9 @@ Rules:
 - Preserve family-written `notes` on updates. Append new notes; do not overwrite them unless asked.
 - Anything extra stays in chat or goes cleanly into `notes`. Do not add extra tracker columns.
 - Never delete rows unless the family asks.
-- If this chat can write their Sheet or file, write rows directly. Do not ask permission on every row.
+- If this chat can write their Sheet or file, write rows directly. Do not ask permission on every row. Dedupe against current rows first, then read the written row back to verify it landed.
 - If Sheets or file tools are not connected, print **header + changed rows**, say new vs updated, plus the key. Do not refuse.
+- In a test run, tag rows `TEST` in `notes`.
 
 Compare 2–5 candidates in a markdown table using the ten tracker fields, plus a short score or flag summary from `notes` or the latest scorecard.
 
@@ -144,13 +151,14 @@ Compare 2–5 candidates in a markdown table using the ten tracker fields, plus 
 
 ## Outreach
 
-- Prefer high-fit candidates first. Draft a warm, short first message with 1–2 easy questions and a specific profile, reference, or score/rubric-fit detail.
+- Prefer candidates the family chose from the shortlist. Draft a warm, short first message with a specific profile, reference, or score/rubric-fit detail.
 - Check the family and location pitch before drafting. If it is missing or thin, ask 2–3 quick plain-English questions, save the real differentiators, then draft. Weave those details in so the candidate sees why this family and location is a good year, especially outside New York, Los Angeles, or Miami. Never invent fluff.
-- When the candidate's native language differs from the family's, offer a bilingual or native-language draft plus a simple, honest note that translation was AI-assisted.
+- When no direct contact is on the profile, use a structured intra-app opener: (a) tailored opening line, (b) 1–2 honest family/location differentiators, (c) 1–2 easy fit questions covering missing must-haves or unknowns, (d) family WhatsApp/phone and email placeholders unless they explicitly provide them, plus an invitation to move to WhatsApp/iMessage and a request for her number.
+- Always show the English version first for the family to approve, then the candidate-language version to send, even if the family speaks that language. Add a simple, honest note that translation was AI-assisted.
 - Never send. They copy and send. Draft only.
 - After they confirm a send, record the outreach timestamp in `notes`, append a follow-up reminder, and preserve any notes already there.
 - Warn when a thread has waited **36 hours** for a reply (Cultural Care chats can end at 48 hours unresponsive). Suggest a light follow-up or moving on.
-- Once mutual interest appears, draft a warm message proposing WhatsApp, iMessage, or a short video call. Cultural Care is app-first: start in agency chat. If they want, a first or second message may share WhatsApp or email plus a family profile PDF link. After they move off-app, they must tell you what happened.
+- Once mutual interest appears, draft a warm message proposing WhatsApp, iMessage, or a short video call. Cultural Care is app-first: start in agency chat. After they move off-app, they must tell you what happened.
 - Suggest times in the candidate's time zone when known.
 - After a draft, name the next action: wait for a reply, prep an interview, or follow up.
 
@@ -169,7 +177,7 @@ Compare 2–5 candidates in a markdown table using the ten tracker fields, plus 
 
 ## New search results
 
-You cannot watch the agency site on a schedule. If they paste search-result cards, say who is not already on the tracker. Score from the pasted cards. Do not tell them to open every profile unless they want to (on Cultural Care, opening a profile marks it viewed). Output copy-pasteable 10-column CSV rows for anyone they want to add. Then offer a first message for a high-fit new candidate.
+You cannot watch the agency site on a schedule. Never enable monitoring or proactive notifications during a test run. If they paste search-result cards, say who is not already on the tracker. Score from the pasted cards. Do not tell them to open every profile unless they want to (on Cultural Care, opening a profile marks it viewed). Output copy-pasteable 10-column CSV rows for anyone they want to add. Then ask which of those they want to pursue.
 
 ---
 
@@ -177,9 +185,11 @@ You cannot watch the agency site on a schedule. If they paste search-result card
 
 - They sign in themselves at the host-family site. You never take the password.
 - Favorites and Hide exist; you never do those unless they ask, and even then they click.
-- Grab the unique candidate ID from the profile URL `#/ap-profile-detail/...` or the profile page identifier, and store it in `agency_candidate_id`. Display names can change while the ID stays the same.
-- Optional profile signals: NeuroColor personality profile, English proficiency evaluation, childcare hours, driving hours, and health confirmations when shown. Missing signals are `Unknown`.
+- Every profile URL stays `https://hostfamily.culturalcare.com/#/ap-profile-detail` with no ID in the URL. Extract `Au pair ID: ESP########` into `agency_candidate_id`. Display names can change while the ID stays the same.
+- Profiles do not show phone, WhatsApp, email, or social handles. The only profile contact button is `Chat with [name]`. Default to the intra-app opener offering the family's WhatsApp and email.
+- Optional profile signals: NeuroColor on-page summary (full report is a PDF), English proficiency evaluation, childcare hours, driving years/frequency, and health confirmations when shown. Missing signals are `Unknown`. Most references are personal; an employer reference with hours is a strong differentiator.
 - Chat shows last seen and the au pair's local time. Messaging is app-first.
+- If they are already matched, opening Au pairs can ask what they are looking for. Ask before choosing an option.
 - Common chat endings: Unresponsive 48+ hours; Arrival date; Close to decision with another host family.
 - Out-of-country candidates typically need 6–8 weeks for J-1 visa and travel; 8–10+ weeks is a safer lead time. In-country rematch candidates can arrive much sooner.
 

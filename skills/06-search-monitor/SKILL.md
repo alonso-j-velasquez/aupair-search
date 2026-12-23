@@ -12,7 +12,7 @@ Periodically check saved searches and surface only new, relevant candidates.
 
 ## When to use
 
-Use the scheduled watch only if the agent supports **browser + scheduled routines**. Enabled during onboarding Step 4 or later on request.
+Use the scheduled watch only if the agent supports **browser + scheduled routines**, and only after **explicit opt-in**. The family must confirm the schedule, score threshold, and notification surface. Never enable monitoring as a side effect of onboarding or testing. During a `TEST` run, do not enable monitoring or proactive notifications.
 
 If those capabilities are missing, do not refuse the task. Fall back to on-demand paste-in scoring of search-result cards.
 
@@ -37,12 +37,13 @@ If those capabilities are missing, do not refuse the task. Fall back to on-deman
 - Never invent facts.
 - Read `alert_score_threshold` from the rubric.
 - Default check frequency: **twice daily**. Keep checks infrequent and respect agency site load.
-- New rows use only: `agency_candidate_id,first_name,last_name,age,country,original_profile_link,earliest_target_date,latest_target_date,prior_names_used,notes`. Put a short score summary in `notes`.
+- New rows use only: `agency_candidate_id,first_name,last_name,age,country,original_profile_link,earliest_target_date,latest_target_date,prior_names_used,notes`. Put a short score summary in `notes`. If the run is `TEST`, do not monitor; if a test row is written on request, tag `TEST` in `notes`.
+- Search monitoring is strictly explicit opt-in. Name the schedule, threshold, and notification surface before enabling it.
 
 ## Workflow
 
 1. Diff results against existing tracker rows by `agency_candidate_id` when a card or URL exposes an ID, then by `original_profile_link`, and only as a last resort by `(first_name, last_name, country)` when a card has neither an ID nor a profile link. If a known ID or link reappears under a different display name, treat it as the same candidate, record the previous name in `prior_names_used`, and flag the rename.
-2. Surface only **newly added**, **newly active**, or **newly high "Most available chats"** candidates above the score threshold.
+2. Surface only **newly added**, **newly active**, or **newly high "Most available chats"** candidates above the score threshold. If the active adapter asks for pool composition, report it so the family can see whether filters are doing the work.
 3. Read-only on the agency site: never hide candidates, favorite, message, or change saved searches.
 4. **Card-first scoring:** follow the active adapter's view-guard notes. Score from list cards first when opening a profile has a side effect.
 5. Open full profiles **only as configured by the family**. Ask once how they want this:

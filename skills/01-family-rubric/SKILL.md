@@ -7,7 +7,7 @@ description: Use when capturing or changing must-haves, dealbreakers, weights, o
 
 ## Purpose
 
-Capture the family's must-haves, dealbreakers, weighted priorities, and an honest family and location pitch once, in a reusable `family_rubric.md`.
+Capture the family's must-haves, dealbreakers, weighted priorities, driving standard, and an honest family and location pitch once, in a reusable `family_rubric.md`. Read an existing host-family profile first, then ask only genuine gaps.
 
 ## When to use
 
@@ -21,12 +21,13 @@ Capture the family's must-haves, dealbreakers, weighted priorities, and an hones
 
 - Parent answers (conversation)
 - Optional existing rubric
+- Host-family profile from the agency portal or a paste, when one exists
 - Agency and intake mode from onboarding
-- Active agency adapter for any optional agency-specific profile signals
+- Active agency adapter for any optional agency-specific profile signals, host-family profile notes, and fields profiles rarely record
 
 ## Outputs
 
-- `family_rubric.md` (from `templates/family_rubric_template.md`)
+- `family_rubric.md` (from `templates/family_rubric_template.md`), including source attribution
 - A short summary in chat
 
 ## Common rules
@@ -39,13 +40,15 @@ Capture the family's must-haves, dealbreakers, weighted priorities, and an hones
 
 ## Workflow
 
+**Profile first.** Before preference questions, ask whether a host-family profile already exists on the agency portal or can be pasted. If it exists, read it first. Present a short summary for confirmation. Then ask **only genuine gaps**. Never re-ask a fact the profile already covers. If the profile contradicts itself, confirm the discrepancy with the family and keep the confirmed value.
+
 Interview **one topic at a time**. Offer examples. Accept "not sure" and mark the item as flexible.
 
-Cover:
+Cover gaps the profile does not already answer:
 
 1. Arrival window (earliest / latest)
 2. Kids' ages and care needs (ages only; no extra personal detail)
-3. Driving needs
+3. Driving standard (see below)
 4. Language
 5. Swimming
 6. Household vibe / pets
@@ -53,7 +56,29 @@ Cover:
 8. Weighted priorities
 9. Family & Location Pitch
 
+Typical gaps even when a profile exists: dealbreakers, weights, driving threshold, swimming requirement, and arrival window if missing.
+
 If the active adapter lists optional agency-specific profile signals, you may ask whether the family wants those signals considered later. Record the choice in `notes`. Do not invent agency fields that the adapter does not list.
+
+### Source attribution
+
+In `family_rubric.md`, record where each fact came from:
+
+- `profile` — taken from the host-family profile
+- `family` — answered by the family
+- `gap` — asked because the profile did not cover it
+
+Keep `source_attribution` compact. Do not invent a source.
+
+### Driving standard
+
+Years licensed and driving frequency are weak proxies. Ask for the family's real driving standard, for example:
+
+- daily commuting to work or school
+- needed for 1+ year
+- city streets vs. highway / country mix
+
+Save the confirmed standard in `driving_standard`. Scoring later must not infer commute ability from years licensed alone.
 
 ### Must-haves (pass/fail)
 
@@ -111,10 +136,14 @@ If the family's stated needs would break one of these limits, say so plainly and
 - kids (ages only)
 - languages
 - pets
+- driving standard
 - schedule notes
 - score threshold for alerts (default: **70**)
 - follow-up warning lead time (default: **36** hours)
 - family and location pitch
+- host-family profile summary
+- source attribution
+- test mode and real need date, when onboarding recorded them
 
 ### Fairness
 
@@ -135,6 +164,6 @@ Use `templates/family_rubric_template.md`. Keep the file compact so free-tier ch
 
 ## Next step / Handoff
 
-- During onboarding, return to `skills/00-onboarding/SKILL.md` so the family can score a first real candidate.
-- If the family already has a profile in hand, hand off to `skills/02-candidate-scoring/SKILL.md`.
+- During onboarding, return to `skills/00-onboarding/SKILL.md` so the family can screen a candidate list and build a first shortlist.
+- If the family already has candidate profiles in hand, hand off to `skills/02-candidate-scoring/SKILL.md`.
 - If this skill ran because outreach found a thin pitch, return to `skills/04-outreach-followup/SKILL.md` and draft.

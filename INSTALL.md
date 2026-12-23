@@ -74,7 +74,22 @@ Some agents keep skills as folders. Others keep a **tool-based skill store** and
 5. Do not create a live `aupair_pipeline.csv` or `family_rubric.md` until onboarding asks for them.
 6. Go to **Section 5**.
 
-Install every skill, including optional `06-search-monitor`. Whether to *offer* the monitor is decided later from browser + routines.
+Install every skill, including optional `06-search-monitor`. Whether to *offer* the monitor is decided later from browser + routines, and only after explicit opt-in.
+
+### Meta Muse
+
+Use this subsection when the agent is Meta Muse.
+
+1. Skill store format: save skills with `snake_case` names `aupair_00_onboarding` through `aupair_06_search_monitor`. Put a `skill.yaml` beside each `SKILL.md`, and move the repo frontmatter into `skill.yaml`.
+2. Keep a working folder for relative paths: `adapters/`, `templates/`, `family_rubric.md`, and the tracker. Add a locations note so those relative references resolve from the skill store.
+3. After install, verify discoverability with skill search and confirm to the family that the guides are available.
+4. Credentials go through Secure Vault or the secure sign-in card only. Never put a password in chat, the repo, the tracker, prompts, logs, or memory.
+5. Browser fallback: if an in-app phone browser hits a generic sign-in error, switch to the cloud browser and reload-retry once before declaring a block. Report the exact error. Do not guess.
+6. Use tappable one-tap options for bounded choices, one question at a time: agency, intake mode, tracker type, driving importance, gating prompts, shortlist size, and the cut decision.
+7. Respect standing no-unprompted-contact rules. Search monitoring is explicit opt-in only. Never enable it during onboarding or a `TEST` run.
+8. If you amend a skill in the local skill store during a session, label that change **local-only** (not in GitHub) and summarize it so it can be upstreamed later.
+
+Then go to **Section 5**.
 
 ---
 
@@ -126,20 +141,20 @@ Speak in plain language. Do not say "skill", "manifest", or "adapter" unless ask
 1. Launch onboarding: `skills/00-onboarding/SKILL.md` (or the onboarding section of the web-chat starter prompt).
 2. Walk the family through setup **one question at a time**.
 3. Do not log into any agency site unless the family asks.
-4. Do not enable the optional search watch unless the agent has browser **and** routines, and the family says yes.
+4. Do not enable the optional search watch unless the agent has browser **and** routines, and the family explicitly opts in with schedule, threshold, and notification surface. Never enable it during a `TEST` run.
 5. Follow the end-to-end workflow in `manifest.json` → `workflow`. Do not leave the family between steps.
 
 ## 5a. End-to-end workflow
 
 After install, string the skills in this order:
 
-1. `00-onboarding` — agency, tracker, then hand off to rubric setup
-2. `01-family-rubric` — must-haves, dealbreakers, weights, and an honest family and location pitch
-3. `02-candidate-scoring` — score the first real candidate with evidence
-4. `03-pipeline-crm` — log that candidate on the shared tracker
-5. Offer `04-outreach-followup` (tailored first message, location differentiation, optional translation, draft only) or `05-interview-coach` (candidate-specific questions)
+1. `00-onboarding` — agency, tracker, host-family profile, then rubric gaps
+2. `01-family-rubric` — read the profile first, then fill must-haves, dealbreakers, weights, driving standard, and an honest family and location pitch
+3. `02-candidate-scoring` — screen the list, then deep-score a sequential batch (default 5) with must-have and start-date gates above the fit score
+4. `03-pipeline-crm` — log each scored candidate, then read the rows back
+5. Prompt the cut decision, then carry chosen candidates into `04-outreach-followup` (English first, structured opener, location differentiation, draft only) and later `05-interview-coach`
 
-Later loops reuse the same chain: score → log → draft or interview. Optional `06-search-monitor` feeds new high-fit candidates back into `02`, `03`, and `04`. After each skill, name the next action.
+Later loops reuse the same chain: score → log → cut → draft or interview. Optional `06-search-monitor` feeds new high-fit candidates back into `02`, `03`, and `04` only after explicit opt-in. After each skill, name the next action.
 
 ---
 
@@ -151,4 +166,5 @@ Later loops reuse the same chain: score → log → draft or interview. Optional
 - [ ] Pipeline template available
 - [ ] No agency password requested
 - [ ] Onboarding started
-- [ ] End-to-end workflow known (`00` → `01` → `02` → `03` → `04` or `05`)
+- [ ] End-to-end workflow known (`00` → `01` → `02` → `03` → cut decision → `04` then `05`)
+- [ ] Meta Muse skill names, `skill.yaml`, working-folder locations, and Secure Vault rules followed when the agent is Muse

@@ -15,7 +15,7 @@ Draft personalized outreach that shows why this family and location would be a g
 - "who needs a follow-up?"
 - "X replied"
 - After a candidate is shortlisted
-- After onboarding's first scored candidate, when the family wants to reach out
+- After the family chooses which shortlisted candidates to pursue
 
 ## Inputs
 
@@ -26,7 +26,8 @@ Draft personalized outreach that shows why this family and location would be a g
 - Chat state if available (last seen, candidate local time, last messages)
 - Adapter contacting notes and messaging policy
 - Candidate languages, when known
-- Score summary and must-have result from `notes` or the latest scorecard
+- Score summary, must-have result, timing gate, missing driving evidence, and contact-channel check from `notes` or the latest scorecard
+- Family WhatsApp/phone and email, only if the family explicitly provides them for outreach
 
 ## Outputs
 
@@ -48,16 +49,22 @@ Draft personalized outreach that shows why this family and location would be a g
 
 ## Workflow
 
-1. **High-fit focus and tailored outreach.** Prefer candidates who cleared must-haves and scored well against the rubric. If the family asks who to write first, start with the highest-fit waiting candidates. In every draft, cite specific details from the candidate's profile, references, and score/rubric fit (with the source). Keep the note warm and concise, with 1–2 easy questions. Use `original_profile_link` to reopen the full profile when needed.
+1. **High-fit focus and tailored outreach.** Prefer candidates the family chose from the shortlist, especially those who cleared must-haves, passed the start-date gate, and scored well against the rubric. If the family asks who to write first, start with the highest-fit waiting candidates. In every draft, cite specific details from the candidate's profile, references, and score/rubric fit (with the source). Use `original_profile_link` to reopen the full profile when needed.
 2. **Honest family and location differentiation.** Check `family_location_pitch` in `family_rubric.md` for the family's real pitch: home, neighborhood, schools, community, lifestyle, schedule, proximity to nature, cities, transit, or universities, and what makes a year there genuinely great. This matters especially when the family is outside headline metro areas such as New York, Los Angeles, or Miami.
    - If the pitch is missing or thin, pause drafting. Ask 2–3 quick plain-English questions, one at a time or as a brief pair, to capture real differentiators. Confirm the wording, save it back to `family_location_pitch` in `family_rubric.md`, then draft.
    - Never invent generic fluff such as "great community" or "wonderful lifestyle" without a real detail from the family.
    - Weave the confirmed differentiators naturally into first messages and follow-ups so the candidate sees why this family and location is an attractive year, alongside the childcare details.
-3. **Transparent AI-assisted native-language translation.** When the candidate's native language differs from the family's, offer a bilingual or native-language draft as well as the family's language. Keep the meaning faithful. Add a simple, honest transparency note that translation was AI-assisted, for example: "I wrote this with AI translation help so I could share our thoughts clearly."
-4. **`DRAFT_ONLY`.** Show the draft and wait. The parent copies/sends, or explicitly approves a send by an agent that can do so.
-5. **Response-rate and timeout discipline.** After a confirmed send, record the outreach timestamp in tracker `notes` (ISO 8601 with offset). Warn at `followup_warning_hours` from the rubric (typically 36) before the agency timeout named in the adapter. Suggest a light follow-up draft or moving on. Track last seen and candidate time zone in chat, and suggest good times to reach out in the candidate's time zone.
-6. **Fast handoff from agency portal chat to real conversation.** Once mutual interest appears, draft a warm message proposing WhatsApp, iMessage, or a short video call while momentum is still there. Respect the agency adapter's messaging policy. Once moved off-app, tracking relies on parents telling you what happened.
-7. After sending (confirmed by parent), append a short follow-up reminder to `notes` (last contacted time and when to nudge). Preserve any family-written notes already in the cell.
+3. **Structured intra-app first message.** Check the latest contact-channel report. When no direct contact is exposed on the profile, default to this intra-app opener:
+   - (a) a tailored opening line referencing a specific profile detail
+   - (b) 1–2 honest family/location differentiators
+   - (c) 1–2 easy fit questions covering missing must-haves or unknowns, including missing driving evidence
+   - (d) the family's WhatsApp/phone and email, using placeholders such as `[family WhatsApp]` and `[family email]` unless the family explicitly provides them for outreach, plus an explicit invitation to move to WhatsApp/iMessage and a request for her number
+   Follow the agency adapter's messaging policy. The parent sends. Never send automatically.
+4. **English first, then native-language outreach.** Always show the family the **English version first** to approve, then the candidate-language version to send. Do this even if the family speaks the candidate's language. Keep the meaning faithful. Add a simple, honest transparency note that translation was AI-assisted, for example: "I wrote this with AI translation help so I could share our thoughts clearly."
+5. **`DRAFT_ONLY`.** Show the draft and wait. The parent copies/sends, or explicitly approves a send by an agent that can do so.
+6. **Response-rate and timeout discipline.** After a confirmed send, record the outreach timestamp in tracker `notes` (ISO 8601 with offset). Warn at `followup_warning_hours` from the rubric (typically 36) before the agency timeout named in the adapter. Suggest a light follow-up draft or moving on. Track last seen and candidate time zone in chat, and suggest good times to reach out in the candidate's time zone.
+7. **Fast handoff from agency portal chat to real conversation.** Once mutual interest appears, draft a warm message proposing WhatsApp, iMessage, or a short video call while momentum is still there. Respect the agency adapter's messaging policy. Once moved off-app, tracking relies on parents telling you what happened.
+8. After sending (confirmed by parent), append a short follow-up reminder to `notes` (last contacted time and when to nudge). Preserve any family-written notes already in the cell. If the run is in `TEST` mode, keep the `TEST` tag in `notes`.
 
 ## Human-in-the-loop
 

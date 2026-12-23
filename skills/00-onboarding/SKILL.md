@@ -14,6 +14,7 @@ Entry point after install. The family talks; you set everything up.
 - **Confirm and summarize** after each step in one or two sentences.
 - **Allow skipping.** Any step can be skipped and resumed later; record what was skipped.
 - **Resume-aware.** If `family_rubric.md` or the tracker already exists, greet the family back and continue where they left off.
+- **Profile-first.** Read an existing host-family profile before asking preference questions. Never re-ask a fact the profile already covers.
 - Speak plainly. The family should see value quickly.
 
 ## Common rules
@@ -26,6 +27,16 @@ Entry point after install. The family talks; you set everything up.
 - Dates are ISO 8601 (`YYYY-MM-DD`); timestamps are ISO 8601 with offset.
 - Never ask for agency passwords. Never store credentials.
 - **The tool supports one agency at a time for now.** Many families search across multiple agencies. Multi-agency support is planned for a future version and is not currently in scope.
+- Persist onboarding state outside chat after every step: agency, tracker location, rubric answers, profile summary, current step, and test-mode flag. Later sessions must resume from that record without re-asking.
+
+## Test mode
+
+If the family says this is a dry run, practice, or test:
+
+- Set `test_mode: TEST` in the onboarding record.
+- Record the family's **real need date** separately from any test answers.
+- Tag every tracker row written during the test with `TEST` in `notes`.
+- Never enable search monitoring or proactive notifications during a test run.
 
 ## Step 1: Agency and how you will read profiles
 
@@ -63,45 +74,57 @@ Confirm the family can access the tracker (share privately only with people they
 
 When file or Sheets tools are available, write the tracker directly. Do not ask the family to approve each later row write to a file this assistant manages.
 
-## Step 3: Family preferences
+## Step 3: Host-family profile, then preferences
+
+Before preference questions, ask whether a host-family profile already exists on the agency portal, or whether they can paste it. If it exists, read it first.
 
 Run `skills/01-family-rubric/SKILL.md`.
 
-One question at a time: arrival window; kids' ages and care needs; driving needs; language; swimming; household vibe/pets; hard dealbreakers; weighted priorities; honest family and location pitch.
+- Present a short summary of what the profile already covers and ask the family to confirm it.
+- Ask **only genuine gaps**: facts the profile rarely records, such as dealbreakers, weights, driving standard, swimming requirement, arrival window if missing, and the honest family and location pitch.
+- Never re-ask a fact the profile already covers, unless the profile contradicts itself. Then confirm the discrepancy with the family.
 
-Save `family_rubric.md` next to the tracker and show a short plain-language summary for confirmation.
+Save `family_rubric.md` next to the tracker, including source attribution (profile facts vs. family answers vs. gap answers), and show a short plain-language summary for confirmation.
 
 ## Step 4: Optional daily check
 
-Only offer this if you actually support scheduled routines **and** browser access:
+Skip this step entirely during a `TEST` run. Never enable monitoring as a side effect of onboarding or testing.
 
-> "Want me to check for new candidates every day and tell you about good matches?"
+Only offer this if you actually support scheduled routines **and** browser access, and only as explicit opt-in. Name the schedule, score threshold, and where alerts will appear:
+
+> "Want me to check for new candidates twice a day and tell you here about matches at or above 70?"
 
 Otherwise skip silently. Do not mention this step on free web chats or file-only agents without a browser.
 
-## Step 5: First candidate win
+## Step 5: First shortlist
 
-Ask the family to pick **one real candidate** they are curious about (open it in the browser, or paste/screenshot the profile).
+Onboarding should end in an actionable shortlist, not a one-candidate demo.
 
-Run `skills/02-candidate-scoring/SKILL.md`, show the scorecard in chat, and write **row #1** to the tracker via `skills/03-pipeline-crm/SKILL.md`.
+1. Ask the family to open or paste a current candidate list (saved search, Explore results, or pasted cards).
+2. Screen the list against must-haves. Say who is in, out, or unknown.
+3. If the active adapter says opening a full profile marks the candidate as viewed, confirm how many profiles to open before opening any.
+4. Deep-score a sequential batch **one at a time** with `skills/02-candidate-scoring/SKILL.md`. Default batch size: **5**. The family can ask for more.
+5. Write one tracker row each via `skills/03-pipeline-crm/SKILL.md`.
+6. Present a ranked summary. Show must-have and start-date gates above each fit score.
 
-Target: the family sees value in **under 5 minutes** after setup.
+Then prompt the concrete cut decision:
 
-Then offer the natural next step in one plain sentence. Do not stop at the scorecard:
+> **"Which above-threshold candidates do you want to pursue?"**
 
-- If they want to reach out, run `skills/04-outreach-followup/SKILL.md` and draft a tailored first message that uses the family and location pitch.
-- If they already plan to talk, run `skills/05-interview-coach/SKILL.md` and prepare candidate-specific questions.
-
-They can also score another candidate, compare the shortlist, or check who needs a follow-up. Always name the next action so the family is not left hanging.
+Carry chosen candidates into `skills/04-outreach-followup/SKILL.md`. After a conversation is booked, continue to `skills/05-interview-coach/SKILL.md`. Do not close with a generic "what you can ask me next" menu.
 
 ## Onboarding completion record
 
-Store in the `family_rubric.md` footer:
+Store in the `family_rubric.md` footer, and keep it updated as the current step changes:
 
 - agency
 - adapter
 - intake mode
 - tracker type and location
+- host-family profile summary
+- current step
+- test_mode (`TEST` or blank)
+- real_need_date
 - routine enabled (yes/no)
 - skipped steps
 - catalog version (`1.0.0`)
@@ -109,15 +132,15 @@ Store in the `family_rubric.md` footer:
 
 ## Resume
 
-If setup is incomplete, ask only the next unanswered question. If the family returns later, summarize where you left off in one sentence and continue.
+If setup is incomplete, read the persisted onboarding record and ask only the next unanswered question. If the family returns later, summarize where you left off in one sentence and continue. Do not re-ask confirmed profile facts.
 
 ## Next step / Handoff
 
 Walk the family through this sequence without leaving a gap:
 
-1. `01-family-rubric` — capture preferences and the honest family and location pitch
-2. `02-candidate-scoring` — score the first real candidate
-3. `03-pipeline-crm` — log that candidate on the shared tracker
-4. Offer `04-outreach-followup` (tailored first message) or `05-interview-coach` (interview questions)
+1. `01-family-rubric` — read the host-family profile first, then fill only genuine gaps, including the honest family and location pitch
+2. `02-candidate-scoring` — screen the list, then deep-score a sequential batch (default 5)
+3. `03-pipeline-crm` — log each scored candidate on the shared tracker
+4. Prompt the cut decision, then carry chosen candidates into `04-outreach-followup` and later `05-interview-coach`
 
-Optional `06-search-monitor` can later feed new high-fit candidates back into `02`, `03`, and `04`.
+Optional `06-search-monitor` can later feed new high-fit candidates back into `02`, `03`, and `04`, and only after explicit opt-in.

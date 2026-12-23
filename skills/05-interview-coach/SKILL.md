@@ -62,9 +62,9 @@ If the family's notes describe a schedule that would break one of these limits, 
 
 Generate **candidate-specific questions probing weak spots**:
 
-- actual daily/highway driving vs. license year
+- actual commute / city vs. highway-country driving vs. license year
 - real hours with the target kid ages
-- reference follow-ups (hours, duties, employer)
+- reference follow-ups by tier (employer hours, family hours, personal recommendation)
 - personality-report friction points, using the assessment named in the active adapter when one exists
 - gaps flagged as missing/unverified
 
