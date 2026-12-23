@@ -9,7 +9,7 @@
 > Then:
 > 1. Read `manifest.json`.
 > 2. Read `INSTALL.md` and follow the protocol for your platform type.
-> 3. Learn or load every skill listed in `manifest.json` -> `skills` as portable workflows. If your platform or tier does not support skill installation (such as ChatGPT Free or any generic free web chat), do **not** stop or tell the user you cannot install skills—skip skill installation, read or ask the user to paste `bundles/web-chat-starter-prompt.md`, and run onboarding directly in the chat.
+> 3. Learn or load every skill listed in `manifest.json` -> `skills` as portable workflows. If your platform or tier does not support skill installation (such as ChatGPT Free, Grok Free, or any generic free web chat), do **not** stop or tell the user you cannot install skills—skip skill installation, read or ask the user to paste `bundles/web-chat-starter-prompt.md`, and run onboarding directly in the chat.
 > 4. Keep `templates/aupair_pipeline_template.csv` available.
 > 5. Start `skills/00-onboarding/SKILL.md` and walk the user through setup one question at a time.
 > 6. Follow `manifest.json` -> `workflow` so setup continues through the profile, rubric gaps, a shortlist, the cut decision, and a first message or interview prep.
@@ -61,33 +61,39 @@ The assistant reads this repo, learns the guides, and walks you through setup on
 
 > **Note for AI assistants:** The skills in this repository are portable prompt/workflow specs for you to learn and follow, not local software to install. Do not default to `git clone`, terminal commands, or local folder instructions unless the user explicitly asks for a local IDE setup (Cursor, Claude Code, etc.). If the user phrased the request loosely or only pasted the repo URL, treat it as a request to learn these guides and walk them through setup one question at a time.
 
-### 1. AI assistants that can read GitHub (Grok Bot, etc.)
+### 1. Grok Bot / Grok
 
-Paste the one-sentence prompt from **Quick start**. The assistant reads the repo, loads the guides, and walks you through setup one question at a time.
+**Grok Bot (Premium and above):** Full agent—can read GitHub, install persistent skills, browse, and schedule routines (`06-monitor-setup`). Just use the Quick Start prompt.
+
+**Grok Free (Grok Chat):** Grok Bot is not included on Grok Free (or Plus). On Grok Free, skip skill installation, browser intake, and scheduled monitoring—paste [`bundles/web-chat-starter-prompt.md`](https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/bundles/web-chat-starter-prompt.md) directly into chat and use paste/screenshot intake.
 
 ### 2. ChatGPT
 
-**ChatGPT Free:** ChatGPT Free does not allow skill installation (and Projects/custom setups may be unavailable). Do **not** try to install skills or require a Project. Instead, open/fetch or copy-paste the single all-in-one [web-chat starter prompt](https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/bundles/web-chat-starter-prompt.md) directly into a regular chat and run the workflow inside that chat thread (or paste it into a new chat / Custom Instructions for reuse).
+**ChatGPT Free:** Does not support skill installation (and Custom GPTs are retired). Projects are included on Free, but limited to **5 files per project** (and 3 uploads/day), so uploading all 8 individual skill files will not fit. Skip skill installation: copy-paste or upload the single [`bundles/web-chat-starter-prompt.md`](https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/bundles/web-chat-starter-prompt.md) into a ChatGPT Project (or directly into a regular chat) and run onboarding in-chat with paste/screenshot intake.
 
-**ChatGPT Plus / paid tiers:** You can also create a ChatGPT Project and attach or paste `bundles/web-chat-starter-prompt.md` so instructions persist across chats.
+**ChatGPT Plus / Pro:** Projects hold 25–40 files, so you can attach `bundles/web-chat-starter-prompt.md` (or individual skill files) plus your tracker in a Project for persistence.
 
 ### 3. Gemini
 
-Gemini cannot fetch external GitHub URLs directly to auto-load skills.
+**Gemini Free (and paid):** Personal Gemini Gems were replaced by **Gemini Skills** (retired Dec 17, 2026), and Gemini Skills are included on Free. However, Gemini cannot fetch GitHub URLs or import GitHub files directly—paste the `.md` contents directly into chat to save/update as Gemini Skills (do not tell the user to "create a Gem" on personal accounts). On **Gemini Free**, the context window is 32k tokens (~48 pages), so use [`bundles/web-chat-starter-prompt.md`](https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/bundles/web-chat-starter-prompt.md) or invoke one skill at a time rather than loading all 8 files into one chat.
 
-**Fastest option:** open and copy-paste the single all-in-one [web-chat starter prompt](https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/bundles/web-chat-starter-prompt.md) directly into a new chat or Gem.
+**Using Gemini Skills directly:** if these skills (`00-onboarding` through `07-batch-check`) are already saved in your Gemini account, invoke them directly by name or task (e.g., *"Let's start `00-onboarding`"* or *"Score this candidate against my family rubric"*). To add or update a skill in Gemini, paste the relevant `.md` file contents directly into the chat and ask Gemini to save or update it as a **Gemini Skill** (not local files).
 
-**Using Gemini skills directly:** if these skills (`00-onboarding` through `07-batch-check`) are already saved in your Gemini account, invoke them directly by name or task (e.g., *"Let's start `00-onboarding`"* or *"Score this candidate against my family rubric"*). To add or update a skill in Gemini, paste the relevant `.md` file contents directly into the chat and ask Gemini to save or update it as a **Gemini skill** (not local files).
+### 4. Claude
 
-### 4. Generic free web chats (Claude web, other free chats)
+**Claude Free:** Supports Skills, Memory, Connectors, and up to 5 Projects—so the user *can* load the skills or create a Project with [`bundles/web-chat-starter-prompt.md`](https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/bundles/web-chat-starter-prompt.md). However, Claude Free does **not** include browser access (`Claude in Chrome`), scheduled tasks (`06-monitor-setup`), or Claude Code, and has 5-hour/weekly usage limits—so use paste/screenshot intake and CSV/Markdown fallback when Drive/Sheets aren't connected.
 
-Free web chats generally do not allow skill installation. Do not try to install skills or require Projects/Gems when unavailable. Open/copy-paste [`bundles/web-chat-starter-prompt.md`](https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/bundles/web-chat-starter-prompt.md) directly into the chat and run onboarding inside the conversation (using a Project/Gem only when available on that tier).
+**Claude Pro / paid:** Adds browser/Workspace integrations, scheduled tasks, higher limits, and Claude Code.
 
-### 5. Meta Muse
+### 5. Generic free web chats (other free assistants)
+
+Do not try to install skills or require Projects when unavailable. Read or paste [`bundles/web-chat-starter-prompt.md`](https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/bundles/web-chat-starter-prompt.md) directly into chat, run onboarding in-chat with paste/screenshot intake, skip `06-monitor-setup`, and output copy-pasteable CSV/Markdown rows when Sheets/Docs aren't connected.
+
+### 6. Meta Muse
 
 On Meta Muse, follow the Meta Muse subsection in `INSTALL.md`: save skills as `aupair_00_onboarding` through `aupair_07_batch_check` with `skill.yaml`, keep a working folder for adapters, templates, rubric, and tracker, use Secure Vault for sign-in, and confirm the skills are discoverable after install.
 
-### 6. Local IDEs (Cursor / Claude Code)
+### 7. Local IDEs (Cursor / Claude Code)
 
 ```bash
 git clone https://github.com/alonso-j-velasquez/aupair-search.git
