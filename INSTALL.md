@@ -44,7 +44,7 @@ Then classify:
 
 - **A. Full agent** — persistent skills, and usually browser. Routines optional. Examples: Grok Bot (Premium and above), Meta Muse, Claude Code, Cursor.
 - **B. File-capable agent** — can read/write files, no skill store and/or no browser.
-- **C. Free web chat** — Grok Free, ChatGPT, Gemini, Claude Free, or similar. Follow the dedicated platform subsection in **Section 4**. Some free tiers can persist skills or Projects; still use paste/screenshot intake when browser access is unavailable.
+- **C. Free web chat** — Grok Free, ChatGPT, Gemini, Claude Free, or similar. Follow the dedicated platform subsection in **Section 4**. Some free tiers can persist skills or Projects. Choose browser intake or paste / screenshot / Print-to-PDF intake from the browser capability you actually have right now. Do not assume a free tier never has a browser.
 
 Graceful degradation (from the spec):
 
@@ -52,10 +52,10 @@ Graceful degradation (from the spec):
 | --- | --- | --- | --- |
 | Install | Register or copy skills into the skill store; keep `adapters/` and `templates/` in a working folder | Keep files in working folder; read per task | Follow the platform subsection in Section 4; usually user uploads/pastes `bundles/web-chat-starter-prompt.md` |
 | Persistence | Skill store + tracker file | Tracker file | Project, Gemini Skills, or starter-prompt instructions + tracker the user re-uploads or links |
-| Candidate intake | Path A: browser, user signs in | Path B: paste / screenshots / print-to-PDF | Path B |
-| Tracker write | Write CSV or Sheet directly; do not ask for confirmation on every row | Write CSV directly; do not ask for confirmation on every row | Print new/updated CSV rows for the user to paste; or edit Sheet if connected |
-| Monitor setup (`06`) | Offered if browser + routines, after explicit opt-in | Not offered | Not offered |
-| Batch check (`07`) | On demand or on schedule | On-demand paste of search-result cards | On-demand paste of search-result cards; output copy-pasteable CSV rows |
+| Candidate intake | Path A if a signed-in browser is available; otherwise Path B | Path A if a signed-in browser is available; otherwise Path B | Path A if a signed-in browser is available right now; otherwise Path B (paste / screenshots / Print-to-PDF) |
+| Tracker write | Write CSV or Sheet directly; do not ask for confirmation on every row | Write CSV directly; do not ask for confirmation on every row | Default to copy-pasteable CSV/Sheets rows; write directly when Sheets or file tools are connected |
+| Monitor setup (`06`) | Optional (full / paid agents with routines); offered only if browser + routines, after explicit opt-in | Not offered | Not offered |
+| Batch check (`07`) | On demand or on schedule | On-demand paste or browser read of search-result cards | On-demand paste or browser read of search-result cards; output copy-pasteable CSV rows when Sheets is not connected |
 | Follow-up reminders | Routine possible | On request in chat | On request in chat |
 
 ---
@@ -81,7 +81,7 @@ Some agents keep skills as folders. Others keep a **tool-based skill store** and
 5. Do not create a live `aupair_pipeline.csv` or `family_rubric.md` until onboarding asks for them.
 6. Go to **Section 5**.
 
-Install every skill, including optional `06-monitor-setup` and core `07-batch-check`. Whether to *offer* scheduled monitoring is decided later from browser + routines, and only after explicit opt-in.
+Install every skill, including optional `06-monitor-setup` (full / paid agents with routines) and core on-demand `07-batch-check`. Whether to *offer* scheduled monitoring is decided later from browser + routines, and only after explicit opt-in.
 
 ### Meta Muse
 
@@ -114,7 +114,9 @@ Then go to **Section 5**.
 
 Speak in plain language. Do not say "skill", "manifest", or "adapter" unless asked.
 
-Do not tell the user to clone the repo or run terminal commands. Follow the dedicated subsection for your platform and tier. If that tier does not support skill installation, do **not** stop or refuse—skip skill installation, read or have the user paste `bundles/web-chat-starter-prompt.md`, and start onboarding in the chat.
+Do not tell the user to clone the repo or run terminal commands. Assume the user may be on a free tier. Treat `bundles/web-chat-starter-prompt.md` as a first-class path. Follow the dedicated subsection for your platform and tier. If that tier does not support skill installation, do **not** stop or refuse—skip skill installation, read or have the user paste `bundles/web-chat-starter-prompt.md`, and start onboarding in the chat.
+
+Choose intake from the browser capability you actually have right now: browser intake and paste / screenshot / Print-to-PDF intake are equal first-class paths. Default to copy-pasteable CSV/Sheets rows and copy-pasteable Interview Guides whenever Google Sheets/Docs aren't directly connected, and write directly when they are. `06-monitor-setup` is **Optional (full / paid agents with routines)**; keep on-demand `07-batch-check` in core. On free tiers with tight context windows or session caps, tell the user to start a fresh chat per batch or interview, pasting just `family_rubric.md` plus the relevant tracker row.
 
 1. If you can fetch files, download:
    - `bundles/web-chat-starter-prompt.md`
@@ -126,17 +128,21 @@ Do not tell the user to clone the repo or run terminal commands. Follow the dedi
 
 ### Grok Free (Grok Chat)
 
-Grok Bot is not included on Grok Free (or Plus). Skip skill installation, browser intake, and scheduled monitoring (`06-monitor-setup`). Read or have the user paste `bundles/web-chat-starter-prompt.md` directly into chat and use paste/screenshot intake. Start onboarding immediately. Do **not** stop or refuse because Grok Bot, skills, or routines are unavailable.
+Grok Bot (persistent skills, browser, routines) starts on Premium and has no free tier. Grok Free is Grok Chat only. Skip skill installation, browser intake, and scheduled monitoring (`06-monitor-setup`). Read or have the user paste `bundles/web-chat-starter-prompt.md` directly into chat and use paste/screenshot intake. Start onboarding immediately. Do **not** stop or refuse because Grok Bot, skills, or routines are unavailable.
 
 ### ChatGPT
 
-**ChatGPT Free:** Does not support skill installation (and Custom GPTs are retired). Projects are included on Free, but limited to **5 files per project** (and 3 uploads/day), so uploading all 8 individual skill files will not fit. Skip skill installation: copy-paste or upload the single `bundles/web-chat-starter-prompt.md` into a ChatGPT Project (or directly into a regular chat) and run onboarding in-chat with paste/screenshot intake. Do **not** stop or refuse because skills are not supported. Immediately start onboarding.
+**ChatGPT Free:** Does not support skill installation (and Custom GPTs are retired). Projects are included on Free, but limited to **5 files per project** (and 3 uploads/day), so uploading all 8 individual skill files will not fit. Skip skill installation: copy-paste or upload the single `bundles/web-chat-starter-prompt.md` into a ChatGPT Project (or directly into a regular chat) and run onboarding in-chat. Do **not** stop or refuse because skills are not supported. Immediately start onboarding.
+
+**Browser:** The ChatGPT desktop app includes a built-in browser, and the Chrome/Edge extension can read open tabs. Autonomous multi-step browser agent runs are gated or tightly limited on Free. Use browser intake when that capability is actually available; paste/screenshot works everywhere.
 
 **ChatGPT Plus / Pro:** Projects hold 25–40 files, so you can attach `bundles/web-chat-starter-prompt.md` (or individual skill files) plus the user's tracker in a Project for persistence. If a Project is unavailable, paste the starter prompt into a regular chat and run onboarding there.
 
 ### Gemini
 
 **Gemini Free (and paid):** Personal Gemini Gems were replaced by **Gemini Skills** (retired Dec 17, 2026), and Gemini Skills are included on Free. Gemini cannot fetch GitHub URLs or import GitHub files directly—have the user paste the `.md` contents directly into chat to save/update as Gemini Skills. Do **not** tell the user to "create a Gem" on personal accounts. On **Gemini Free**, the context window is 32k tokens (~48 pages), so use `bundles/web-chat-starter-prompt.md` or invoke one skill at a time rather than loading all 8 files into one chat.
+
+**Browser:** Google's **Gemini Agent** tab is free on eligible personal accounts (US/CA/AU/KR) with limited free usage and can browse/act in Chrome or a cloud browser. The free **Gemini in Chrome** side panel can read the open tab. Chrome Auto Browse starts on paid Google AI Plus. Use browser intake when that capability is actually available; otherwise paste, screenshot, or Print-to-PDF.
 
 - **Fastest option:** have the user open and copy-paste the all-in-one starter prompt from `bundles/web-chat-starter-prompt.md` (raw link above) directly into a new chat.
 - **Gemini Skills:** if the user already has these skills (`00-onboarding` through `07-batch-check`) saved in Gemini, they can invoke them by name or task. To add or update a skill, the user pastes the relevant `.md` file contents into the chat and asks Gemini to save or update it as a **Gemini Skill** (not as local files). Individual skill files:
@@ -151,13 +157,13 @@ Grok Bot is not included on Grok Free (or Plus). Skip skill installation, browse
 
 ### Claude
 
-**Claude Free:** Supports Skills, Memory, Connectors, and up to 5 Projects—so the user *can* load the skills or create a Project with `bundles/web-chat-starter-prompt.md`. Claude Free does **not** include browser access (`Claude in Chrome`), scheduled tasks (`06-monitor-setup`), or Claude Code, and has 5-hour/weekly usage limits—so use paste/screenshot intake and CSV/Markdown fallback when Drive/Sheets aren't connected. Skip `06-monitor-setup`.
+**Claude Free:** Supports Skills, Memory, Connectors, and up to 5 Projects—so the user *can* load the skills or create a Project with `bundles/web-chat-starter-prompt.md`. Claude Free has **no browser**: `Claude in Chrome` and the Claude desktop built-in browser are Pro/paid only. It also has no scheduled tasks (`06-monitor-setup`) and no Claude Code, and it has 5-hour/weekly usage limits—so use paste/screenshot intake, CSV/Markdown fallback when Drive/Sheets aren't connected, and short chats that fit those limits. Skip `06-monitor-setup`. Tell the user to start a fresh chat per batch or interview, pasting just `family_rubric.md` plus the relevant tracker row.
 
 **Claude Pro / paid:** Adds browser/Workspace integrations, scheduled tasks, higher limits, and Claude Code. Offer `06-monitor-setup` only after explicit opt-in, and only when browser and routines are actually available.
 
 ### Generic free web chats
 
-Other free assistants generally do not allow skill installation. Do **not** try to install skills or require Projects when unavailable. Do **not** stop or refuse because skills or Projects are not supported. Read or have the user paste `bundles/web-chat-starter-prompt.md` directly into chat, run onboarding in-chat with paste/screenshot intake, skip `06-monitor-setup`, and output copy-pasteable CSV/Markdown rows when Sheets/Docs aren't connected. Start onboarding immediately.
+Other free assistants generally do not allow skill installation. Do **not** try to install skills or require Projects when unavailable. Do **not** stop or refuse because skills or Projects are not supported. Read or have the user paste `bundles/web-chat-starter-prompt.md` directly into chat and run onboarding in-chat. Use browser intake if the assistant has it; otherwise use paste/screenshot intake. Output copy-pasteable Sheets/Docs rows and Interview Guides when those tools aren't connected. Skip `06-monitor-setup`. Tell the user to start a fresh chat per batch or interview, pasting just `family_rubric.md` plus the relevant tracker row. Start onboarding immediately.
 
 After the platform subsection above:
 
@@ -184,7 +190,7 @@ After install, string the skills in this order:
 3. `02-candidate-scoring` — screen the list, then deep-score a sequential batch (default 5) with must-have and start-date gates above the fit score
 4. `03-pipeline-crm` — log each scored candidate, then read the rows back
 5. Prompt the cut decision, then carry chosen candidates into `04-outreach-followup` (English first, structured opener, location differentiation, draft only) and later `05-interview-guide-builder`
-6. After the first shortlist and cut decision, offer optional `06-monitor-setup` as the final step of one-time setup
+6. After the first shortlist and cut decision, offer optional `06-monitor-setup` as the final step of one-time setup only on full / paid agents with routines
 
 `06-monitor-setup` creates, updates, or pauses the scheduled routine. That routine's run prompt invokes `07-batch-check`. `07-batch-check` is the candidate-batch check used on demand or on schedule: screen new candidates against saved `family_rubric.md`, skip already-tracked `agency_candidate_id`s and flag renames, score new matches, log them to `aupair_pipeline`, and alert the user for the cut decision and `DRAFT_ONLY` outreach. Never message automatically. Offer scheduled setup only after explicit opt-in naming schedule, threshold (70+), and alert channel, and never during a `TEST` run. Later loops reuse the same chain: score → log → cut → draft or interview. After each skill, name the next action.
 

@@ -51,43 +51,59 @@ The CSV/spreadsheet is intentionally a lightweight index. Families use it to ori
 
 ## Quick start
 
-Tell your AI assistant:
+Start from the assumption that you may be on a free tier. The single all-in-one starter prompt is a first-class path.
+
+**Free-tier and web-chat path:** open and copy-paste [`bundles/web-chat-starter-prompt.md`](https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/bundles/web-chat-starter-prompt.md) into your chat (or into a Project, Gemini Skill, or Custom Instructions when that platform supports it). Then say **let's start**.
+
+**Full-agent path:** if your assistant can read GitHub and install persistent skills, tell it:
 
 > Read https://github.com/alonso-j-velasquez/aupair-search, learn these au pair search guides (not as local code), and walk me through setup one question at a time.
 
-The assistant reads this repo, learns the guides, and walks you through setup one question at a time. You do not need to edit config files or read this README to get started.
+The 8 modular `skills/` files remain the path for full agents and skill-capable platforms.
+
+**Intake:** browser intake and paste / screenshot / Print-to-PDF intake are equal first-class paths. The assistant should use whichever browser capability it actually has right now. If it can open the agency site in a browser you can sign into, it can read profiles there. Otherwise, paste, screenshot, or Print-to-PDF.
+
+**Output:** when Google Sheets or Docs are not directly connected, the assistant returns copy-pasteable CSV/Sheets rows and copy-pasteable Interview Guides. When those tools are connected, it writes directly.
+
+**Free-tier tip:** start a fresh chat per candidate batch or interview, pasting just `family_rubric.md` plus the relevant tracker row. That keeps tighter free context windows (for example Gemini Free's 32k tokens) and 5-hour session caps (for example Claude Free) from running out mid-search.
+
+You do not need to edit config files or read this README to get started.
 
 ## Setup by Platform
 
-> **Note for AI assistants:** The skills in this repository are portable prompt/workflow specs for you to learn and follow, not local software to install. Do not default to `git clone`, terminal commands, or local folder instructions unless the user explicitly asks for a local IDE setup (Cursor, Claude Code, etc.). If the user phrased the request loosely or only pasted the repo URL, treat it as a request to learn these guides and walk them through setup one question at a time.
+> **Note for AI assistants:** The skills in this repository are portable prompt/workflow specs for you to learn and follow, not local software to install. Do not default to `git clone`, terminal commands, or local folder instructions unless the user explicitly asks for a local IDE setup (Cursor, Claude Code, etc.). If the user phrased the request loosely or only pasted the repo URL, treat it as a request to learn these guides and walk them through setup one question at a time. Assume the user may be on a free tier: offer `bundles/web-chat-starter-prompt.md` as a first-class path. Choose browser intake or paste / screenshot / Print-to-PDF intake from the browser capability you actually have right now. Do not assume a free tier never has a browser.
 
 ### 1. Grok Bot / Grok
 
-**Grok Bot (Premium and above):** Full agent—can read GitHub, install persistent skills, browse, and schedule routines (`06-monitor-setup`). Just use the Quick Start prompt.
+**Grok Bot (Premium and above):** Full agent—can read GitHub, install persistent skills, browse, and schedule routines (`06-monitor-setup`). Grok Bot starts on Premium and has no free tier. Just use the full-agent Quick Start prompt.
 
-**Grok Free (Grok Chat):** Grok Bot is not included on Grok Free (or Plus). On Grok Free, skip skill installation, browser intake, and scheduled monitoring—paste [`bundles/web-chat-starter-prompt.md`](https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/bundles/web-chat-starter-prompt.md) directly into chat and use paste/screenshot intake.
+**Grok Free (Grok Chat):** Grok Bot is not included on Grok Free (or Plus). Grok Free is Grok Chat only. Skip skill installation, browser intake, and scheduled monitoring—paste [`bundles/web-chat-starter-prompt.md`](https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/bundles/web-chat-starter-prompt.md) directly into chat and use paste/screenshot intake.
 
 ### 2. ChatGPT
 
-**ChatGPT Free:** Does not support skill installation (and Custom GPTs are retired). Projects are included on Free, but limited to **5 files per project** (and 3 uploads/day), so uploading all 8 individual skill files will not fit. Skip skill installation: copy-paste or upload the single [`bundles/web-chat-starter-prompt.md`](https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/bundles/web-chat-starter-prompt.md) into a ChatGPT Project (or directly into a regular chat) and run onboarding in-chat with paste/screenshot intake.
+**ChatGPT Free:** Does not support skill installation (and Custom GPTs are retired). Projects are included on Free, but limited to **5 files per project** (and 3 uploads/day), so uploading all 8 individual skill files will not fit. Skip skill installation: copy-paste or upload the single [`bundles/web-chat-starter-prompt.md`](https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/bundles/web-chat-starter-prompt.md) into a ChatGPT Project (or directly into a regular chat) and run onboarding in-chat.
+
+**Browser:** The ChatGPT desktop app includes a built-in browser, and the Chrome/Edge extension can read open tabs. Autonomous multi-step browser agent runs are gated or tightly limited on Free. Use browser intake when that capability is actually available; paste/screenshot works everywhere.
 
 **ChatGPT Plus / Pro:** Projects hold 25–40 files, so you can attach `bundles/web-chat-starter-prompt.md` (or individual skill files) plus your tracker in a Project for persistence.
 
 ### 3. Gemini
 
-**Gemini Free (and paid):** Personal Gemini Gems were replaced by **Gemini Skills** (retired Dec 17, 2026), and Gemini Skills are included on Free. However, Gemini cannot fetch GitHub URLs or import GitHub files directly—paste the `.md` contents directly into chat to save/update as Gemini Skills (do not tell the user to "create a Gem" on personal accounts). On **Gemini Free**, the context window is 32k tokens (~48 pages), so use [`bundles/web-chat-starter-prompt.md`](https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/bundles/web-chat-starter-prompt.md) or invoke one skill at a time rather than loading all 8 files into one chat.
+**Gemini Free (and paid):** Personal Gemini Gems were replaced by **Gemini Skills** (retired Dec 17, 2026), and Gemini Skills are included on Free. Gemini cannot fetch GitHub URLs or import GitHub files directly—paste the `.md` contents directly into chat to save/update as Gemini Skills (do not tell the user to "create a Gem" on personal accounts). On **Gemini Free**, the context window is 32k tokens (~48 pages), so use [`bundles/web-chat-starter-prompt.md`](https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/bundles/web-chat-starter-prompt.md) or invoke one skill at a time rather than loading all 8 files into one chat.
+
+**Browser:** Google's **Gemini Agent** tab is free on eligible personal accounts (US/CA/AU/KR) with limited free usage and can browse/act in Chrome or a cloud browser. The free **Gemini in Chrome** side panel can read the open tab. Chrome Auto Browse starts on paid Google AI Plus. Use browser intake when that capability is actually available; otherwise paste, screenshot, or Print-to-PDF.
 
 **Using Gemini Skills directly:** if these skills (`00-onboarding` through `07-batch-check`) are already saved in your Gemini account, invoke them directly by name or task (e.g., *"Let's start `00-onboarding`"* or *"Score this candidate against my family rubric"*). To add or update a skill in Gemini, paste the relevant `.md` file contents directly into the chat and ask Gemini to save or update it as a **Gemini Skill** (not local files).
 
 ### 4. Claude
 
-**Claude Free:** Supports Skills, Memory, Connectors, and up to 5 Projects—so the user *can* load the skills or create a Project with [`bundles/web-chat-starter-prompt.md`](https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/bundles/web-chat-starter-prompt.md). However, Claude Free does **not** include browser access (`Claude in Chrome`), scheduled tasks (`06-monitor-setup`), or Claude Code, and has 5-hour/weekly usage limits—so use paste/screenshot intake and CSV/Markdown fallback when Drive/Sheets aren't connected.
+**Claude Free:** Supports Skills, Memory, Connectors, and up to 5 Projects—so the user *can* load the skills or create a Project with [`bundles/web-chat-starter-prompt.md`](https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/bundles/web-chat-starter-prompt.md). Claude Free has **no browser**: `Claude in Chrome` and the Claude desktop built-in browser are Pro/paid only. It also has no scheduled tasks (`06-monitor-setup`) and no Claude Code, and it has 5-hour/weekly usage limits—so use paste/screenshot intake, CSV/Markdown fallback when Drive/Sheets aren't connected, and short chats that fit those limits.
 
 **Claude Pro / paid:** Adds browser/Workspace integrations, scheduled tasks, higher limits, and Claude Code.
 
 ### 5. Generic free web chats (other free assistants)
 
-Do not try to install skills or require Projects when unavailable. Read or paste [`bundles/web-chat-starter-prompt.md`](https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/bundles/web-chat-starter-prompt.md) directly into chat, run onboarding in-chat with paste/screenshot intake, skip `06-monitor-setup`, and output copy-pasteable CSV/Markdown rows when Sheets/Docs aren't connected.
+Do not try to install skills or require Projects when unavailable. Read or paste [`bundles/web-chat-starter-prompt.md`](https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/bundles/web-chat-starter-prompt.md) directly into chat and run onboarding in-chat. Use browser intake if the assistant has it; otherwise use paste/screenshot intake. Output copy-pasteable Sheets/Docs rows and Interview Guides when those tools aren't connected. Skip `06-monitor-setup`. Start a fresh chat per batch or interview, pasting just `family_rubric.md` plus the relevant tracker row.
 
 ### 6. Meta Muse
 
@@ -111,7 +127,7 @@ Copy the skill folders into your local `.cursor/skills/` or `.agents/skills/` di
 | `03-pipeline-crm` | Core | Keeps the shared shortlist: eleven fields, agency candidate IDs, original profile links, Interview Guide links, prior names, and notes. |
 | `04-outreach-followup` | Core | Drafts tailored messages that show why this family and location are a good year, with optional native-language translation and follow-up timing. You send every message. |
 | `05-interview-guide-builder` | Core | Builds a filled, editable Interview Guide for each candidate entering interview prep, then turns debrief notes into updated scores. |
-| `06-monitor-setup` | Optional | Sets up, changes, or pauses recurring search monitoring after explicit opt-in. |
+| `06-monitor-setup` | Optional (full / paid agents with routines) | Sets up, changes, or pauses recurring search monitoring after explicit opt-in. |
 | `07-batch-check` | Core | Checks a new candidate batch on demand or on schedule, logs new matches, and asks which ones to pursue. |
 
 ## What it does
@@ -123,9 +139,9 @@ Copy the skill folders into your local `.cursor/skills/` or `.agents/skills/` di
 - Uses that spreadsheet as a lightweight index: scan and compare at a glance, then open `original_profile_link` for full details on the agency's website or app.
 - Drafts personalized first messages and follow-ups that cite candidate fit and the family's real location strengths. You review and send every message.
 - Builds a filled, editable Interview Guide for each candidate entering interview prep (one Google Doc per au pair, or a Markdown / copy-ready fallback) and turns debrief notes into updated scores.
-- Checks a new candidate batch on demand, and optionally on a schedule after you opt in, if your assistant can browse and schedule checks.
+- Checks a new candidate batch on demand with core `07-batch-check`. Scheduled recurring monitoring (`06-monitor-setup`) is optional and only for full / paid agents with routines, after you opt in.
 
-Works with full agents (skills, browser, routines), file-capable agents, and free web chats (ChatGPT, Claude, Gemini) via paste or screenshot intake.
+Works with full agents (skills, browser, routines), file-capable agents, and free or web chats. Browser intake and paste / screenshot / Print-to-PDF intake are equal paths; the assistant uses whichever browser capability it actually has.
 
 ## Privacy
 
@@ -146,11 +162,11 @@ Works with full agents (skills, browser, routines), file-capable agents, and fre
 | `skills/03-pipeline-crm/` | Lean shortlist tracker |
 | `skills/04-outreach-followup/` | Drafts and follow-up timing |
 | `skills/05-interview-guide-builder/` | Per-candidate Interview Guide and debrief |
-| `skills/06-monitor-setup/` | Optional monitor setup |
-| `skills/07-batch-check/` | Candidate-batch check |
+| `skills/06-monitor-setup/` | Optional scheduled monitoring for full / paid agents with routines |
+| `skills/07-batch-check/` | Core on-demand candidate-batch check |
 | `adapters/` | Cultural Care and generic agency notes |
 | `templates/` | Empty tracker and rubric |
-| `bundles/web-chat-starter-prompt.md` | Single-file starter for free web chats |
+| `bundles/web-chat-starter-prompt.md` | First-class single-file starter for free-tier and web chats |
 
 ## License
 
