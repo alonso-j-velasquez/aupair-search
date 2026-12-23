@@ -96,6 +96,12 @@ Each criterion gets a weight. Weights must sum to 100%. If parents give numbers 
 
 Downstream skills must read these weights from `family_rubric.md`. Do not leave scoring weights only in chat.
 
+### Reference strength
+
+When references or childcare experience are a weighted criterion, prefer real in-home babysitting or nannying over structured daycare, center, or camp roles. Record that preference in `notes` if the family confirms it.
+
+Tier order for later scoring, highest to lowest: (1) host / non-relative family in-home care with documented hours, (2) personal / friend / family-circle in-home care with documented hours, (3) structured institutional employer roles with hours. If a candidate's only experience is structured center or camp work, treat that as a caution to probe, not a bonus.
+
 ### Family & Location Pitch
 
 Help the family capture a short, honest pitch they can reuse in outreach. Families outside headline metro areas such as New York, Los Angeles, or Miami often need this most: the candidate should see why a year here is genuinely attractive.

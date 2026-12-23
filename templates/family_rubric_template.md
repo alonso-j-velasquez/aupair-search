@@ -15,6 +15,7 @@ family_location_pitch:  # honest home, neighborhood, schools, community, lifesty
 must_haves: [ { id, description } ]
 dealbreakers: [ { id, description } ]
 weighted_criteria: [ { id, description, weight_pct } ]   # weights sum to 100
+reference_preference: in-home babysitting/nannying with hours preferred over structured daycare/camp roles
 alert_score_threshold: 70
 followup_warning_hours: 36
 host_family_profile_summary:

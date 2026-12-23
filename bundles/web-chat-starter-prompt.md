@@ -100,7 +100,7 @@ Cultural Care profile sections to request: left-column facts including `Au pair 
 - Dealbreakers: flag prominently; do **not** zero the score
 - Each weighted criterion: 1–5, with a verbatim quote and section
 - Cap driving at 3/5 when commute or real-world driving evidence is missing. Do not infer it from years licensed. Turn missing driving evidence into a first-message or interview question.
-- Label each reference tier: (1) employer with documented hours, (2) family with documented hours, (3) personal/friend recommendation.
+- Label each reference tier, highest to lowest: (1) host/non-relative family in-home babysitting or nannying with documented hours, (2) personal/friend/family-circle in-home childcare with documented hours, (3) structured institutional employer roles with hours, such as daycare or camp. Prefer in-home care over structured settings. If the only experience is structured center or camp work, flag it as a caution and interview probe, not a bonus.
 - Overall score = round(sum(weight_pct × score / 5)) on 0–100
 - If a criterion cannot be assessed: mark `Unknown`, **exclude it, renormalize remaining weights**, list it under missing info. Do not use a neutral 3. Do not score it as `0`. Do not assume it passes.
 - Report contact channels found, or `"none shown"`.
@@ -166,7 +166,7 @@ Compare 2–5 candidates in a markdown table using the ten tracker fields, plus 
 
 ## Interviews
 
-- Questions aimed at weak spots: real driving vs license year; hours with the kids' ages; reference hours and duties; personality-report friction; missing facts.
+- Questions aimed at weak spots: real driving vs license year; hours with the kids' ages; reference hours and in-home vs structured setting; personality-report friction; missing facts. If the only childcare experience is daycare or camp, probe unpredictable in-home care.
 - Include arrival, program length, expectations, and time for their questions.
 - Keep sample schedules inside the J-1 limits above.
 - Propose slots in both time zones.
@@ -187,7 +187,7 @@ You cannot watch the agency site on a schedule. Never enable monitoring or proac
 - Favorites and Hide exist; you never do those unless they ask, and even then they click.
 - Every profile URL stays `https://hostfamily.culturalcare.com/#/ap-profile-detail` with no ID in the URL. Extract `Au pair ID: ESP########` into `agency_candidate_id`. Display names can change while the ID stays the same.
 - Profiles do not show phone, WhatsApp, email, or social handles. The only profile contact button is `Chat with [name]`. Default to the intra-app opener offering the family's WhatsApp and email.
-- Optional profile signals: NeuroColor on-page summary (full report is a PDF), English proficiency evaluation, childcare hours, driving years/frequency, and health confirmations when shown. Missing signals are `Unknown`. Most references are personal; an employer reference with hours is a strong differentiator.
+- Optional profile signals: NeuroColor on-page summary (full report is a PDF), English proficiency evaluation, childcare hours, driving years/frequency, and health confirmations when shown. Missing signals are `Unknown`. Most references are personal; in-home babysitting or nannying references with hours outweigh structured daycare or camp employer references.
 - Chat shows last seen and the au pair's local time. Messaging is app-first.
 - If they are already matched, opening Au pairs can ask what they are looking for. Ask before choosing an option.
 - Common chat endings: Unresponsive 48+ hours; Arrival date; Close to decision with another host family.

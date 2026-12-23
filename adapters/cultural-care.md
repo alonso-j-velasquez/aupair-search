@@ -100,7 +100,7 @@ Absent on most profiles — convert these to opener or interview questions: comm
 
 If a signal is missing or unverified, score it `Unknown`. Never treat a missing Cultural Care signal as `0` or as a pass.
 
-**References:** most Cultural Care references are personal/friend recommendations. Weight a rare employer reference with documented hours as a strong differentiator.
+**References:** most Cultural Care references are personal/friend recommendations. Real in-home babysitting or nannying references with documented hours outweigh structured daycare or camp employer references. If a candidate's only childcare experience is structured center or camp work, flag it as a caution and probe it in `skills/05-interview-coach/SKILL.md`.
 
 ## 7.7 Chat and Archive mechanics (`#/home`, `#/archived-chats`)
 

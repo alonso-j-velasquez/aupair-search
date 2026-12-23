@@ -64,7 +64,8 @@ Generate **candidate-specific questions probing weak spots**:
 
 - actual commute / city vs. highway-country driving vs. license year
 - real hours with the target kid ages
-- reference follow-ups by tier (employer hours, family hours, personal recommendation)
+- reference follow-ups by tier (in-home host-family hours, personal/friend in-home hours, structured daycare/camp employer hours)
+- if the only childcare experience is structured center or camp work, probe unpredictable in-home situations, messy/gross care, and day-to-day improvisation
 - personality-report friction points, using the assessment named in the active adapter when one exists
 - gaps flagged as missing/unverified
 

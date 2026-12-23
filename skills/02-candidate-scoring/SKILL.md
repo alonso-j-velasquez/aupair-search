@@ -123,13 +123,15 @@ Score driving against `driving_standard` in the rubric. Years licensed and a fre
 
 ### Reference tiers
 
-Label every reference with one tier in the scorecard:
+Label every reference with one tier in the scorecard, highest to lowest:
 
-1. Employer reference with documented hours
-2. Family reference with documented hours
-3. Personal / friend recommendation
+1. **Tier 1 (strongest):** host / non-relative family in-home babysitting or nannying with documented hours — real, unstructured in-home childcare.
+2. **Tier 2:** personal / friend / family-circle in-home childcare with documented hours — still real in-home babysitting, though less independent than an outside family.
+3. **Tier 3 (lowest / caution if sole experience):** structured institutional employer roles with hours, such as a childcare-center helper, daycare assistant, or summer-camp counselor.
 
-Weight tier 1 as a strong differentiator. Do not treat a personal recommendation as equal to an employer reference with hours. If hours or employer status are missing, say so and keep the weaker tier.
+Generic in-home babysitting or nannying is strongly preferred over structured "professional" settings such as daycare centers or camps. Institutional roles have rigid structure and narrowly defined tasks, so they often lack experience handling unpredictable chaos, messy or gross situations, and the day-to-day improvisation required for in-home care.
+
+If a candidate's **only** childcare experience is in structured center or camp environments, flag it as a **caution / interview probe**, not a bonus. If hours or setting are missing, say so and keep the weaker tier.
 
 ## Fairness guardrail (approved wording)
 
