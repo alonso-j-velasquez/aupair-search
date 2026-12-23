@@ -63,7 +63,7 @@ Offer two options in plain words:
 - **"a Google Sheet you can open on your phone"** (recommended when Google is available)
 - **"a spreadsheet file (CSV)"**
 
-Create the tracker from `templates/aupair_pipeline_template.csv` (header row only), named `aupair_pipeline`. The tracker has ten columns: agency candidate ID, first name, last name, age, country, original profile link, earliest target date, latest target date, prior names used, and notes. Explain that the spreadsheet is a lightweight index: the family scans and compares candidates there, then clicks the original profile link for full details on the agency's website or app. Tracking follows the agency candidate ID so a renamed profile still matches the same row.
+Create the tracker from `templates/aupair_pipeline_template.csv` (header row only), named `aupair_pipeline`. The tracker has eleven columns: agency candidate ID, first name, last name, age, country, original profile link, interview guide link, earliest target date, latest target date, prior names used, and notes. The interview guide link stays blank until a candidate enters interview prep and a guide is created. Explain that the spreadsheet is a lightweight index: the family scans and compares candidates there, then clicks the original profile link for full details on the agency's website or app. Tracking follows the agency candidate ID so a renamed profile still matches the same row.
 
 Confirm the family can access the tracker (share privately only with people they choose). In a web chat, give exact paste/import steps:
 
@@ -101,7 +101,7 @@ Then prompt the concrete cut decision:
 
 > **"Which above-threshold candidates do you want to pursue?"**
 
-Carry chosen candidates into `skills/04-outreach-followup/SKILL.md`. After a conversation is booked, continue to `skills/05-interview-coach/SKILL.md`. Do not close with a generic "what you can ask me next" menu.
+Carry chosen candidates into `skills/04-outreach-followup/SKILL.md`. After a conversation is booked, continue to `skills/05-interview-guide-builder/SKILL.md`. Do not close with a generic "what you can ask me next" menu.
 
 ## Step 5: Optional recurring search monitor
 
@@ -145,5 +145,5 @@ Walk the family through this sequence without leaving a gap:
 1. `01-family-rubric` — read the host-family profile first, then fill only genuine gaps, including the honest family and location pitch
 2. `02-candidate-scoring` — screen the list, then deep-score a sequential batch (default 5)
 3. `03-pipeline-crm` — log each scored candidate on the shared tracker
-4. Prompt the cut decision, then carry chosen candidates into `04-outreach-followup` and later `05-interview-coach`
+4. Prompt the cut decision, then carry chosen candidates into `04-outreach-followup` and later `05-interview-guide-builder`
 5. After that first shortlist and cut decision, offer optional `06-monitor-setup` as the final setup step, and only after explicit opt-in. Scheduled runs and later on-demand list checks use `07-batch-check`.

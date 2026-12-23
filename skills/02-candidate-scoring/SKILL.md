@@ -7,7 +7,7 @@ description: Use when the family pastes, screenshots, or opens a profile to eval
 
 ## Purpose
 
-Read one candidate profile deeply and score it against the rubric with verbatim evidence. Show the full scorecard in chat. Write a lean tracker row with identity fields, the original profile link, target dates, and a short score summary in `notes`.
+Read one candidate profile deeply and score it against the rubric with verbatim evidence. Show the full scorecard in chat. Write a lean tracker row with identity fields, the original profile link, a blank `interview_guide_link` until a guide exists, target dates, and a short score summary in `notes`.
 
 ## When to use
 
@@ -40,7 +40,9 @@ Scorecard in chat, in this order:
 
 Plus one tracker row (new or updated) via `skills/03-pipeline-crm/SKILL.md`, using only:
 
-`agency_candidate_id,first_name,last_name,age,country,original_profile_link,earliest_target_date,latest_target_date,prior_names_used,notes`
+`agency_candidate_id,first_name,last_name,age,country,original_profile_link,interview_guide_link,earliest_target_date,latest_target_date,prior_names_used,notes`
+
+Leave `interview_guide_link` blank on first score. Preserve an existing guide link on re-score.
 
 Put the score summary, green/red flags, and follow-up reminders in `notes`. Keep the detailed scorecard in chat. Full profile details stay on the agency page linked by `original_profile_link`.
 
@@ -151,11 +153,11 @@ If the family wants a quote saved, append it to `notes`. Do not replace existing
 
 ## Free-tier / no-browser fallback
 
-Ask for the profile in sections (left-column facts, essays, interview, personality report if the adapter lists one, references), a few screenshots or pastes at a time. Score when the family says **"done"**. Output the 10-column tracker row as a copyable line when Sheets or file tools are not connected.
+Ask for the profile in sections (left-column facts, essays, interview, personality report if the adapter lists one, references), a few screenshots or pastes at a time. Score when the family says **"done"**. Output the 11-column tracker row as a copyable line when Sheets or file tools are not connected.
 
 ## Data minimization
 
-Store the ten tracker fields only. `last_name` stays blank if the agency hides last names. Do not store contact details, photos, or documents unless the family asks. Full profile details stay on the original agency profile.
+Store the eleven tracker fields only. `last_name` stays blank if the agency hides last names. `interview_guide_link` stays blank until a guide is created. Do not store contact details, photos, or documents unless the family asks. Full profile details stay on the original agency profile.
 
 Data minimization applies to **storage**, not to **checking**. Always inspect the profile for contact channels and report `"none shown"` when they are absent. Do not skip that check in order to minimize stored data.
 
@@ -164,5 +166,5 @@ Data minimization applies to **storage**, not to **checking**. Always inspect th
 - Write or update the tracker row through `skills/03-pipeline-crm/SKILL.md`. If a known ID or link reappeared under a new name, keep the rename alert from that write.
 - During onboarding or a shortlist batch, score the next candidate in the confirmed batch before asking for a cut decision.
 - After a ranked shortlist, prompt: **"Which above-threshold candidates do you want to pursue?"** Then carry chosen candidates into `skills/04-outreach-followup/SKILL.md`.
-- If an interview is already planned, offer `skills/05-interview-coach/SKILL.md`.
+- If an interview is already planned, offer `skills/05-interview-guide-builder/SKILL.md`.
 - Missing driving or other must-have evidence should already be queued as a first-message or interview question.

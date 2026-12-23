@@ -23,7 +23,7 @@
 
 Helper skills that any user can give to their AI assistant so the assistant can run an au pair search: capture what the host family wants, screen candidate profiles with evidence, keep a shared shortlist, draft outreach, prepare interviews, and watch for new candidates.
 
-The conversation with your assistant is the interface. The shared record is a lean 10-column CSV or Google Sheet any parent or legal guardian can open on a phone. Tracking anchors on the agency candidate ID so a renamed profile still matches the same row.
+The conversation with your assistant is the interface. The shared record is a lean 11-column CSV or Google Sheet any parent or legal guardian can open on a phone. Tracking anchors on the agency candidate ID so a renamed profile still matches the same row.
 
 **The tool supports one agency at a time for now.** Many families search across multiple agencies. Multi-agency support is planned for a future version and is not currently in scope.
 
@@ -92,9 +92,9 @@ Copy the skill folders into your local `.cursor/skills/` or `.agents/skills/` di
 | `00-onboarding` | Core | Walks you through setup one question at a time, reads an existing host-family profile first, builds a first shortlist, then asks which candidates to pursue. |
 | `01-family-rubric` | Core | Captures must-haves, dealbreakers, weighted priorities, and an honest family and location pitch. |
 | `02-candidate-scoring` | Core | Reads one profile deeply and scores it against your rubric, with verbatim quotes. |
-| `03-pipeline-crm` | Core | Keeps the shared shortlist: ten fields, agency candidate IDs, original profile links, prior names, and notes. |
+| `03-pipeline-crm` | Core | Keeps the shared shortlist: eleven fields, agency candidate IDs, original profile links, Interview Guide links, prior names, and notes. |
 | `04-outreach-followup` | Core | Drafts tailored messages that show why this family and location are a good year, with optional native-language translation and follow-up timing. You send every message. |
-| `05-interview-coach` | Core | Prepares candidate-specific interview questions and turns debrief notes into updated scores. |
+| `05-interview-guide-builder` | Core | Builds a filled, editable Interview Guide for each candidate entering interview prep, then turns debrief notes into updated scores. |
 | `06-monitor-setup` | Optional | Sets up, changes, or pauses recurring search monitoring after explicit opt-in. |
 | `07-batch-check` | Core | Checks a new candidate batch on demand or on schedule, logs new matches, and asks which ones to pursue. |
 
@@ -102,11 +102,11 @@ Copy the skill folders into your local `.cursor/skills/` or `.agents/skills/` di
 
 - Captures your family's must-haves, dealbreakers, weighted priorities, and an honest family and location pitch in a short `family_rubric.md`.
 - Scores one candidate at a time against that rubric, with verbatim quotes from the profile.
-- Keeps a lean 10-column tracker (`aupair_pipeline`) as a CSV or Google Sheet: `agency_candidate_id`, `first_name`, `last_name`, `age`, `country`, `original_profile_link`, `earliest_target_date`, `latest_target_date`, `prior_names_used`, `notes`.
+- Keeps a lean 11-column tracker (`aupair_pipeline`) as a CSV or Google Sheet: `agency_candidate_id`, `first_name`, `last_name`, `age`, `country`, `original_profile_link`, `interview_guide_link`, `earliest_target_date`, `latest_target_date`, `prior_names_used`, `notes`. `interview_guide_link` stays blank until an Interview Guide is created.
 - Dedupes by `agency_candidate_id` first, then `original_profile_link`. If a known ID or link reappears under a new display name, the previous name is saved in `prior_names_used` with its last-known date.
 - Uses that spreadsheet as a lightweight index: scan and compare at a glance, then open `original_profile_link` for full details on the agency's website or app.
 - Drafts personalized first messages and follow-ups that cite candidate fit and the family's real location strengths. You review and send every message.
-- Prepares candidate-specific interview questions and turns debrief notes into updated scores.
+- Builds a filled, editable Interview Guide for each candidate entering interview prep (one Google Doc per au pair, or a Markdown / copy-ready fallback) and turns debrief notes into updated scores.
 - Checks a new candidate batch on demand, and optionally on a schedule after you opt in, if your assistant can browse and schedule checks.
 
 Works with full agents (skills, browser, routines), file-capable agents, and free web chats (ChatGPT, Claude, Gemini) via paste or screenshot intake.
@@ -129,7 +129,7 @@ Works with full agents (skills, browser, routines), file-capable agents, and fre
 | `skills/02-candidate-scoring/` | Evidence-backed scoring |
 | `skills/03-pipeline-crm/` | Lean shortlist tracker |
 | `skills/04-outreach-followup/` | Drafts and follow-up timing |
-| `skills/05-interview-coach/` | Interview prep and debrief |
+| `skills/05-interview-guide-builder/` | Per-candidate Interview Guide and debrief |
 | `skills/06-monitor-setup/` | Optional monitor setup |
 | `skills/07-batch-check/` | Candidate-batch check |
 | `adapters/` | Cultural Care and generic agency notes |

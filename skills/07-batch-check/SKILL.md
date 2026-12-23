@@ -27,7 +27,7 @@ Execution-only candidate-batch check. Use it **on demand** when the family says 
 ## Outputs
 
 - Ranked new matches at or above the threshold
-- New or updated 10-column tracker rows, verified by read-back
+- New or updated 11-column tracker rows, verified by read-back
 - Rename alerts when a tracked ID reappears under a new display name
 - A concrete cut-decision prompt; outreach stays draft-only
 
@@ -38,7 +38,7 @@ Execution-only candidate-batch check. Use it **on demand** when the family says 
 - Dedupe by `agency_candidate_id` first, then by `original_profile_link`, and only as a last resort by `(first_name, last_name, country)`. Name-only matching can miss renames.
 - Never invent facts.
 - Never run monitor-setup questions during a scheduled batch check.
-- New rows use only: `agency_candidate_id,first_name,last_name,age,country,original_profile_link,earliest_target_date,latest_target_date,prior_names_used,notes`. Put a short score summary in `notes`. If the run is `TEST`, tag `TEST` in `notes`.
+- New rows use only: `agency_candidate_id,first_name,last_name,age,country,original_profile_link,interview_guide_link,earliest_target_date,latest_target_date,prior_names_used,notes`. Leave `interview_guide_link` blank until a guide is created. Put a short score summary in `notes`. If the run is `TEST`, tag `TEST` in `notes`.
 - Browser is optional. Use it only when checking live saved searches. Pasted lists do not need a browser.
 
 ## Workflow
@@ -69,7 +69,7 @@ Read-only on the agency site: never hide candidates, favorite, message, or chang
 
 - **Browser available:** check live saved searches, then score and log.
 - **No browser:** ask the family to paste search-result cards. Do not refuse or claim this skill cannot run.
-- **Web or voice chat without live file or Sheets tools:** output copy-pasteable 10-column CSV rows for new matches.
+- **Web or voice chat without live file or Sheets tools:** output copy-pasteable 11-column CSV rows for new matches.
 
 ## Free-tier / no-browser fallback
 

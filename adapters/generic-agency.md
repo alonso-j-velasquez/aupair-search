@@ -7,7 +7,7 @@ Fallback for any agency other than Cultural Care.
 - Intake: **Path B** (paste, screenshots, or print-to-PDF) unless the agent has a browser the family can sign into **and** the family asks you to open the site.
 - Never store credentials. Never ask for a password during install or scoring.
 - Stay read-only on any agency site unless a parent or legal guardian approves a specific action.
-- The tracker is a lean 10-column shortlist. Full profile details stay on the agency profile linked by `original_profile_link`. Track identity by the agency's unique candidate ID whenever it can be grabbed.
+- The tracker is a lean 11-column shortlist. Full profile details stay on the agency profile linked by `original_profile_link`. Track identity by the agency's unique candidate ID whenever it can be grabbed. `interview_guide_link` stays blank until an Interview Guide is created.
 
 ## Candidate identity
 
@@ -19,9 +19,9 @@ Fallback for any agency other than Cultural Care.
 
 ## Field mapping
 
-Map whatever fields exist to the 10-column schema in `skills/03-pipeline-crm/SKILL.md`:
+Map whatever fields exist to the 11-column schema in `skills/03-pipeline-crm/SKILL.md`:
 
-`agency_candidate_id,first_name,last_name,age,country,original_profile_link,earliest_target_date,latest_target_date,prior_names_used,notes`
+`agency_candidate_id,first_name,last_name,age,country,original_profile_link,interview_guide_link,earliest_target_date,latest_target_date,prior_names_used,notes`
 
 Typical mappings:
 
@@ -33,6 +33,7 @@ Typical mappings:
 | Age | `age` |
 | Country of origin | `country` |
 | Profile URL | `original_profile_link` |
+| Interview Guide (created later; not from the profile) | `interview_guide_link` (blank until a guide is created) |
 | Earliest arrival / match date | `earliest_target_date` |
 | Latest arrival / match date | `latest_target_date` |
 | Previous display names | `prior_names_used` |

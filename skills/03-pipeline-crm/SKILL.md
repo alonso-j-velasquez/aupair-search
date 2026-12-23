@@ -41,17 +41,18 @@ Families use the spreadsheet to orient themselves and compare candidates at a gl
 - Dates are ISO 8601 (`YYYY-MM-DD`).
 - Keep `notes` preserved or appended-to. Never overwrite family-written notes on update.
 
-## Canonical schema (10 columns, exact order)
+## Canonical schema (11 columns, exact order)
 
 ```
-agency_candidate_id,first_name,last_name,age,country,original_profile_link,earliest_target_date,latest_target_date,prior_names_used,notes
+agency_candidate_id,first_name,last_name,age,country,original_profile_link,interview_guide_link,earliest_target_date,latest_target_date,prior_names_used,notes
 ```
 
 - One row per candidate.
 - UTF-8, comma-separated, RFC 4180 quoting.
 - Unknown values: `Unknown`. Not applicable / not captured: blank.
 - Header row must never be renamed or reordered.
-- Do not add extra tracker columns. Anything beyond these ten fields goes in `notes` or stays in chat.
+- Do not add extra tracker columns. Anything beyond these eleven fields goes in `notes` or stays in chat.
+- `interview_guide_link` stays blank until `skills/05-interview-guide-builder/SKILL.md` creates a guide, then write the Doc or file link directly through this skill.
 
 ### Column notes
 
@@ -63,6 +64,7 @@ agency_candidate_id,first_name,last_name,age,country,original_profile_link,earli
 | `age` | Candidate's age. |
 | `country` | Candidate's home country. |
 | `original_profile_link` | Link to the agency profile where the host family can see all details. |
+| `interview_guide_link` | Link to that candidate's Interview Guide (Google Doc, or Markdown / file fallback). Blank until a guide is created. Then write it directly via this skill. |
 | `earliest_target_date` | Earliest the au pair can come to the US / needs to find a match (`YYYY-MM-DD`). |
 | `latest_target_date` | Latest the au pair needs to find a match / come to the US (`YYYY-MM-DD`). |
 | `prior_names_used` | Previous display names with last-known dates, semicolon-separated. Never overwrite prior entries. |
@@ -124,7 +126,7 @@ Whenever an existing `agency_candidate_id` (or `original_profile_link`) reappear
 - Append new agent notes (score summary, flags, follow-up reminders, interview takeaways) rather than replacing the cell.
 - Never overwrite `notes` unless the family explicitly asks to rewrite them.
 
-Identity fields, dates, and the profile link may be refreshed when the source profile changes. If a refreshed value contradicts a previous one, mention it in chat. A display-name change on a matched ID or link is a rename: record it in `prior_names_used` and flag it to the family.
+Identity fields, dates, and the profile link may be refreshed when the source profile changes. If a refreshed value contradicts a previous one, mention it in chat. A display-name change on a matched ID or link is a rename: record it in `prior_names_used` and flag it to the family. Preserve `interview_guide_link` on re-score, outreach, and refresh unless `05-interview-guide-builder` writes a new guide link.
 
 ## Tracker writes
 
@@ -149,7 +151,7 @@ Write, append, and update rows **directly** on the family's tracker. Do not ask 
 
 ## Side-by-side comparison
 
-Markdown table in chat for 2–5 candidates, using the ten tracker fields. If a score summary or flags live in `notes` or in the latest chat scorecard, include a short version in the comparison.
+Markdown table in chat for 2–5 candidates, using the eleven tracker fields. If a score summary or flags live in `notes` or in the latest chat scorecard, include a short version in the comparison.
 
 ## CSV diff/export for free web chats
 
@@ -158,7 +160,7 @@ When Sheets or file tools are not connected, return the changed rows **with head
 ## Tool-boundary fallbacks
 
 - **Sheets / Drive / file tools available:** read and write the tracker directly.
-- **Web or voice chat without live file, Sheets, browser, or routine tools:** output copy-pasteable 10-column CSV rows (header plus changed rows). Do not refuse or claim this skill cannot run.
+- **Web or voice chat without live file, Sheets, browser, or routine tools:** output copy-pasteable 11-column CSV rows (header plus changed rows). Do not refuse or claim this skill cannot run.
 
 ## Free-tier / no-browser fallback
 
@@ -174,7 +176,8 @@ If the current CSV or Sheet is not already in the chat, ask the user to paste or
 ## Next step / Handoff
 
 - After a shortlist batch is logged, return the ranked rows so onboarding or scoring can prompt the cut decision.
-- After the family chooses who to pursue, offer `skills/04-outreach-followup/SKILL.md` for a tailored first message, or `skills/05-interview-coach/SKILL.md` if a conversation is already planned.
+- After the family chooses who to pursue, offer `skills/04-outreach-followup/SKILL.md` for a tailored first message, or `skills/05-interview-guide-builder/SKILL.md` if a conversation is already planned.
+- When `05-interview-guide-builder` creates a guide, write `interview_guide_link` on that row and read it back.
 - After a comparison or "who is waiting" check, hand waiting threads to `skills/04-outreach-followup/SKILL.md`.
 - If a rename was flagged, keep the same row and continue with the current display name.
 - New profiles still go through `skills/02-candidate-scoring/SKILL.md` before they are treated as scored.

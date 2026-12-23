@@ -20,7 +20,7 @@ Draft personalized outreach that shows why this family and location would be a g
 ## Inputs
 
 - `family_rubric.md` and the current tracker
-- Candidate row from the 10-column tracker, plus the original profile when available
+- Candidate row from the 11-column tracker, plus the original profile when available
 - Evidence quotes from chat or from `notes`
 - Rubric, including `languages`, `family_location`, and `family_location_pitch`
 - Chat state if available (last seen, candidate local time, last messages)
@@ -43,7 +43,7 @@ Draft personalized outreach that shows why this family and location would be a g
 - Dedupe by `agency_candidate_id` first, then by `original_profile_link`, and only as a last resort by `(first_name, last_name, country)`.
 - Never invent facts, quotes, or family/location details.
 - Timestamps are ISO 8601 with offset.
-- Tracker writes use only the ten columns in `skills/03-pipeline-crm/SKILL.md`. Extra follow-up detail goes in `notes` or stays in chat.
+- Tracker writes use only the eleven columns in `skills/03-pipeline-crm/SKILL.md`. Extra follow-up detail goes in `notes` or stays in chat. Preserve `interview_guide_link` on outreach writes.
 - After a confirmed send, write follow-up notes through `skills/03-pipeline-crm/SKILL.md`. That tracker write does not need a second confirmation.
 - **`DRAFT_ONLY`.** Never send messages or mutate agency state automatically.
 
@@ -81,7 +81,7 @@ Draft personalized outreach that shows why this family and location would be a g
 
 ## Free-tier / no-browser fallback
 
-A parent or legal guardian pastes the chat thread or describes it. Compute follow-up timing from what they report. Output drafts in chat. If a reminder should persist and Sheets/file tools are not connected, output the updated 10-column CSV row for paste-back. If the pitch is missing, still ask the 2–3 differentiator questions, including verified cost-of-living details when relevant, and output an updated `family_rubric.md` block.
+A parent or legal guardian pastes the chat thread or describes it. Compute follow-up timing from what they report. Output drafts in chat. If a reminder should persist and Sheets/file tools are not connected, output the updated 11-column CSV row for paste-back. If the pitch is missing, still ask the 2–3 differentiator questions, including verified cost-of-living details when relevant, and output an updated `family_rubric.md` block.
 
 ## Follow-up list format
 
@@ -90,6 +90,6 @@ For each waiting thread: first name, last name if present, country, original pro
 ## Next step / Handoff
 
 - If the candidate replies with interest, stay in this skill for the reply, then offer a WhatsApp, iMessage, or video-call handoff that follows the adapter policy.
-- If a live conversation is booked, hand off to `skills/05-interview-coach/SKILL.md`.
+- If a live conversation is booked, hand off to `skills/05-interview-guide-builder/SKILL.md`.
 - If the thread hits the warning window, draft a light follow-up or suggest moving on to the next high-fit candidate via `skills/02-candidate-scoring/SKILL.md` and `skills/03-pipeline-crm/SKILL.md`.
 - Do not leave the family with a draft and no next action.
