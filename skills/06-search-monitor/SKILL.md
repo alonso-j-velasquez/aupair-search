@@ -8,11 +8,11 @@ required_capabilities: [browser, routines]
 
 ## Purpose
 
-Periodically check saved searches and surface only new, relevant candidates.
+Optional periodic re-run of the shortlist loop: screen new candidates against the saved `family_rubric.md`, skip already-tracked `agency_candidate_id`s, flag renames, score new matches, log them to `aupair_pipeline`, and alert the family for the cut decision and draft-only outreach.
 
 ## When to use
 
-Use the scheduled watch only if the agent supports **browser + scheduled routines**, and only after **explicit opt-in**. The family must confirm the schedule, score threshold, and notification surface. Never enable monitoring as a side effect of onboarding or testing. During a `TEST` run, do not enable monitoring or proactive notifications.
+Offer this as the **final step of one-time onboarding**, after the family has seen the first shortlist and cut decision. Use the scheduled watch only if the agent supports **browser + scheduled routines**, and only after **explicit opt-in**. The family must confirm the schedule, score threshold (default 70+), and notification surface. Never enable monitoring as a side effect of onboarding or testing. During a `TEST` run, do not enable monitoring or proactive notifications.
 
 If those capabilities are missing, do not refuse the task. Fall back to on-demand paste-in scoring of search-result cards.
 
@@ -26,8 +26,9 @@ If those capabilities are missing, do not refuse the task. Fall back to on-deman
 
 ## Outputs
 
-- Short digest of candidates that are newly added, newly active, or newly have high chat availability, **and** score at or above the threshold
-- New 10-column tracker rows when the family asks to add them
+- Short digest of new candidates that score at or above the threshold
+- New 10-column tracker rows for those scored matches
+- An alert asking the family for the cut decision; outreach stays draft-only
 
 ## Common rules
 
@@ -42,21 +43,25 @@ If those capabilities are missing, do not refuse the task. Fall back to on-deman
 
 ## Workflow
 
-1. Diff results against existing tracker rows by `agency_candidate_id` when a card or URL exposes an ID, then by `original_profile_link`, and only as a last resort by `(first_name, last_name, country)` when a card has neither an ID nor a profile link. If a known ID or link reappears under a different display name, treat it as the same candidate, record the previous name in `prior_names_used`, and flag the rename.
-2. Surface only **newly added**, **newly active**, or **newly high "Most available chats"** candidates above the score threshold. If the active adapter asks for pool composition, report it so the family can see whether filters are doing the work.
-3. Read-only on the agency site: never hide candidates, favorite, message, or change saved searches.
-4. **Card-first scoring:** follow the active adapter's view-guard notes. Score from list cards first when opening a profile has a side effect.
-5. Open full profiles **only as configured by the family**. Ask once how they want this:
+This is the same shortlist loop as onboarding, re-run on a schedule:
+
+1. Screen new candidates against the saved `family_rubric.md`.
+2. Diff results against existing tracker rows by `agency_candidate_id` when a card or URL exposes an ID, then by `original_profile_link`, and only as a last resort by `(first_name, last_name, country)` when a card has neither an ID nor a profile link. Skip already-tracked IDs. If a known ID or link reappears under a different display name, treat it as the same candidate, record the previous name in `prior_names_used`, and flag the rename.
+3. Surface only **newly added**, **newly active**, or **newly high "Most available chats"** candidates. If the active adapter asks for pool composition, report it so the family can see whether filters are doing the work.
+4. Read-only on the agency site: never hide candidates, favorite, message, or change saved searches.
+5. **Card-first scoring:** follow the active adapter's view-guard notes. Score from list cards first when opening a profile has a side effect.
+6. Open full profiles **only as configured by the family**. Ask once how they want this:
    - cards only (default)
    - open profiles that already clear the card-level threshold
    - open every new profile
-6. If a card cannot be scored to the threshold, say what is missing rather than opening the profile unless the family allowed opening. Missing card fields are `Unknown`, never `0` and never assumed to pass.
+7. If a card cannot be scored to the threshold, say what is missing rather than opening the profile unless the family allowed opening. Missing card fields are `Unknown`, never `0` and never assumed to pass.
+8. Score new matches with `skills/02-candidate-scoring/SKILL.md`, log them through `skills/03-pipeline-crm/SKILL.md`, then alert the family for the cut decision. Chosen candidates go to `skills/04-outreach-followup/SKILL.md`. Never message automatically.
 
 ## Human-in-the-loop
 
-- Digest only. All follow-up actions are parent-initiated.
-- Do not add rows unless parents agree to shortlist a surfaced candidate.
-- After the family asks to add a candidate, write the row through `skills/03-pipeline-crm/SKILL.md` without asking again for each file edit.
+- Alert only. All follow-up actions are parent-initiated.
+- Log scored new matches through `skills/03-pipeline-crm/SKILL.md` without asking again for each file edit.
+- Ask the cut decision. Never message a candidate from the monitor. Outreach stays `DRAFT_ONLY` in `04`.
 - Tell the family if a check opened profiles and the adapter says that marks them viewed.
 
 ## Tool-boundary fallbacks
@@ -70,6 +75,6 @@ Offer an on-demand: **"paste your search results and I'll tell you who's new."**
 
 ## Next step / Handoff
 
-- A digest is not the end of the search. For each surfaced candidate the family wants to pursue, run `skills/02-candidate-scoring/SKILL.md`, log through `skills/03-pipeline-crm/SKILL.md`, then offer `skills/04-outreach-followup/SKILL.md`.
+- A monitor alert is not the end of the search. After scoring and logging new matches, prompt the cut decision, then carry chosen candidates into `skills/04-outreach-followup/SKILL.md`.
 - If a known ID or link reappeared under a new name, keep the rename alert and the same tracker row.
 - Do not message anyone from the digest. Outreach stays draft-only in `04`.

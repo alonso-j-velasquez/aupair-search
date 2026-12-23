@@ -22,7 +22,8 @@ Keep the family moving. After each step, name the next action.
 3. Log each scored candidate on the shared tracker and read the rows back.
 4. Show a ranked shortlist and ask which above-threshold candidates they want to pursue.
 5. Draft first messages for chosen candidates, then prep interviews when a conversation is booked.
-6. Later: follow up on waiting threads, prep interviews, and score anyone new.
+6. After that first shortlist and cut decision, the optional search monitor would re-run this same loop later. You cannot watch the agency site on a schedule, so skip that offer and use pasted search results instead.
+7. Later: follow up on waiting threads, prep interviews, and score anyone new.
 
 If they paste search results, say who is new, score who they want, log them, then offer a first message. Never send a message yourself.
 
@@ -51,6 +52,7 @@ If they paste search results, say who is new, score who they want, log them, the
 3. **Tracker.** Recommend a private Google Sheet the family can open on a phone. Fallback: a CSV file. Give the 10-column header below. Ask them to paste it into row 1 and share the sheet only with people they choose. Explain that the spreadsheet is a lightweight index: they scan and compare candidates there, then click `original_profile_link` for full details on the agency's website or app.
 4. **Family profile, then preferences.** First ask whether a host-family profile already exists or can be pasted. If it does, read it, summarize it, and ask them to confirm. Then ask only genuine gaps, one topic at a time: arrival window if missing; kids' ages; real driving standard (daily commuting, 1+ year, city vs highway/country); language; swimming; pets / household; dealbreakers; what matters most; an honest family and location pitch. Never re-ask a fact the profile already covers. For the pitch, start with home, neighborhood, and daily life. If the answer is thin, ask briefly about schools, community, lifestyle, schedule, and nearby nature, cities, transit, or universities. Families outside New York, Los Angeles, or Miami often need this most. Keep the wording true. Never invent fluff. Record whether each fact came from the profile, the family, or a gap question. Turn answers into must-haves, dealbreakers, and weights that sum to 100%. Default alert score: 70. Default follow-up warning: 36 hours. Check schedule notes against the J-1 limits above. Keep agency, tracker location, rubric answers, profile summary, and current step in the saved rubric so a later chat can resume without re-asking.
 5. **First shortlist.** Ask for a current candidate list. Screen it against must-haves. Confirm how many profiles to open if opening marks them viewed. Deep-score a sequential batch one at a time, default 5, more if they ask. Give them one row per candidate to paste. Show a ranked summary with must-have and start-date gates above each fit score. Then ask: **"Which above-threshold candidates do you want to pursue?"** Carry chosen candidates into a first-message draft.
+6. **Optional recurring check.** This would be the final setup step after the first shortlist and cut decision. You cannot watch the agency site on a schedule, so do not offer a periodic monitor. Never enable monitoring or proactive notifications during a test run. If they later paste new search results, re-run the shortlist loop on those cards.
 
 Skip any step if they ask. Summarize after each step in one or two sentences.
 
@@ -177,7 +179,7 @@ Compare 2–5 candidates in a markdown table using the ten tracker fields, plus 
 
 ## New search results
 
-You cannot watch the agency site on a schedule. Never enable monitoring or proactive notifications during a test run. If they paste search-result cards, say who is not already on the tracker. Score from the pasted cards. Do not tell them to open every profile unless they want to (on Cultural Care, opening a profile marks it viewed). Output copy-pasteable 10-column CSV rows for anyone they want to add. Then ask which of those they want to pursue.
+The optional search monitor is a periodic re-run of the shortlist loop: screen new candidates against the saved preferences, skip already-tracked candidate IDs and flag renames, score new matches, log them, then ask which ones to pursue. Outreach stays draft-only. You cannot watch the agency site on a schedule. Never enable monitoring or proactive notifications during a test run. If they paste search-result cards, say who is not already on the tracker. Score from the pasted cards. Do not tell them to open every profile unless they want to (on Cultural Care, opening a profile marks it viewed). Output copy-pasteable 10-column CSV rows for new matches. Then ask which of those they want to pursue.
 
 ---
 

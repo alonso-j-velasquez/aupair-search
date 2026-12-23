@@ -153,8 +153,9 @@ After install, string the skills in this order:
 3. `02-candidate-scoring` — screen the list, then deep-score a sequential batch (default 5) with must-have and start-date gates above the fit score
 4. `03-pipeline-crm` — log each scored candidate, then read the rows back
 5. Prompt the cut decision, then carry chosen candidates into `04-outreach-followup` (English first, structured opener, location differentiation, draft only) and later `05-interview-coach`
+6. After the first shortlist and cut decision, offer optional `06-search-monitor` as the final step of one-time setup
 
-Later loops reuse the same chain: score → log → cut → draft or interview. Optional `06-search-monitor` feeds new high-fit candidates back into `02`, `03`, and `04` only after explicit opt-in. After each skill, name the next action.
+`06-search-monitor` is the optional periodic re-run of the shortlist loop: screen new candidates against saved `family_rubric.md`, skip already-tracked `agency_candidate_id`s and flag renames, score new matches, log them to `aupair_pipeline`, and alert the family for the cut decision and `DRAFT_ONLY` outreach. Never message automatically. Offer it only after explicit opt-in naming schedule, threshold (70+), and alert channel, and never during a `TEST` run. Later loops reuse the same chain: score → log → cut → draft or interview. After each skill, name the next action.
 
 ---
 

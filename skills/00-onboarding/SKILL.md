@@ -86,19 +86,9 @@ Run `skills/01-family-rubric/SKILL.md`.
 
 Save `family_rubric.md` next to the tracker, including source attribution (profile facts vs. family answers vs. gap answers), and show a short plain-language summary for confirmation.
 
-## Step 4: Optional daily check
+## Step 4: First shortlist
 
-Skip this step entirely during a `TEST` run. Never enable monitoring as a side effect of onboarding or testing.
-
-Only offer this if you actually support scheduled routines **and** browser access, and only as explicit opt-in. Name the schedule, score threshold, and where alerts will appear:
-
-> "Want me to check for new candidates twice a day and tell you here about matches at or above 70?"
-
-Otherwise skip silently. Do not mention this step on free web chats or file-only agents without a browser.
-
-## Step 5: First shortlist
-
-Onboarding should end in an actionable shortlist, not a one-candidate demo.
+Onboarding should produce an actionable shortlist, not a one-candidate demo.
 
 1. Ask the family to open or paste a current candidate list (saved search, Explore results, or pasted cards).
 2. Screen the list against must-haves. Say who is in, out, or unknown.
@@ -112,6 +102,20 @@ Then prompt the concrete cut decision:
 > **"Which above-threshold candidates do you want to pursue?"**
 
 Carry chosen candidates into `skills/04-outreach-followup/SKILL.md`. After a conversation is booked, continue to `skills/05-interview-coach/SKILL.md`. Do not close with a generic "what you can ask me next" menu.
+
+## Step 5: Optional recurring search monitor
+
+This is the final step of one-time setup. Ask only **after** the family has seen the first shortlist and cut decision.
+
+Skip this step entirely during a `TEST` run. Never enable monitoring as a side effect of onboarding or testing.
+
+Only offer this if you actually support scheduled routines **and** browser access, and only as explicit opt-in. Name the schedule, score threshold, and where alerts will appear:
+
+> "Want me to re-run this shortlist check twice a day and tell you here about new matches at or above 70?"
+
+`skills/06-search-monitor/SKILL.md` is that periodic re-run: screen new candidates against the saved rubric, skip already-tracked IDs, flag renames, score new matches, log them, and alert the family for the next cut decision. Outreach stays draft-only.
+
+Otherwise skip silently. Do not mention this step on free web chats or file-only agents without a browser.
 
 ## Onboarding completion record
 
@@ -142,5 +146,4 @@ Walk the family through this sequence without leaving a gap:
 2. `02-candidate-scoring` — screen the list, then deep-score a sequential batch (default 5)
 3. `03-pipeline-crm` — log each scored candidate on the shared tracker
 4. Prompt the cut decision, then carry chosen candidates into `04-outreach-followup` and later `05-interview-coach`
-
-Optional `06-search-monitor` can later feed new high-fit candidates back into `02`, `03`, and `04`, and only after explicit opt-in.
+5. After that first shortlist and cut decision, offer optional `06-search-monitor` as the periodic re-run of the same loop, and only after explicit opt-in
