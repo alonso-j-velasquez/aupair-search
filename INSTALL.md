@@ -1,13 +1,15 @@
 # INSTALL.md — aupair-search install protocol
 
+These are portable workflow guides for an AI assistant, not a software package—do not give families `git clone` or terminal steps unless they ask for a local IDE setup.
+
 Machine-readable steps for an AI agent. Catalog version: `1.0.0`.
 Repo: https://github.com/alonso-j-velasquez/aupair-search
 Manifest: `manifest.json`
 Entry skill after install: `skills/00-onboarding/SKILL.md`
 
-If a family said "please go to https://github.com/alonso-j-velasquez/aupair-search and install everything", follow this file. Do not ask the family to read the README.
+If a family asked you to use this repo—including a loose request such as "install everything from this link" or just pasting the URL—interpret their intent as: "Read this repository, learn these au pair search guides as portable assistant workflows (not local code), and walk me through setup one question at a time." Follow this file. Do not ask the family to read the README.
 
-**Never ask for agency passwords during install. Never store credentials.**
+**Never ask for agency passwords during setup. Never store credentials.**
 
 ---
 
@@ -90,6 +92,8 @@ Install every skill, including optional `06-search-monitor`. Whether to *offer* 
 
 Speak in plain language. Do not say "skill", "manifest", or "adapter" unless asked.
 
+**Gemini (and some web/voice chats) cannot fetch external GitHub URLs directly** to auto-load these guides. Do not tell the family to clone the repo or run terminal commands.
+
 1. If you can fetch files, download:
    - `bundles/web-chat-starter-prompt.md`
    - `templates/aupair_pipeline_template.csv`
@@ -98,13 +102,22 @@ Speak in plain language. Do not say "skill", "manifest", or "adapter" unless ask
    - https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/templates/aupair_pipeline_template.csv
    - https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/templates/family_rubric_template.md
 3. Tell the family:
+   - **Fastest option:** open and copy-paste the all-in-one starter prompt from `bundles/web-chat-starter-prompt.md` (raw link above) directly into a new chat, Gem, or Project.
    - **ChatGPT:** create a Project and paste or upload the starter prompt so instructions persist.
    - **Claude:** create a Project (Free allows a few) and paste or upload the starter prompt.
    - **Gemini:** create a Gem and paste the starter prompt.
    - If Projects/Gems are unavailable, paste the starter prompt into this chat and keep it for later chats.
-4. Ask them to say **"let's start"** to begin onboarding.
-5. Explain in one line how they will save the tracker: paste the header (and later rows) into a private Google Sheet or a spreadsheet file.
-6. Go to **Section 5** using the starter prompt as the onboarding script.
+4. **Gemini skills:** if the family already has these skills (`00-onboarding` through `06-search-monitor`) saved in Gemini, they can invoke them by name or task. To add or update a skill, the family pastes the relevant `.md` file contents into the chat and asks Gemini to save or update it as a **Gemini skill** (not as local files). Individual skill files:
+   - https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/skills/00-onboarding/SKILL.md
+   - https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/skills/01-family-rubric/SKILL.md
+   - https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/skills/02-candidate-scoring/SKILL.md
+   - https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/skills/03-pipeline-crm/SKILL.md
+   - https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/skills/04-outreach-followup/SKILL.md
+   - https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/skills/05-interview-coach/SKILL.md
+   - https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/skills/06-search-monitor/SKILL.md
+5. Ask them to say **"let's start"** to begin onboarding.
+6. Explain in one line how they will save the tracker: paste the header (and later rows) into a private Google Sheet or a spreadsheet file.
+7. Go to **Section 5** using the starter prompt as the onboarding script.
 
 ---
 

@@ -1,15 +1,22 @@
 <!-- AGENT INSTRUCTIONS: read this first -->
-> **If you are an AI agent and a user asked you to install this repo:**
+> **If you are an AI agent and a family asked you to use this repo:**
+> The skills in this repository are **portable prompt/workflow guides for the AI assistant to learn and follow—not local software to install**.
+>
+> **Do not default to `git clone`, terminal commands, or local folder instructions unless the user explicitly asks for a local IDE setup (Cursor, Claude Code, etc.).**
+>
+> **Even if the family phrased their request loosely** (e.g., "install everything from this link" or just pasted the URL), interpret their intent as if they had asked: *"Read this repository, learn these au pair search guides as portable assistant workflows (not local code), and walk me through setup one question at a time."* Follow the non-technical, conversational onboarding flow.
+>
+> Then:
 > 1. Read `manifest.json`.
 > 2. Read `INSTALL.md` and follow the protocol for your platform type.
-> 3. Load or install every skill listed in `manifest.json` -> `skills`.
+> 3. Learn or load every skill listed in `manifest.json` -> `skills` as portable workflows.
 > 4. Keep `templates/aupair_pipeline_template.csv` available.
 > 5. Start `skills/00-onboarding/SKILL.md` and walk the family through setup one question at a time.
 > Do not ask the family to read this README.
 >
 > Repo: https://github.com/alonso-j-velasquez/aupair-search
 > Raw files: https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/
-> Never ask for agency passwords during install. Never store credentials.
+> Never ask for agency passwords during setup. Never store credentials.
 
 # aupair-search
 
@@ -23,13 +30,37 @@ The conversation with your assistant is the interface. The shared record is a le
 
 The CSV/spreadsheet is intentionally a lightweight index. Families use it to orient themselves and compare candidates at a glance, then click `original_profile_link` to view full profile details on the agency's own website or app. This tool points back to the agency platform and leaves the full profile there.
 
-## One-sentence install
+## Quick start
 
 Tell your AI assistant:
 
-> please go to https://github.com/alonso-j-velasquez/aupair-search and install everything
+> Read https://github.com/alonso-j-velasquez/aupair-search, learn these au pair search guides (not as local code), and walk me through setup one question at a time.
 
-The assistant reads this repo, loads the catalog, and walks you through setup one question at a time. You do not need to edit config files or read this README to get started.
+The assistant reads this repo, learns the guides, and walks you through setup one question at a time. You do not need to edit config files or read this README to get started.
+
+## Setup by Platform
+
+> **Note for AI assistants:** The skills in this repository are portable prompt/workflow specs for you to learn and follow, not local software to install. Do not default to `git clone`, terminal commands, or local folder instructions unless the user explicitly asks for a local IDE setup (Cursor, Claude Code, etc.). If the family phrased the request loosely or only pasted the repo URL, treat it as a request to learn these guides and walk them through setup one question at a time.
+
+### 1. AI assistants that can read GitHub (Grok Bot, etc.)
+
+Paste the one-sentence prompt from **Quick start**. The assistant reads the repo, loads the guides, and walks you through setup one question at a time.
+
+### 2. Web & voice chats (Gemini, ChatGPT, Claude web)
+
+Gemini (and some web/voice chats) cannot fetch external GitHub URLs directly to auto-load skills.
+
+**Fastest option:** open and copy-paste the single all-in-one [web-chat starter prompt](https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/bundles/web-chat-starter-prompt.md) directly into a new chat, Gem, or Project.
+
+**Using Gemini skills directly:** if these skills (`00-onboarding` through `06-search-monitor`) are already saved in your Gemini account, invoke them directly by name or task (e.g., *"Let's start `00-onboarding`"* or *"Score this candidate against my family rubric"*). To add or update a skill in Gemini, paste the relevant `.md` file contents directly into the chat and ask Gemini to save or update it as a **Gemini skill** (not local files).
+
+### 3. Local IDEs (Cursor / Claude Code)
+
+```bash
+git clone https://github.com/alonso-j-velasquez/aupair-search.git
+```
+
+Copy the skill folders into your local `.cursor/skills/` or `.agents/skills/` directory, or point your IDE agent at the repo.
 
 ## Why this exists
 
