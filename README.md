@@ -22,7 +22,7 @@
 
 Helper skills that any family can give to their AI assistant so the assistant can run an au pair search: capture what the family wants, screen candidate profiles with evidence, keep a shared shortlist, draft outreach, prepare interviews, and watch for new candidates.
 
-The conversation with your assistant is the interface. The shared record is a lean 8-column CSV or Google Sheet both parents can open on a phone.
+The conversation with your assistant is the interface. The shared record is a lean 10-column CSV or Google Sheet both parents can open on a phone. Tracking anchors on the agency candidate ID so a renamed profile still matches the same row.
 
 **The tool supports one agency at a time for now.** Many families search across multiple agencies. Multi-agency support is planned for a future version and is not currently in scope.
 
@@ -76,6 +76,10 @@ Finding an au pair is a shared, time-sensitive process. Candidates are weighing 
 
 **Presenting your family and location honestly, at their best.** Families outside headline metro areas such as New York, Los Angeles, or Miami often wonder how to stand out. These skills help you articulate your real strengths: neighborhood, schools, community, lifestyle, schedule, and what makes your home a great year, in honest language.
 
+**Tracking candidates reliably across name changes.** Candidates on agency platforms sometimes change their display names over time, which causes name-only notes and spreadsheets to lose track of who a family has already reviewed. This tool anchors every candidate on the agency's unique profile ID, records any prior names used with their last-known dates, and flags renames automatically.
+
+**Built from real host-family experience.** The rubric prompts, screening criteria, and interview questions are grounded in real experience as a host family navigating the au pair search, interviews, and matching process, not generic checklists.
+
 ## Skills included
 
 | Skill | Role | What it does |
@@ -83,7 +87,7 @@ Finding an au pair is a shared, time-sensitive process. Candidates are weighing 
 | `00-onboarding` | Core | Walks you through setup one question at a time, then scores a first real candidate. |
 | `01-family-rubric` | Core | Captures must-haves, dealbreakers, weighted priorities, and an honest family and location pitch. |
 | `02-candidate-scoring` | Core | Reads one profile deeply and scores it against your rubric, with verbatim quotes. |
-| `03-pipeline-crm` | Core | Keeps the shared shortlist: eight fields, original profile links, and notes. |
+| `03-pipeline-crm` | Core | Keeps the shared shortlist: ten fields, agency candidate IDs, original profile links, prior names, and notes. |
 | `04-outreach-followup` | Core | Drafts tailored messages, optional native-language translation, and follow-up timing. You send every message. |
 | `05-interview-coach` | Core | Prepares candidate-specific interview questions and turns debrief notes into updated scores. |
 | `06-search-monitor` | Optional | Watches saved searches for new high-fit candidates when your assistant can browse and schedule checks. |
@@ -92,7 +96,8 @@ Finding an au pair is a shared, time-sensitive process. Candidates are weighing 
 
 - Captures your family's must-haves, dealbreakers, and weighted priorities in a short `family_rubric.md`.
 - Scores one candidate at a time against that rubric, with verbatim quotes from the profile.
-- Keeps a lean 8-column tracker (`aupair_pipeline`) as a CSV or Google Sheet: `first_name`, `last_name`, `age`, `country`, `original_profile_link`, `earliest_target_date`, `latest_target_date`, `notes`.
+- Keeps a lean 10-column tracker (`aupair_pipeline`) as a CSV or Google Sheet: `agency_candidate_id`, `first_name`, `last_name`, `age`, `country`, `original_profile_link`, `earliest_target_date`, `latest_target_date`, `prior_names_used`, `notes`.
+- Dedupes by `agency_candidate_id` first, then `original_profile_link`. If a known ID or link reappears under a new display name, the previous name is saved in `prior_names_used` with its last-known date.
 - Uses that spreadsheet as a lightweight index: scan and compare at a glance, then open `original_profile_link` for full details on the agency's website or app.
 - Drafts personalized first messages and follow-ups. You review and send every message.
 - Prepares candidate-specific interview questions and turns debrief notes into updated scores.

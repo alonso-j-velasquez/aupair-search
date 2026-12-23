@@ -7,25 +7,27 @@ Fallback for any agency other than Cultural Care.
 - Intake: **Path B** (paste, screenshots, or print-to-PDF) unless the agent has a browser the family can sign into **and** the family asks you to open the site.
 - Never store credentials. Never ask for a password during install or scoring.
 - Stay read-only on any agency site unless the parent approves a specific action.
-- The tracker is a lean 8-column shortlist. Full profile details stay on the agency profile linked by `original_profile_link`.
+- The tracker is a lean 10-column shortlist. Full profile details stay on the agency profile linked by `original_profile_link`. Track identity by the agency's unique candidate ID whenever it can be grabbed.
 
 ## Candidate identity
 
-1. Capture `original_profile_link` when the agency shows a profile URL.
-2. If no link is available, identify the candidate by `(first_name, last_name, country)`. Leave `last_name` blank if the agency hides last names.
-3. If neither a link nor enough name/country identity is available, ask the family. Do not guess.
-4. Dedupe rules live in `skills/03-pipeline-crm/SKILL.md`.
+1. Capture `agency_candidate_id` from the agency URL or page whenever a unique candidate or profile ID can be grabbed.
+2. Capture `original_profile_link` when the agency shows a profile URL.
+3. If neither an ID nor a link is available, identify the candidate by `(first_name, last_name, country)`. Leave `last_name` blank if the agency hides last names. Name-only matching can miss renames.
+4. If neither an ID, a link, nor enough name/country identity is available, ask the family. Do not guess.
+5. Dedupe rules, including ID, URL, and name/country normalization, live in `skills/03-pipeline-crm/SKILL.md`. If a known ID or link reappears under a different display name, record the previous name in `prior_names_used`.
 
 ## Field mapping
 
-Map whatever fields exist to the 8-column schema in `skills/03-pipeline-crm/SKILL.md`:
+Map whatever fields exist to the 10-column schema in `skills/03-pipeline-crm/SKILL.md`:
 
-`first_name,last_name,age,country,original_profile_link,earliest_target_date,latest_target_date,notes`
+`agency_candidate_id,first_name,last_name,age,country,original_profile_link,earliest_target_date,latest_target_date,prior_names_used,notes`
 
 Typical mappings:
 
 | If the profile shows | Tracker column |
 | --- | --- |
+| Unique candidate or profile ID | `agency_candidate_id` |
 | First name | `first_name` |
 | Last name | `last_name` (blank if hidden) |
 | Age | `age` |
@@ -33,6 +35,7 @@ Typical mappings:
 | Profile URL | `original_profile_link` |
 | Earliest arrival / match date | `earliest_target_date` |
 | Latest arrival / match date | `latest_target_date` |
+| Previous display names | `prior_names_used` |
 | Anything else the family wants to keep | `notes` |
 
 Use driving, languages, swimming, references, and other profile facts for scoring in chat. Do not add extra tracker columns. Mark missing tracker fields `Unknown`. Leave not-applicable fields blank.
@@ -41,7 +44,7 @@ Use driving, languages, swimming, references, and other profile facts for scorin
 
 Ask for the profile in sections, a few pastes or screenshots at a time:
 
-1. Name, age, country, dates, and the profile link if they can copy it
+1. Candidate ID, name, age, country, dates, and the profile link if they can copy them
 2. Bio / about
 3. Childcare experience
 4. Motivation / why au pair

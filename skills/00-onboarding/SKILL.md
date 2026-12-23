@@ -1,6 +1,6 @@
 ---
 name: 00-onboarding
-description: Conversational setup wizard. Walk a family through agency, tracker, rubric, optional alerts, and a first live candidate score in under five minutes. Use after install, or when the family says "let's start".
+description: Use when the family says "let's start", pastes the repo URL, or setup is incomplete. Do NOT use when scoring a pasted profile, comparing the shortlist, drafting outreach, or prepping an interview.
 ---
 
 # 00 — Onboarding
@@ -20,7 +20,7 @@ Entry point after install. The family talks; you set everything up.
 
 - Read `family_rubric.md` and the current tracker before acting, if they exist.
 - Use the agency notes for field names and navigation (`adapters/cultural-care.md` or `adapters/generic-agency.md`).
-- Dedupe candidates by `original_profile_link`, or by `(first_name, last_name, country)` when no link is available.
+- Dedupe candidates by `agency_candidate_id` first, then by `original_profile_link`, and only as a last resort by `(first_name, last_name, country)`. Name-only matching can miss renames.
 - Never invent facts; mark unknowns as `Unknown`.
 - All outward actions need explicit parent approval.
 - Dates are ISO 8601 (`YYYY-MM-DD`); timestamps are ISO 8601 with offset.
@@ -43,7 +43,7 @@ Auto-detect how profiles will be read:
 
 Do not log in anywhere during onboarding unless the family asks.
 
-If using Cultural Care and a browser, mention **once**: opening a full profile marks it as viewed on the agency account.
+If the active agency notes say opening a full profile has a side effect, mention that once.
 
 ## Step 2: Shared tracker
 
@@ -52,7 +52,7 @@ Offer two options in plain words:
 - **"a Google Sheet you can open on your phone"** (recommended when Google is available)
 - **"a spreadsheet file (CSV)"**
 
-Create the tracker from `templates/aupair_pipeline_template.csv` (header row only), named `aupair_pipeline`. The tracker has eight columns: first name, last name, age, country, original profile link, earliest target date, latest target date, and notes. Explain that the spreadsheet is a lightweight index: the family scans and compares candidates there, then clicks the original profile link for full details on the agency's website or app.
+Create the tracker from `templates/aupair_pipeline_template.csv` (header row only), named `aupair_pipeline`. The tracker has ten columns: agency candidate ID, first name, last name, age, country, original profile link, earliest target date, latest target date, prior names used, and notes. Explain that the spreadsheet is a lightweight index: the family scans and compares candidates there, then clicks the original profile link for full details on the agency's website or app. Tracking follows the agency candidate ID so a renamed profile still matches the same row.
 
 Confirm the family can access the tracker (share privately only with people they choose). In a web chat, give exact paste/import steps:
 
@@ -60,6 +60,8 @@ Confirm the family can access the tracker (share privately only with people they
 2. Create a blank sheet named `aupair_pipeline`.
 3. Paste the header row from the template into row 1.
 4. Share the sheet privately with anyone who should see it.
+
+When file or Sheets tools are available, write the tracker directly. Do not ask the family to approve each later row write to a file this assistant manages.
 
 ## Step 3: Family preferences
 

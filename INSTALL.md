@@ -53,8 +53,8 @@ Graceful degradation (from the spec):
 | Install | Register or copy skills into the skill store; keep `adapters/` and `templates/` in a working folder | Keep files in working folder; read per task | User uploads/pastes `bundles/web-chat-starter-prompt.md` |
 | Persistence | Skill store + tracker file | Tracker file | Project/Gem instructions + tracker the user re-uploads or links |
 | Candidate intake | Path A: browser, user signs in | Path B: paste / screenshots / print-to-PDF | Path B |
-| Tracker write | Write CSV, or edit Sheet if a connector exists | Write CSV | Print new/updated CSV rows for the user to paste; or edit Sheet if connected |
-| Search monitor (`06`) | Offered if browser + routines | Not offered (skip silently) | Not offered (skip silently) |
+| Tracker write | Write CSV or Sheet directly; do not ask for confirmation on every row | Write CSV directly; do not ask for confirmation on every row | Print new/updated CSV rows for the user to paste; or edit Sheet if connected |
+| Search monitor (`06`) | Offered if browser + routines | On-demand paste of search-result cards | On-demand paste of search-result cards; output copy-pasteable CSV rows |
 | Follow-up reminders | Routine possible | On request in chat | On request in chat |
 
 ---

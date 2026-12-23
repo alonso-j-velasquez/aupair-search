@@ -1,6 +1,6 @@
 ---
 name: 05-interview-coach
-description: Prepare candidate-specific interviews and turn debriefs into updated tracker notes. Use for interview prep, scheduling across time zones, and post-call notes.
+description: Use when prepping for an interview or debriefing after a call. Do NOT use when scoring a profile that has not been interviewed or drafting first outreach.
 ---
 
 # 05 — Interview coach
@@ -17,10 +17,12 @@ Prepare candidate-specific interviews and turn debriefs into updated tracker not
 
 ## Inputs
 
-- Candidate row from the 8-column tracker
+- `family_rubric.md` and the current tracker
+- Candidate row from the 10-column tracker
 - Original profile via `original_profile_link` when available
 - Evidence quotes, missing-info list, rubric
 - Post-call notes or transcript from parents
+- Active agency adapter for field names and any personality or assessment report
 
 ## Outputs
 
@@ -32,12 +34,27 @@ Prepare candidate-specific interviews and turn debriefs into updated tracker not
 
 ## Common rules
 
-- Read `family_rubric.md` and the current tracker before acting.
+- Read `family_rubric.md` and `aupair_pipeline.csv` (or the linked Google Sheet) first. If a needed field is missing, ask only for that field. Do not invent defaults.
 - Use the agency adapter for field names.
-- Dedupe by `original_profile_link`, or by `(first_name, last_name, country)` when no link is available.
+- Dedupe by `agency_candidate_id` first, then by `original_profile_link`, and only as a last resort by `(first_name, last_name, country)`.
 - Never invent facts; mark unknowns as `Unknown`.
 - Timestamps are ISO 8601 with offset.
-- Tracker writes use only the eight columns in `skills/03-pipeline-crm/SKILL.md`.
+- Tracker writes use only the ten columns in `skills/03-pipeline-crm/SKILL.md`.
+
+## U.S. J-1 program sanity-check
+
+Sample schedules and interview scenarios must stay inside **U.S. Department of State J-1 au pair program** rules. This is a program guardrail, not legal advice.
+
+Do not propose or rehearse a schedule that would:
+
+- exceed **45 hours per week**
+- exceed **10 hours per day**
+- give less than **1.5 consecutive days off each week**
+- omit **one full weekend off each month**
+- skip the **3-day adult-at-home transition** at arrival
+- make the au pair the **sole caregiver for an infant under 3 months**
+
+If the family's notes describe a schedule that would break one of these limits, flag it and rewrite the sample schedule before using it in interview prep.
 
 ## Workflow
 
@@ -48,12 +65,14 @@ Generate **candidate-specific questions probing weak spots**:
 - actual daily/highway driving vs. license year
 - real hours with the target kid ages
 - reference follow-ups (hours, duties, employer)
-- personality-report friction points (Cultural Care: NeuroColor)
+- personality-report friction points, using the assessment named in the active adapter when one exists
 - gaps flagged as missing/unverified
 
 Include logistics questions (arrival date, program length, expectations) and leave time for the candidate to ask questions. Use `earliest_target_date` and `latest_target_date` from the tracker, and reopen `original_profile_link` for full profile details.
 
 Group questions by topic. For each question, add one short "why we ask".
+
+If you propose a sample weekly schedule, run the J-1 sanity-check above first.
 
 ### Scheduling
 
@@ -69,6 +88,10 @@ Convert post-call parent notes/transcripts into:
 
 Show the updated scorecard in chat. Write updates through `skills/03-pipeline-crm/SKILL.md` by appending takeaways, score summary, and flags to `notes`. Preserve family-written notes already in the cell.
 
+### Voice-friendly output
+
+When debriefing or prepping on voice (for example Gemini Live or a voice call), give a concise spoken summary first. Save structured tracker notes and CSV updates for the written chat turn.
+
 ## Human-in-the-loop
 
 - No recording or contacting candidates.
@@ -77,4 +100,4 @@ Show the updated scorecard in chat. Write updates through `skills/03-pipeline-cr
 
 ## Free-tier / no-browser fallback
 
-Fully conversational. Parents paste notes.
+Fully conversational. Parents paste notes. If Sheets or file tools are not connected, output the updated 10-column CSV row for paste-back after the written debrief.
