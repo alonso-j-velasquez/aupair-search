@@ -76,6 +76,10 @@ Finding an au pair is a shared, time-sensitive process. Candidates are weighing 
 
 **Presenting your family and location honestly, at their best.** Families outside headline metro areas such as New York, Los Angeles, or Miami often wonder how to stand out. These skills help you articulate your real strengths: neighborhood, schools, community, lifestyle, schedule, and what makes your home a great year, in honest language.
 
+**Tracking candidates reliably across name changes.** Candidates on agency platforms sometimes change their display names over time, which causes name-only notes and spreadsheets to lose track of who a family has already reviewed. This tool anchors every candidate on the agency's unique profile ID, records any prior names used with their last-known dates, and flags renames automatically.
+
+**Built from real host-family experience.** The rubric prompts, screening criteria, and interview questions are grounded in real experience as a host family navigating the au pair search, interviews, and matching process, not generic checklists.
+
 ## Skills included
 
 | Skill | Role | What it does |
