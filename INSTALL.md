@@ -1,0 +1,123 @@
+# INSTALL.md — aupair-search install protocol
+
+Machine-readable steps for an AI agent. Catalog version: `1.0.0`.
+Repo: https://github.com/alonso-j-velasquez/aupair-search
+Manifest: `manifest.json`
+Entry skill after install: `skills/00-onboarding/SKILL.md`
+
+If a family said "please go to https://github.com/alonso-j-velasquez/aupair-search and install everything", follow this file. Do not ask the family to read the README.
+
+**Never ask for agency passwords during install. Never store credentials.**
+
+---
+
+## 0. Fetch
+
+1. If you can read GitHub, open `manifest.json` from the repo (or raw URL `https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/manifest.json`).
+2. Confirm `name` is `aupair-search` and `version` is present.
+3. Resolve every relative path in `manifest.json` against the repo root.
+4. If you cannot fetch GitHub, go to **Section 4** and give the family the raw file links.
+
+Raw base: `https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/`
+
+---
+
+## 1. Detect platform capabilities
+
+Infer what you can actually do. Ask the family at most one plain question if needed:
+
+> "Can you paste or screenshot candidate profiles here, or should I open the agency site myself?"
+
+Record these capabilities:
+
+| Capability | Question to answer from your own tools |
+| --- | --- |
+| Persistent skills | Can you install files into a skill store that survives new chats? |
+| Files | Can you read and write files in a working folder? |
+| Browser while signed in | Can you open a website in a browser the family can sign into? |
+| Routines | Can you schedule a recurring check? |
+| Google Sheets | Can you create or edit a Google Sheet? |
+
+Then classify:
+
+- **A. Full agent** — persistent skills, and usually browser. Routines optional.
+- **B. File-capable agent** — can read/write files, no skill store and/or no browser.
+- **C. Free web chat** — ChatGPT, Claude, Gemini, or similar; no durable local files unless the user uploads them.
+
+Graceful degradation (from the spec):
+
+| Capability | A. Full agent | B. Files only | C. Free web chat |
+| --- | --- | --- | --- |
+| Install | Copy skills into skill store | Keep files in working folder; read per task | User uploads/pastes `bundles/web-chat-starter-prompt.md` |
+| Persistence | Skill store + tracker file | Tracker file | Project/Gem instructions + tracker the user re-uploads or links |
+| Candidate intake | Path A: browser, user signs in | Path B: paste / screenshots / print-to-PDF | Path B |
+| Tracker write | Write CSV, or edit Sheet if a connector exists | Write CSV | Print new/updated CSV rows for the user to paste; or edit Sheet if connected |
+| Search monitor (`06`) | Offered if browser + routines | Not offered (skip silently) | Not offered (skip silently) |
+| Follow-up reminders | Routine possible | On request in chat | On request in chat |
+
+---
+
+## 2. Full agents with a skill store
+
+Examples: Grok Bot, Claude Code, Cursor, and similar agents that persist skills.
+
+1. For each object in `manifest.json` → `skills`, copy `skills/<id>/SKILL.md` into the agent's skill location, keeping the folder name `<id>`.
+2. Copy `adapters/`, `templates/`, and `bundles/` beside the skills (or into the working folder the skills will read).
+3. Record the installed catalog version (`manifest.json` → `version`) in the skill store or working folder.
+4. Keep `templates/aupair_pipeline_template.csv` available for onboarding.
+5. Do not create a live `aupair_pipeline.csv` or `family_rubric.md` until onboarding asks for them.
+6. Go to **Section 5**.
+
+Install every skill, including optional `06-search-monitor`. Whether to *offer* the monitor is decided later from browser + routines.
+
+---
+
+## 3. Agents with files but no skill store
+
+1. Clone or download the repo into the working folder. If clone is unavailable, download each path listed in `manifest.json`.
+2. Before each task, read the relevant `skills/<id>/SKILL.md` plus the matching adapter.
+3. Keep `templates/aupair_pipeline_template.csv` available.
+4. Record catalog version `1.0.0` in the working folder if you can write a small note; otherwise remember it for this session.
+5. Go to **Section 5**.
+
+---
+
+## 4. Free web chats (ChatGPT / Claude / Gemini)
+
+Speak in plain language. Do not say "skill", "manifest", or "adapter" unless asked.
+
+1. If you can fetch files, download:
+   - `bundles/web-chat-starter-prompt.md`
+   - `templates/aupair_pipeline_template.csv`
+2. If you cannot fetch GitHub, give the family these links to copy:
+   - https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/bundles/web-chat-starter-prompt.md
+   - https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/templates/aupair_pipeline_template.csv
+   - https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/templates/family_rubric_template.md
+3. Tell the family:
+   - **ChatGPT:** create a Project and paste or upload the starter prompt so instructions persist.
+   - **Claude:** create a Project (Free allows a few) and paste or upload the starter prompt.
+   - **Gemini:** create a Gem and paste the starter prompt.
+   - If Projects/Gems are unavailable, paste the starter prompt into this chat and keep it for later chats.
+4. Ask them to say **"let's start"** to begin onboarding.
+5. Explain in one line how they will save the tracker: paste the header (and later rows) into a private Google Sheet or a spreadsheet file.
+6. Go to **Section 5** using the starter prompt as the onboarding script.
+
+---
+
+## 5. Finish
+
+1. Launch onboarding: `skills/00-onboarding/SKILL.md` (or the onboarding section of the web-chat starter prompt).
+2. Walk the family through setup **one question at a time**.
+3. Do not log into any agency site unless the family asks.
+4. Do not enable the optional search watch unless the agent has browser **and** routines, and the family says yes.
+
+---
+
+## 6. Install checklist (agent)
+
+- [ ] `manifest.json` read
+- [ ] Platform type A, B, or C chosen
+- [ ] Skills loaded or starter prompt provided
+- [ ] Pipeline template available
+- [ ] No agency password requested
+- [ ] Onboarding started

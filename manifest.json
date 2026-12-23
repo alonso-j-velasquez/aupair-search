@@ -1,0 +1,29 @@
+{
+  "name": "aupair-search",
+  "version": "1.0.0",
+  "schema_version": "1",
+  "repo_url": "https://github.com/alonso-j-velasquez/aupair-search",
+  "entry_skill": "00-onboarding",
+  "install_doc": "INSTALL.md",
+  "web_chat_bundle": "bundles/web-chat-starter-prompt.md",
+  "skills": [
+    { "id": "00-onboarding",        "path": "skills/00-onboarding/SKILL.md",        "required": true,  "capabilities": [] },
+    { "id": "01-family-rubric",     "path": "skills/01-family-rubric/SKILL.md",     "required": true,  "capabilities": [] },
+    { "id": "02-candidate-scoring", "path": "skills/02-candidate-scoring/SKILL.md", "required": true,  "capabilities": [] },
+    { "id": "03-pipeline-crm",      "path": "skills/03-pipeline-crm/SKILL.md",      "required": true,  "capabilities": [] },
+    { "id": "04-outreach-followup", "path": "skills/04-outreach-followup/SKILL.md", "required": true,  "capabilities": [] },
+    { "id": "05-interview-coach",   "path": "skills/05-interview-coach/SKILL.md",   "required": true,  "capabilities": [] },
+    { "id": "06-search-monitor",    "path": "skills/06-search-monitor/SKILL.md",    "required": false, "capabilities": ["browser", "routines"] }
+  ],
+  "adapters": [
+    { "id": "cultural-care",  "path": "adapters/cultural-care.md",  "default_for": ["Cultural Care"] },
+    { "id": "generic-agency", "path": "adapters/generic-agency.md", "default_for": ["*"] }
+  ],
+  "templates": [
+    { "id": "aupair_pipeline", "path": "templates/aupair_pipeline_template.csv", "format": "csv" },
+    { "id": "family_rubric",   "path": "templates/family_rubric_template.md",    "format": "markdown" }
+  ],
+  "bundles": [
+    { "id": "web-chat-starter-prompt", "path": "bundles/web-chat-starter-prompt.md", "format": "markdown" }
+  ]
+}
