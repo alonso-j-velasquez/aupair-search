@@ -6,7 +6,7 @@ Based on a live host-family portal audit on 2026-12-23, focused on search, short
 
 Use this adapter for field names, navigation, and contacting notes. Core scoring and tracker rules live in the skills.
 
-The tracker is a lean 10-column shortlist. Full profile details stay on the Cultural Care profile linked by `original_profile_link`. Track identity by Cultural Care's unique candidate ID, because display names can change.
+The tracker is a lean 11-column shortlist. Full profile details stay on the Cultural Care profile linked by `original_profile_link`. Track identity by Cultural Care's unique candidate ID, because display names can change. `interview_guide_link` stays blank until an Interview Guide is created.
 
 **Never store credentials** in the repo, CSV, prompts, or logs. The user signs in themselves, or the agent's platform vault fills the login.
 
@@ -100,7 +100,7 @@ Absent on most profiles — convert these to opener or interview questions: comm
 
 If a signal is missing or unverified, score it `Unknown`. Never treat a missing Cultural Care signal as `0` or as a pass.
 
-**References:** most Cultural Care references are personal/friend recommendations. Real in-home babysitting or nannying references with documented hours outweigh structured daycare or camp employer references. If a candidate's only childcare experience is structured center or camp work, flag it as a caution and probe it in `skills/05-interview-coach/SKILL.md`.
+**References:** most Cultural Care references are personal/friend recommendations. Real in-home babysitting or nannying references with documented hours outweigh structured daycare or camp employer references. If a candidate's only childcare experience is structured center or camp work, flag it as a caution and probe it in `skills/05-interview-guide-builder/SKILL.md`.
 
 ## 7.7 Chat and Archive mechanics (`#/home`, `#/archived-chats`)
 
@@ -136,7 +136,7 @@ Optional family-profile line:
 3. Enable accessibility per page. If a view blanks, reload. Dismiss a notifications prompt with **"Not now"**.
 4. Read list cards and profiles. Expand full interview and reference text. Score NeuroColor from the on-page summary unless the family asks to download the PDF.
 5. Read chat state (`Last seen`, local time, last messages) when tracking follow-ups.
-6. Write the 10-column shortlist row, including `agency_candidate_id` from `"Au pair ID: ESP########"`. Do not rely on the profile URL for identity. Keep full details on the original profile.
+6. Write the 11-column shortlist row, including `agency_candidate_id` from `"Au pair ID: ESP########"`. Leave `interview_guide_link` blank until a guide is created. Do not rely on the profile URL for identity. Keep full details on the original profile.
 7. Stay read-only unless a parent or legal guardian approves a specific action (message, favorite, hide, match request, end chat, gating prompt, account settings).
 
 If the family is Matched, do not answer the "what you're looking for" prompt without asking.

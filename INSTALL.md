@@ -129,7 +129,7 @@ Speak in plain language. Do not say "skill", "manifest", or "adapter" unless ask
    - https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/skills/02-candidate-scoring/SKILL.md
    - https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/skills/03-pipeline-crm/SKILL.md
    - https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/skills/04-outreach-followup/SKILL.md
-   - https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/skills/05-interview-coach/SKILL.md
+   - https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/skills/05-interview-guide-builder/SKILL.md
    - https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/skills/06-monitor-setup/SKILL.md
    - https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/skills/07-batch-check/SKILL.md
 5. Ask them to say **"let's start"** to begin onboarding.
@@ -154,7 +154,7 @@ After install, string the skills in this order:
 2. `01-family-rubric` — read the profile first, then fill must-haves, dealbreakers, weights, driving standard, and an honest family and location pitch
 3. `02-candidate-scoring` — screen the list, then deep-score a sequential batch (default 5) with must-have and start-date gates above the fit score
 4. `03-pipeline-crm` — log each scored candidate, then read the rows back
-5. Prompt the cut decision, then carry chosen candidates into `04-outreach-followup` (English first, structured opener, location differentiation, draft only) and later `05-interview-coach`
+5. Prompt the cut decision, then carry chosen candidates into `04-outreach-followup` (English first, structured opener, location differentiation, draft only) and later `05-interview-guide-builder`
 6. After the first shortlist and cut decision, offer optional `06-monitor-setup` as the final step of one-time setup
 
 `06-monitor-setup` creates, updates, or pauses the scheduled routine. That routine's run prompt invokes `07-batch-check`. `07-batch-check` is the candidate-batch check used on demand or on schedule: screen new candidates against saved `family_rubric.md`, skip already-tracked `agency_candidate_id`s and flag renames, score new matches, log them to `aupair_pipeline`, and alert the user for the cut decision and `DRAFT_ONLY` outreach. Never message automatically. Offer scheduled setup only after explicit opt-in naming schedule, threshold (70+), and alert channel, and never during a `TEST` run. Later loops reuse the same chain: score → log → cut → draft or interview. After each skill, name the next action.
