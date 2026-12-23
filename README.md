@@ -29,15 +29,15 @@ The assistant reads this repo, loads the catalog, and walks you through setup on
 
 Finding an au pair is a shared, time-sensitive process. Candidates are weighing several families at once, and families are reading profiles, writing thoughtful notes, and hoping a conversation takes root. These skills exist to make that work kinder, clearer, and easier to sustain.
 
+**Built for busy, non-technical families.** There is no new app to learn, no extra subscription, and no technical setup. Tell your AI assistant one sentence, answer a few plain-English questions, and keep a shared Google Sheet or CSV that both parents can view and edit anytime from a phone or laptop.
+
+**Bridging the language gap transparently.** Many host families do not speak a candidate's native language. AI-assisted translation lets you share nuance clearly in the candidate's own language, with a simple, honest note that translation was AI-assisted, so both sides can connect with clarity from the first message.
+
 **A competitive, two-sided market where response rates matter.** Finding an au pair is a two-sided match. Candidates have options and active timelines. Families often spend hours reading profiles and writing messages, then meet unanswered threads or 48-hour chat timeouts. These skills help you focus on high-fit candidates first and raise your response rate with thoughtful, tailored outreach.
 
 **Moving quickly from agency chat to real conversation.** Agency portals work well for discovery and matching. Ongoing back-and-forth is easier in a live conversation. The workflow treats the portal as the discovery layer, helps you spot mutual interest early, and makes it simple to move to WhatsApp, iMessage, or a video call while momentum is still there.
 
 **Presenting your family and location honestly, at their best.** Families outside headline metro areas such as New York, Los Angeles, or Miami often wonder how to stand out. These skills help you articulate your real strengths: neighborhood, schools, community, lifestyle, schedule, and what makes your home a great year, in honest language.
-
-**Bridging the language gap transparently.** Many host families do not speak a candidate's native language. AI-assisted translation lets you share nuance clearly in the candidate's own language, with a simple, honest note that translation was AI-assisted, so both sides can connect with clarity from the first message.
-
-**Built for busy, non-technical families.** There is no new app to learn, no extra subscription, and no technical setup. Tell your AI assistant one sentence, answer a few plain-English questions, and keep a shared Google Sheet or CSV that both parents can view and edit anytime from a phone or laptop.
 
 ## Skills included
 
