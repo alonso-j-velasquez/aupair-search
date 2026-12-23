@@ -21,7 +21,7 @@ Prepare candidate-specific interviews and turn debriefs into updated tracker not
 - Candidate row from the 10-column tracker
 - Original profile via `original_profile_link` when available
 - Evidence quotes, missing-info list, rubric
-- Post-call notes or transcript from parents
+- Post-call notes or transcript from a parent or legal guardian
 - Active agency adapter for field names and any personality or assessment report
 
 ## Outputs
@@ -81,7 +81,7 @@ Coordinate across the candidate's time zone when known. Propose slots in **both*
 
 ### Debrief
 
-Convert post-call parent notes/transcripts into:
+Convert post-call notes or transcripts from a parent or legal guardian into:
 
 - updated criterion scores (with quotes from notes, attributed as `"…" [parent debrief]`)
 - new green/red flags
@@ -101,7 +101,7 @@ When debriefing or prepping on voice (for example Gemini Live or a voice call), 
 
 ## Free-tier / no-browser fallback
 
-Fully conversational. Parents paste notes. If Sheets or file tools are not connected, output the updated 10-column CSV row for paste-back after the written debrief.
+Fully conversational. A parent or legal guardian pastes notes. If Sheets or file tools are not connected, output the updated 10-column CSV row for paste-back after the written debrief.
 
 ## Next step / Handoff
 

@@ -6,7 +6,7 @@ Fallback for any agency other than Cultural Care.
 
 - Intake: **Path B** (paste, screenshots, or print-to-PDF) unless the agent has a browser the family can sign into **and** the family asks you to open the site.
 - Never store credentials. Never ask for a password during install or scoring.
-- Stay read-only on any agency site unless the parent approves a specific action.
+- Stay read-only on any agency site unless a parent or legal guardian approves a specific action.
 - The tracker is a lean 10-column shortlist. Full profile details stay on the agency profile linked by `original_profile_link`. Track identity by the agency's unique candidate ID whenever it can be grabbed.
 
 ## Candidate identity
@@ -63,7 +63,7 @@ Score when the family says **"done"**. Show verbatim quotes in chat. Put a short
 
 ## Contacting
 
-- Draft messages for the parent to send.
+- Draft messages for a parent or legal guardian to send.
 - Track follow-ups from what the family reports if you cannot read the agency chat.
 - If a reminder should persist, append it to `notes` and preserve family-written notes.
 - If the agency uses a response-time cutoff, warn before it using the rubric's `followup_warning_hours` (default 36).

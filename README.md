@@ -23,7 +23,7 @@
 
 Helper skills that any family can give to their AI assistant so the assistant can run an au pair search: capture what the family wants, screen candidate profiles with evidence, keep a shared shortlist, draft outreach, prepare interviews, and watch for new candidates.
 
-The conversation with your assistant is the interface. The shared record is a lean 10-column CSV or Google Sheet both parents can open on a phone. Tracking anchors on the agency candidate ID so a renamed profile still matches the same row.
+The conversation with your assistant is the interface. The shared record is a lean 10-column CSV or Google Sheet any parent or legal guardian can open on a phone. Tracking anchors on the agency candidate ID so a renamed profile still matches the same row.
 
 **The tool supports one agency at a time for now.** Many families search across multiple agencies. Multi-agency support is planned for a future version and is not currently in scope.
 
@@ -31,7 +31,7 @@ The conversation with your assistant is the interface. The shared record is a le
 
 Finding an au pair is a shared, time-sensitive process. Candidates are weighing several families at once, and families are reading profiles, writing thoughtful notes, and hoping a conversation takes root. These skills exist to make that work kinder, clearer, and easier to sustain.
 
-**Built for busy, non-technical families.** There is no new app to learn, no extra subscription, and no technical setup. Tell your AI assistant one sentence, answer a few plain-English questions, and keep a shared Google Sheet or CSV that both parents can view and edit anytime from a phone or laptop.
+**Built for busy, non-technical families.** There is no new app to learn, no extra subscription, and no technical setup. Tell your AI assistant one sentence, answer a few plain-English questions, and keep a shared Google Sheet or CSV that any parent or legal guardian can view and edit anytime from a phone or laptop.
 
 **Bridging the language gap transparently.** Many host families do not speak a candidate's native language. AI-assisted translation lets you share nuance clearly in the candidate's own language, with a simple, honest note that translation was AI-assisted, so both sides can connect with clarity from the first message.
 
@@ -39,7 +39,7 @@ Finding an au pair is a shared, time-sensitive process. Candidates are weighing 
 
 **Moving quickly from agency chat to real conversation.** Agency portals work well for discovery and matching. Ongoing back-and-forth is easier in a live conversation. The workflow treats the portal as the discovery layer, helps you spot mutual interest early, and makes it simple to move to WhatsApp, iMessage, or a video call while momentum is still there.
 
-**Presenting your family and location honestly, at their best.** Families outside headline metro areas such as New York, Los Angeles, or Miami often wonder how to stand out. These skills help you articulate your real strengths: neighborhood, schools, community, lifestyle, schedule, and what makes your home a great year, in honest language.
+**Presenting your family and location honestly, at their best.** Families outside headline metro areas such as New York, Los Angeles, or Miami often wonder how to stand out. These skills help you articulate your real strengths: neighborhood, schools, community, lifestyle, schedule, lower everyday costs when they are true for your location, and what makes your home a great year, in honest language.
 
 **Tracking candidates reliably across name changes.** Candidates on agency platforms sometimes change their display names over time, which causes name-only notes and spreadsheets to lose track of who a family has already reviewed. This tool anchors every candidate on the agency's unique profile ID, records any prior names used with their last-known dates, and flags renames automatically.
 

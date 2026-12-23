@@ -50,7 +50,7 @@ Do not apply religion, national origin, or other sensitive filters as scoring cr
 
 - Only a flat **Favorites** bookmark (accessible from the profile page, not the list cards) and **Hide this au pair**.
 - No notes, custom tags, ratings, pipeline stages, side-by-side comparison, or export. The lean CSV/Sheet shortlist fills that gap.
-- Never favorite or hide a candidate without explicit parent approval for that specific action.
+- Never favorite or hide a candidate without explicit approval from a parent or legal guardian for that specific action.
 
 ## 7.6 Profile extraction map (`#/ap-profile-detail`)
 
@@ -116,7 +116,7 @@ Follow-up default: warn at **36 hours** since the last message awaiting reply, b
 
 ## Intra-app opener and off-app handoff
 
-Profiles do not expose direct contact. Default the first message to the structured intra-app opener in `skills/04-outreach-followup/SKILL.md`, including the family's WhatsApp and email placeholders unless the family provides them for outreach. Drafts only; the parent sends.
+Profiles do not expose direct contact. Default the first message to the structured intra-app opener in `skills/04-outreach-followup/SKILL.md`, including the family's WhatsApp and email placeholders unless the family provides them for outreach. Drafts only; a parent or legal guardian sends.
 
 Optional family-profile line:
 
@@ -137,7 +137,7 @@ Optional family-profile line:
 4. Read list cards and profiles. Expand full interview and reference text. Score NeuroColor from the on-page summary unless the family asks to download the PDF.
 5. Read chat state (`Last seen`, local time, last messages) when tracking follow-ups.
 6. Write the 10-column shortlist row, including `agency_candidate_id` from `"Au pair ID: ESP########"`. Do not rely on the profile URL for identity. Keep full details on the original profile.
-7. Stay read-only unless the parent approves a specific action (message, favorite, hide, match request, end chat, gating prompt, account settings).
+7. Stay read-only unless a parent or legal guardian approves a specific action (message, favorite, hide, match request, end chat, gating prompt, account settings).
 
 If the family is Matched, do not answer the "what you're looking for" prompt without asking.
 
@@ -162,7 +162,7 @@ Record `agency_candidate_id` when the au pair ID can be grabbed, and `original_p
 
 ## Contacting notes
 
-- Drafts only. The parent sends. Never send or change agency chat state automatically.
+- Drafts only. A parent or legal guardian sends. Never send or change agency chat state automatically.
 - App-first: start in Cultural Care chat. Profiles expose no phone, WhatsApp, email, or social handles. Default to the intra-app opener offering the family's WhatsApp and email.
 - Watch for pre-reply friction, warn at 36 hours, and treat 48 hours as the unresponsive cutoff.
 - After a confirmed send, append a follow-up reminder to `notes`. Preserve family-written notes already in the cell.
