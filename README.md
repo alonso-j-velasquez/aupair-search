@@ -9,7 +9,7 @@
 > Then:
 > 1. Read `manifest.json`.
 > 2. Read `INSTALL.md` and follow the protocol for your platform type.
-> 3. Learn or load every skill listed in `manifest.json` -> `skills` as portable workflows.
+> 3. Learn or load every skill listed in `manifest.json` -> `skills` as portable workflows. If your platform or tier does not support skill installation (such as ChatGPT Free or any generic free web chat), do **not** stop or tell the user you cannot install skills—skip skill installation, read or ask the user to paste `bundles/web-chat-starter-prompt.md`, and run onboarding directly in the chat.
 > 4. Keep `templates/aupair_pipeline_template.csv` available.
 > 5. Start `skills/00-onboarding/SKILL.md` and walk the user through setup one question at a time.
 > 6. Follow `manifest.json` -> `workflow` so setup continues through the profile, rubric gaps, a shortlist, the cut decision, and a first message or interview prep.
@@ -65,19 +65,29 @@ The assistant reads this repo, learns the guides, and walks you through setup on
 
 Paste the one-sentence prompt from **Quick start**. The assistant reads the repo, loads the guides, and walks you through setup one question at a time.
 
-### 2. Web & voice chats (Gemini, ChatGPT, Claude web)
+### 2. ChatGPT
 
-Gemini (and some web/voice chats) cannot fetch external GitHub URLs directly to auto-load skills.
+**ChatGPT Free:** ChatGPT Free does not allow skill installation (and Projects/custom setups may be unavailable). Do **not** try to install skills or require a Project. Instead, open/fetch or copy-paste the single all-in-one [web-chat starter prompt](https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/bundles/web-chat-starter-prompt.md) directly into a regular chat and run the workflow inside that chat thread (or paste it into a new chat / Custom Instructions for reuse).
 
-**Fastest option:** open and copy-paste the single all-in-one [web-chat starter prompt](https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/bundles/web-chat-starter-prompt.md) directly into a new chat, Gem, or Project.
+**ChatGPT Plus / paid tiers:** You can also create a ChatGPT Project and attach or paste `bundles/web-chat-starter-prompt.md` so instructions persist across chats.
+
+### 3. Gemini
+
+Gemini cannot fetch external GitHub URLs directly to auto-load skills.
+
+**Fastest option:** open and copy-paste the single all-in-one [web-chat starter prompt](https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/bundles/web-chat-starter-prompt.md) directly into a new chat or Gem.
 
 **Using Gemini skills directly:** if these skills (`00-onboarding` through `07-batch-check`) are already saved in your Gemini account, invoke them directly by name or task (e.g., *"Let's start `00-onboarding`"* or *"Score this candidate against my family rubric"*). To add or update a skill in Gemini, paste the relevant `.md` file contents directly into the chat and ask Gemini to save or update it as a **Gemini skill** (not local files).
 
-### 3. Meta Muse
+### 4. Generic free web chats (Claude web, other free chats)
+
+Free web chats generally do not allow skill installation. Do not try to install skills or require Projects/Gems when unavailable. Open/copy-paste [`bundles/web-chat-starter-prompt.md`](https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/bundles/web-chat-starter-prompt.md) directly into the chat and run onboarding inside the conversation (using a Project/Gem only when available on that tier).
+
+### 5. Meta Muse
 
 On Meta Muse, follow the Meta Muse subsection in `INSTALL.md`: save skills as `aupair_00_onboarding` through `aupair_07_batch_check` with `skill.yaml`, keep a working folder for adapters, templates, rubric, and tracker, use Secure Vault for sign-in, and confirm the skills are discoverable after install.
 
-### 4. Local IDEs (Cursor / Claude Code)
+### 6. Local IDEs (Cursor / Claude Code)
 
 ```bash
 git clone https://github.com/alonso-j-velasquez/aupair-search.git

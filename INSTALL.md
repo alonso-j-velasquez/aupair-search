@@ -104,11 +104,11 @@ Then go to **Section 5**.
 
 ---
 
-## 4. Free web chats (ChatGPT / Claude / Gemini)
+## 4. Free web chats (ChatGPT / Gemini / Claude / other free chats)
 
 Speak in plain language. Do not say "skill", "manifest", or "adapter" unless asked.
 
-**Gemini (and some web/voice chats) cannot fetch external GitHub URLs directly** to auto-load these guides. Do not tell the user to clone the repo or run terminal commands.
+Do not tell the user to clone the repo or run terminal commands. If your platform or tier does not support skill installation, do **not** stop or refuse because skills, Projects, or Gems are unavailable. Skip skill installation, read or have the user paste `bundles/web-chat-starter-prompt.md`, and start onboarding in the chat.
 
 1. If you can fetch files, download:
    - `bundles/web-chat-starter-prompt.md`
@@ -117,24 +117,38 @@ Speak in plain language. Do not say "skill", "manifest", or "adapter" unless ask
    - https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/bundles/web-chat-starter-prompt.md
    - https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/templates/aupair_pipeline_template.csv
    - https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/templates/family_rubric_template.md
-3. Tell the user:
-   - **Fastest option:** open and copy-paste the all-in-one starter prompt from `bundles/web-chat-starter-prompt.md` (raw link above) directly into a new chat, Gem, or Project.
-   - **ChatGPT:** create a Project and paste or upload the starter prompt so instructions persist.
-   - **Claude:** create a Project (Free allows a few) and paste or upload the starter prompt.
-   - **Gemini:** create a Gem and paste the starter prompt.
-   - If Projects/Gems are unavailable, paste the starter prompt into this chat and keep it for later chats.
-4. **Gemini skills:** if the user already has these skills (`00-onboarding` through `07-batch-check`) saved in Gemini, they can invoke them by name or task. To add or update a skill, the user pastes the relevant `.md` file contents into the chat and asks Gemini to save or update it as a **Gemini skill** (not as local files). Individual skill files:
-   - https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/skills/00-onboarding/SKILL.md
-   - https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/skills/01-family-rubric/SKILL.md
-   - https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/skills/02-candidate-scoring/SKILL.md
-   - https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/skills/03-pipeline-crm/SKILL.md
-   - https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/skills/04-outreach-followup/SKILL.md
-   - https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/skills/05-interview-guide-builder/SKILL.md
-   - https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/skills/06-monitor-setup/SKILL.md
-   - https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/skills/07-batch-check/SKILL.md
-5. Ask them to say **"let's start"** to begin onboarding.
-6. Explain in one line how they will save the tracker: paste the header (and later rows) into a private Google Sheet or a spreadsheet file.
-7. Go to **Section 5** using the starter prompt as the onboarding script.
+
+### ChatGPT
+
+**ChatGPT Free:** ChatGPT Free does not allow skill installation (and Projects/custom setups may be unavailable). Do **not** try to install skills, and do **not** stop or refuse because skills or Projects are not supported. Read or have the user paste `bundles/web-chat-starter-prompt.md` directly in-chat. Keep the search in one thread, or save the starter prompt in Custom Instructions for reuse. Immediately start onboarding.
+
+**ChatGPT Plus / paid tiers:** Projects are optional for persistence. You can create a ChatGPT Project and attach or paste `bundles/web-chat-starter-prompt.md` so instructions persist across chats. If a Project is unavailable, paste the starter prompt into a regular chat and run onboarding there.
+
+### Gemini
+
+**Gemini cannot fetch external GitHub URLs directly** to auto-load these guides.
+
+- **Fastest option:** have the user open and copy-paste the all-in-one starter prompt from `bundles/web-chat-starter-prompt.md` (raw link above) directly into a new chat or Gem.
+- Create a Gem and paste the starter prompt when Gems are available. If Gems are unavailable, paste the starter prompt into this chat and keep it for later chats.
+- **Gemini skills:** if the user already has these skills (`00-onboarding` through `07-batch-check`) saved in Gemini, they can invoke them by name or task. To add or update a skill, the user pastes the relevant `.md` file contents into the chat and asks Gemini to save or update it as a **Gemini skill** (not as local files). Individual skill files:
+  - https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/skills/00-onboarding/SKILL.md
+  - https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/skills/01-family-rubric/SKILL.md
+  - https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/skills/02-candidate-scoring/SKILL.md
+  - https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/skills/03-pipeline-crm/SKILL.md
+  - https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/skills/04-outreach-followup/SKILL.md
+  - https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/skills/05-interview-guide-builder/SKILL.md
+  - https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/skills/06-monitor-setup/SKILL.md
+  - https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/skills/07-batch-check/SKILL.md
+
+### Generic free web chats
+
+Free web chats (Claude web and other free chats) generally do not allow skill installation. Do **not** try to install skills, and do **not** stop or refuse because skills, Projects, or Gems are unavailable. Skip skill installation. Do not require Projects or Gems if they are unavailable on that tier. Read or have the user paste `bundles/web-chat-starter-prompt.md` directly in-chat, run onboarding inside the conversation, and start onboarding immediately. Use a Project or Gem only when available on that tier.
+
+After the platform subsection above:
+
+1. Ask the user to say **"let's start"** to begin onboarding.
+2. Explain in one line how they will save the tracker: paste the header (and later rows) into a private Google Sheet or a spreadsheet file.
+3. Go to **Section 5** using the starter prompt as the onboarding script.
 
 ---
 
