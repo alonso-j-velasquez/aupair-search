@@ -11,7 +11,8 @@ languages:
 pets:
 driving_standard:  # real daily need, e.g. commute to work/school for 1+ year; city vs highway/country mix
 schedule_notes:
-family_location_pitch:  # honest home, neighborhood, schools, community, lifestyle, schedule, nearby nature/cities/transit/universities
+family_location:  # city / area from the profile or family; used to check local costs and nearby services
+family_location_pitch:  # honest home, neighborhood, schools, community, lifestyle, schedule, nearby nature/cities/transit/universities; verified everyday costs vs NYC/LA/Miami and the U.S. average when cheaper (gas, rideshare, dining/sightseeing, parking); local immigration or reproductive-health notes only with verified nearby examples
 must_haves: [ { id, description } ]
 dealbreakers: [ { id, description } ]
 weighted_criteria: [ { id, description, weight_pct } ]   # weights sum to 100

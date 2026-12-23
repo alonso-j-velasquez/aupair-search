@@ -23,7 +23,7 @@ Entry point after install. The family talks; you set everything up.
 - Use the agency notes for field names and navigation (`adapters/cultural-care.md` or `adapters/generic-agency.md`).
 - Dedupe candidates by `agency_candidate_id` first, then by `original_profile_link`, and only as a last resort by `(first_name, last_name, country)`. Name-only matching can miss renames.
 - Never invent facts; mark unknowns as `Unknown`.
-- All outward actions need explicit parent approval.
+- All outward actions need explicit approval from a parent or legal guardian.
 - Dates are ISO 8601 (`YYYY-MM-DD`); timestamps are ISO 8601 with offset.
 - Never ask for agency passwords. Never store credentials.
 - **The tool supports one agency at a time for now.** Many families search across multiple agencies. Multi-agency support is planned for a future version and is not currently in scope.

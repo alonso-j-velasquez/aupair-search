@@ -19,7 +19,7 @@ Capture the family's must-haves, dealbreakers, weighted priorities, driving stan
 
 ## Inputs
 
-- Parent answers (conversation)
+- Answers from a parent or legal guardian (conversation)
 - Optional existing rubric
 - Host-family profile from the agency portal or a paste, when one exists
 - Agency and intake mode from onboarding
@@ -92,7 +92,7 @@ Conditions that flag a candidate regardless of score (examples: cannot drive at 
 
 Examples: driving experience, experience with target kid ages, English level, swimming, references strength, personality fit, interests overlap.
 
-Each criterion gets a weight. Weights must sum to 100%. If parents give numbers that do not, normalize and show the result.
+Each criterion gets a weight. Weights must sum to 100%. If parents or legal guardians give numbers that do not, normalize and show the result.
 
 Downstream skills must read these weights from `family_rubric.md`. Do not leave scoring weights only in chat.
 
@@ -104,7 +104,7 @@ Tier order for later scoring, highest to lowest: (1) host / non-relative family 
 
 ### Family & Location Pitch
 
-Help the family capture a short, honest pitch they can reuse in outreach. Families outside headline metro areas such as New York, Los Angeles, or Miami often need this most: the candidate should see why a year here is genuinely attractive.
+Help the family capture a short, honest pitch they can reuse in outreach. Families outside headline metro areas such as New York, Los Angeles, or Miami often need this most: the candidate should see why a year here is genuinely attractive. Lower cost of living is a concrete positive when it is true for this location. Refer to any parent or legal guardian.
 
 Cover the real differentiators, one topic at a time:
 
@@ -113,13 +113,31 @@ Cover the real differentiators, one topic at a time:
 - schools, if relevant
 - lifestyle and schedule
 - proximity to nature, cities, transit, or universities
+- everyday costs that are cheaper here than in New York, Los Angeles, or Miami
 - what makes a year there genuinely great
+
+#### Cost of living
+
+Check the family's actual location from the host-family profile, the saved rubric, or by asking. Use a live lookup or other verified local facts when you can. If you cannot look facts up, ask the family. Never invent prices, rankings, or comparisons.
+
+When lower costs are real, highlight specific everyday items that resonate with au pairs:
+
+- gas
+- taxis / rideshares (Uber, Lyft)
+- going out to eat, drink, and sightsee
+- parking
+
+For each item you mention, say it is cheaper than in New York, Los Angeles, or Miami only when that comparison is verified. If the same item is also cheaper than the U.S. national average, say so explicitly. Skip any item you cannot verify.
+
+#### Local environment (only with nearby examples)
+
+When the host family is in a politically progressive area, you may highlight a less hostile immigration environment and easier access to reproductive health services. Include this only if you can cite a few concrete local examples close to the host family's location, such as local welcoming or sanctuary policies, community support, or nearby reproductive health clinics or services. If you cannot verify concrete nearby examples for that location, do not add this claim at all. Never generalize, never fabricate, and never use politics or access to care as a candidate scoring criterion.
 
 - Start with one plain question, for example: **"What would you want a candidate to know about your home, neighborhood, and daily life?"**
 - If the answer is thin, ask 1–2 brief follow-ups from the list above. Do not dump a questionnaire.
-- Keep the wording true. Help them name real strengths in specific, modest language. Never invent generic fluff.
-- Save the confirmed pitch in `family_rubric.md` as `family_location_pitch`.
-- `skills/04-outreach-followup/SKILL.md` reuses this pitch. If it is still missing or thin at draft time, that skill asks 2–3 quick questions and saves the answers here before drafting. Outreach still needs parent review before sending.
+- Keep the wording true. Help them name real strengths in specific, modest language. Never invent generic fluff, cost figures, or local-environment claims.
+- Save the family's location in `family_location` and the confirmed pitch in `family_rubric.md` as `family_location_pitch`.
+- `skills/04-outreach-followup/SKILL.md` reuses this pitch. If it is still missing or thin at draft time, that skill asks 2–3 quick questions and saves the answers here before drafting. Outreach still needs review by a parent or legal guardian before sending.
 
 ### U.S. J-1 program sanity-check
 
@@ -146,6 +164,7 @@ If the family's stated needs would break one of these limits, say so plainly and
 - schedule notes
 - score threshold for alerts (default: **70**)
 - follow-up warning lead time (default: **36** hours)
+- family location
 - family and location pitch
 - host-family profile summary
 - source attribution

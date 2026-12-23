@@ -60,7 +60,7 @@ Read-only on the agency site: never hide candidates, favorite, message, or chang
 
 ## Human-in-the-loop
 
-- Alert and shortlist only. All follow-up actions are parent-initiated.
+- Alert and shortlist only. All follow-up actions are initiated by a parent or legal guardian.
 - Log scored new matches through `03` without asking again for each file edit.
 - Ask the cut decision. Never message a candidate from a batch check.
 - Tell the family if a check opened profiles and the adapter says that marks them viewed.
