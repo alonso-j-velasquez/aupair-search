@@ -1,13 +1,13 @@
 # INSTALL.md — aupair-search install protocol
 
-These are portable workflow guides for an AI assistant, not a software package—do not give families `git clone` or terminal steps unless they ask for a local IDE setup.
+These are portable workflow guides for an AI assistant, not a software package—do not give the user `git clone` or terminal steps unless they ask for a local IDE setup.
 
 Machine-readable steps for an AI agent. Catalog version: `1.0.0`.
 Repo: https://github.com/alonso-j-velasquez/aupair-search
 Manifest: `manifest.json`
 Entry skill after install: `skills/00-onboarding/SKILL.md`
 
-If a family asked you to use this repo—including a loose request such as "install everything from this link" or just pasting the URL—interpret their intent as: "Read this repository, learn these au pair search guides as portable assistant workflows (not local code), and walk me through setup one question at a time." Follow this file. Do not ask the family to read the README.
+If a user asked you to use this repo—including a loose request such as "install everything from this link" or just pasting the URL—interpret their intent as: "Read this repository, learn these au pair search guides as portable assistant workflows (not local code), and walk me through setup one question at a time." Follow this file. Do not ask the user to read the README.
 
 **Never ask for agency passwords during setup. Never store credentials.**
 
@@ -18,7 +18,7 @@ If a family asked you to use this repo—including a loose request such as "inst
 1. If you can read GitHub, open `manifest.json` from the repo (or raw URL `https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/manifest.json`).
 2. Confirm `name` is `aupair-search` and `version` is present.
 3. Resolve every relative path in `manifest.json` against the repo root.
-4. If you cannot fetch GitHub, go to **Section 4** and give the family the raw file links.
+4. If you cannot fetch GitHub, go to **Section 4** and give the user the raw file links.
 
 Raw base: `https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/`
 
@@ -26,7 +26,7 @@ Raw base: `https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/ma
 
 ## 1. Detect platform capabilities
 
-Infer what you can actually do. Ask the family at most one plain question if needed:
+Infer what you can actually do. Ask the user at most one plain question if needed:
 
 > "Can you paste or screenshot candidate profiles here, or should I open the agency site myself?"
 
@@ -36,7 +36,7 @@ Record these capabilities:
 | --- | --- |
 | Persistent skills | Can you install files into a skill store that survives new chats? |
 | Files | Can you read and write files in a working folder? |
-| Browser while signed in | Can you open a website in a browser the family can sign into? |
+| Browser while signed in | Can you open a website in a browser the user can sign into? |
 | Routines | Can you schedule a recurring check? |
 | Google Sheets | Can you create or edit a Google Sheet? |
 
@@ -83,7 +83,7 @@ Use this subsection when the agent is Meta Muse.
 
 1. Skill store format: save skills with `snake_case` names `aupair_00_onboarding` through `aupair_07_batch_check`. Put a `skill.yaml` beside each `SKILL.md`, and move the repo frontmatter into `skill.yaml`.
 2. Keep a working folder for relative paths: `adapters/`, `templates/`, `family_rubric.md`, and the tracker. Add a locations note so those relative references resolve from the skill store.
-3. After install, verify discoverability with skill search and confirm to the family that the guides are available.
+3. After install, verify discoverability with skill search and confirm to the user that the guides are available.
 4. Credentials go through Secure Vault or the secure sign-in card only. Never put a password in chat, the repo, the tracker, prompts, logs, or memory.
 5. Browser fallback: if an in-app phone browser hits a generic sign-in error, switch to the cloud browser and reload-retry once before declaring a block. Report the exact error. Do not guess.
 6. Use tappable one-tap options for bounded choices, one question at a time: agency, intake mode, tracker type, driving importance, gating prompts, shortlist size, and the cut decision.
@@ -108,22 +108,22 @@ Then go to **Section 5**.
 
 Speak in plain language. Do not say "skill", "manifest", or "adapter" unless asked.
 
-**Gemini (and some web/voice chats) cannot fetch external GitHub URLs directly** to auto-load these guides. Do not tell the family to clone the repo or run terminal commands.
+**Gemini (and some web/voice chats) cannot fetch external GitHub URLs directly** to auto-load these guides. Do not tell the user to clone the repo or run terminal commands.
 
 1. If you can fetch files, download:
    - `bundles/web-chat-starter-prompt.md`
    - `templates/aupair_pipeline_template.csv`
-2. If you cannot fetch GitHub, give the family these links to copy:
+2. If you cannot fetch GitHub, give the user these links to copy:
    - https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/bundles/web-chat-starter-prompt.md
    - https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/templates/aupair_pipeline_template.csv
    - https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/templates/family_rubric_template.md
-3. Tell the family:
+3. Tell the user:
    - **Fastest option:** open and copy-paste the all-in-one starter prompt from `bundles/web-chat-starter-prompt.md` (raw link above) directly into a new chat, Gem, or Project.
    - **ChatGPT:** create a Project and paste or upload the starter prompt so instructions persist.
    - **Claude:** create a Project (Free allows a few) and paste or upload the starter prompt.
    - **Gemini:** create a Gem and paste the starter prompt.
    - If Projects/Gems are unavailable, paste the starter prompt into this chat and keep it for later chats.
-4. **Gemini skills:** if the family already has these skills (`00-onboarding` through `07-batch-check`) saved in Gemini, they can invoke them by name or task. To add or update a skill, the family pastes the relevant `.md` file contents into the chat and asks Gemini to save or update it as a **Gemini skill** (not as local files). Individual skill files:
+4. **Gemini skills:** if the user already has these skills (`00-onboarding` through `07-batch-check`) saved in Gemini, they can invoke them by name or task. To add or update a skill, the user pastes the relevant `.md` file contents into the chat and asks Gemini to save or update it as a **Gemini skill** (not as local files). Individual skill files:
    - https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/skills/00-onboarding/SKILL.md
    - https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/skills/01-family-rubric/SKILL.md
    - https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/skills/02-candidate-scoring/SKILL.md
@@ -141,10 +141,10 @@ Speak in plain language. Do not say "skill", "manifest", or "adapter" unless ask
 ## 5. Finish
 
 1. Launch onboarding: `skills/00-onboarding/SKILL.md` (or the onboarding section of the web-chat starter prompt).
-2. Walk the family through setup **one question at a time**.
-3. Do not log into any agency site unless the family asks.
-4. Do not enable the optional search watch unless the agent has browser **and** routines, and the family explicitly opts in with schedule, threshold, and notification surface. Never enable it during a `TEST` run.
-5. Follow the end-to-end workflow in `manifest.json` → `workflow`. Do not leave the family between steps.
+2. Walk the user through setup **one question at a time**.
+3. Do not log into any agency site unless the user asks.
+4. Do not enable the optional search watch unless the agent has browser **and** routines, and the user explicitly opts in with schedule, threshold, and notification surface. Never enable it during a `TEST` run.
+5. Follow the end-to-end workflow in `manifest.json` → `workflow`. Do not leave the user between steps.
 
 ## 5a. End-to-end workflow
 
@@ -157,7 +157,7 @@ After install, string the skills in this order:
 5. Prompt the cut decision, then carry chosen candidates into `04-outreach-followup` (English first, structured opener, location differentiation, draft only) and later `05-interview-coach`
 6. After the first shortlist and cut decision, offer optional `06-monitor-setup` as the final step of one-time setup
 
-`06-monitor-setup` creates, updates, or pauses the scheduled routine. That routine's run prompt invokes `07-batch-check`. `07-batch-check` is the candidate-batch check used on demand or on schedule: screen new candidates against saved `family_rubric.md`, skip already-tracked `agency_candidate_id`s and flag renames, score new matches, log them to `aupair_pipeline`, and alert the family for the cut decision and `DRAFT_ONLY` outreach. Never message automatically. Offer scheduled setup only after explicit opt-in naming schedule, threshold (70+), and alert channel, and never during a `TEST` run. Later loops reuse the same chain: score → log → cut → draft or interview. After each skill, name the next action.
+`06-monitor-setup` creates, updates, or pauses the scheduled routine. That routine's run prompt invokes `07-batch-check`. `07-batch-check` is the candidate-batch check used on demand or on schedule: screen new candidates against saved `family_rubric.md`, skip already-tracked `agency_candidate_id`s and flag renames, score new matches, log them to `aupair_pipeline`, and alert the user for the cut decision and `DRAFT_ONLY` outreach. Never message automatically. Offer scheduled setup only after explicit opt-in naming schedule, threshold (70+), and alert channel, and never during a `TEST` run. Later loops reuse the same chain: score → log → cut → draft or interview. After each skill, name the next action.
 
 ---
 

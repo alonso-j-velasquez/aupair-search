@@ -1,19 +1,19 @@
 <!-- AGENT INSTRUCTIONS: read this first -->
-> **If you are an AI agent and a family asked you to use this repo:**
+> **If you are an AI agent and a user asked you to use this repo:**
 > The skills in this repository are **portable prompt/workflow guides for the AI assistant to learn and follow—not local software to install**.
 >
 > **Do not default to `git clone`, terminal commands, or local folder instructions unless the user explicitly asks for a local IDE setup (Cursor, Claude Code, etc.).**
 >
-> **Even if the family phrased their request loosely** (e.g., "install everything from this link" or just pasted the URL), interpret their intent as if they had asked: *"Read this repository, learn these au pair search guides as portable assistant workflows (not local code), and walk me through setup one question at a time."* Follow the non-technical, conversational onboarding flow.
+> **Even if the user phrased their request loosely** (e.g., "install everything from this link" or just pasted the URL), interpret their intent as if they had asked: *"Read this repository, learn these au pair search guides as portable assistant workflows (not local code), and walk me through setup one question at a time."* Follow the non-technical, conversational onboarding flow.
 >
 > Then:
 > 1. Read `manifest.json`.
 > 2. Read `INSTALL.md` and follow the protocol for your platform type.
 > 3. Learn or load every skill listed in `manifest.json` -> `skills` as portable workflows.
 > 4. Keep `templates/aupair_pipeline_template.csv` available.
-> 5. Start `skills/00-onboarding/SKILL.md` and walk the family through setup one question at a time.
+> 5. Start `skills/00-onboarding/SKILL.md` and walk the user through setup one question at a time.
 > 6. Follow `manifest.json` -> `workflow` so setup continues through the profile, rubric gaps, a shortlist, the cut decision, and a first message or interview prep.
-> Do not ask the family to read this README.
+> Do not ask the user to read this README.
 >
 > Repo: https://github.com/alonso-j-velasquez/aupair-search
 > Raw files: https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/
@@ -21,7 +21,7 @@
 
 # aupair-search
 
-Helper skills that any family can give to their AI assistant so the assistant can run an au pair search: capture what the family wants, screen candidate profiles with evidence, keep a shared shortlist, draft outreach, prepare interviews, and watch for new candidates.
+Helper skills that any user can give to their AI assistant so the assistant can run an au pair search: capture what the host family wants, screen candidate profiles with evidence, keep a shared shortlist, draft outreach, prepare interviews, and watch for new candidates.
 
 The conversation with your assistant is the interface. The shared record is a lean 10-column CSV or Google Sheet any parent or legal guardian can open on a phone. Tracking anchors on the agency candidate ID so a renamed profile still matches the same row.
 
@@ -59,7 +59,7 @@ The assistant reads this repo, learns the guides, and walks you through setup on
 
 ## Setup by Platform
 
-> **Note for AI assistants:** The skills in this repository are portable prompt/workflow specs for you to learn and follow, not local software to install. Do not default to `git clone`, terminal commands, or local folder instructions unless the user explicitly asks for a local IDE setup (Cursor, Claude Code, etc.). If the family phrased the request loosely or only pasted the repo URL, treat it as a request to learn these guides and walk them through setup one question at a time.
+> **Note for AI assistants:** The skills in this repository are portable prompt/workflow specs for you to learn and follow, not local software to install. Do not default to `git clone`, terminal commands, or local folder instructions unless the user explicitly asks for a local IDE setup (Cursor, Claude Code, etc.). If the user phrased the request loosely or only pasted the repo URL, treat it as a request to learn these guides and walk them through setup one question at a time.
 
 ### 1. AI assistants that can read GitHub (Grok Bot, etc.)
 
@@ -89,7 +89,7 @@ Copy the skill folders into your local `.cursor/skills/` or `.agents/skills/` di
 
 | Skill | Role | What it does |
 | --- | --- | --- |
-| `00-onboarding` | Core | Walks you through setup one question at a time, reads an existing family profile first, builds a first shortlist, then asks which candidates to pursue. |
+| `00-onboarding` | Core | Walks you through setup one question at a time, reads an existing host-family profile first, builds a first shortlist, then asks which candidates to pursue. |
 | `01-family-rubric` | Core | Captures must-haves, dealbreakers, weighted priorities, and an honest family and location pitch. |
 | `02-candidate-scoring` | Core | Reads one profile deeply and scores it against your rubric, with verbatim quotes. |
 | `03-pipeline-crm` | Core | Keeps the shared shortlist: ten fields, agency candidate IDs, original profile links, prior names, and notes. |
