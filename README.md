@@ -26,6 +26,24 @@ The conversation with your assistant is the interface. The shared record is a le
 
 **The tool supports one agency at a time for now.** Many families search across multiple agencies. Multi-agency support is planned for a future version and is not currently in scope.
 
+## Why this exists
+
+Finding an au pair is a shared, time-sensitive process. Candidates are weighing several families at once, and families are reading profiles, writing thoughtful notes, and hoping a conversation takes root. These skills exist to make that work kinder, clearer, and easier to sustain.
+
+**Built for busy, non-technical families.** There is no new app to learn, no extra subscription, and no technical setup. Tell your AI assistant one sentence, answer a few plain-English questions, and keep a shared Google Sheet or CSV that both parents can view and edit anytime from a phone or laptop.
+
+**Bridging the language gap transparently.** Many host families do not speak a candidate's native language. AI-assisted translation lets you share nuance clearly in the candidate's own language, with a simple, honest note that translation was AI-assisted, so both sides can connect with clarity from the first message.
+
+**A competitive, two-sided market where response rates matter.** Finding an au pair is a two-sided match. Candidates have options and active timelines. Families often spend hours reading profiles and writing messages, then meet unanswered threads or 48-hour chat timeouts. These skills help you focus on high-fit candidates first and raise your response rate with thoughtful, tailored outreach.
+
+**Moving quickly from agency chat to real conversation.** Agency portals work well for discovery and matching. Ongoing back-and-forth is easier in a live conversation. The workflow treats the portal as the discovery layer, helps you spot mutual interest early, and makes it simple to move to WhatsApp, iMessage, or a video call while momentum is still there.
+
+**Presenting your family and location honestly, at their best.** Families outside headline metro areas such as New York, Los Angeles, or Miami often wonder how to stand out. These skills help you articulate your real strengths: neighborhood, schools, community, lifestyle, schedule, and what makes your home a great year, in honest language.
+
+**Tracking candidates reliably across name changes.** Candidates on agency platforms sometimes change their display names over time, which causes name-only notes and spreadsheets to lose track of who a family has already reviewed. This tool anchors every candidate on the agency's unique profile ID, records any prior names used with their last-known dates, and flags renames automatically.
+
+**Built from real host-family experience.** The rubric prompts, screening criteria, and interview questions are grounded in real experience as a host family navigating the au pair search, interviews, and matching process, not generic checklists.
+
 ## Spreadsheet as a lightweight index
 
 The CSV/spreadsheet is intentionally a lightweight index. Families use it to orient themselves and compare candidates at a glance, then click `original_profile_link` to view full profile details on the agency's own website or app. This tool points back to the agency platform and leaves the full profile there.
@@ -61,24 +79,6 @@ git clone https://github.com/alonso-j-velasquez/aupair-search.git
 ```
 
 Copy the skill folders into your local `.cursor/skills/` or `.agents/skills/` directory, or point your IDE agent at the repo.
-
-## Why this exists
-
-Finding an au pair is a shared, time-sensitive process. Candidates are weighing several families at once, and families are reading profiles, writing thoughtful notes, and hoping a conversation takes root. These skills exist to make that work kinder, clearer, and easier to sustain.
-
-**Built for busy, non-technical families.** There is no new app to learn, no extra subscription, and no technical setup. Tell your AI assistant one sentence, answer a few plain-English questions, and keep a shared Google Sheet or CSV that both parents can view and edit anytime from a phone or laptop.
-
-**Bridging the language gap transparently.** Many host families do not speak a candidate's native language. AI-assisted translation lets you share nuance clearly in the candidate's own language, with a simple, honest note that translation was AI-assisted, so both sides can connect with clarity from the first message.
-
-**A competitive, two-sided market where response rates matter.** Finding an au pair is a two-sided match. Candidates have options and active timelines. Families often spend hours reading profiles and writing messages, then meet unanswered threads or 48-hour chat timeouts. These skills help you focus on high-fit candidates first and raise your response rate with thoughtful, tailored outreach.
-
-**Moving quickly from agency chat to real conversation.** Agency portals work well for discovery and matching. Ongoing back-and-forth is easier in a live conversation. The workflow treats the portal as the discovery layer, helps you spot mutual interest early, and makes it simple to move to WhatsApp, iMessage, or a video call while momentum is still there.
-
-**Presenting your family and location honestly, at their best.** Families outside headline metro areas such as New York, Los Angeles, or Miami often wonder how to stand out. These skills help you articulate your real strengths: neighborhood, schools, community, lifestyle, schedule, and what makes your home a great year, in honest language.
-
-**Tracking candidates reliably across name changes.** Candidates on agency platforms sometimes change their display names over time, which causes name-only notes and spreadsheets to lose track of who a family has already reviewed. This tool anchors every candidate on the agency's unique profile ID, records any prior names used with their last-known dates, and flags renames automatically.
-
-**Built from real host-family experience.** The rubric prompts, screening criteria, and interview questions are grounded in real experience as a host family navigating the au pair search, interviews, and matching process, not generic checklists.
 
 ## Skills included
 
