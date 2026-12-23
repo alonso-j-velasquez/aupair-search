@@ -64,7 +64,7 @@ Confirm both parents can access the tracker (share privately between them only).
 
 Run `skills/01-family-rubric/SKILL.md`.
 
-One question at a time: arrival window; kids' ages and care needs; driving needs; language; swimming; household vibe/pets; hard dealbreakers; weighted priorities.
+One question at a time: arrival window; kids' ages and care needs; driving needs; language; swimming; household vibe/pets; hard dealbreakers; weighted priorities; honest family and location pitch.
 
 Save `family_rubric.md` next to the tracker and show a short plain-language summary for confirmation.
 

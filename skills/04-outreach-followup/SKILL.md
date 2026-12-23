@@ -19,9 +19,10 @@ Draft personalized outreach and track follow-ups so conversations don't die.
 ## Inputs
 
 - Candidate row and evidence quotes
-- Rubric
+- Rubric, including `family_location_pitch` when present
 - Chat state if available (`au_pair_last_seen`, `au_pair_timezone`, last messages)
 - Adapter contacting notes
+- Candidate languages, when known
 
 ## Outputs
 
@@ -39,12 +40,13 @@ Draft personalized outreach and track follow-ups so conversations don't die.
 
 ## Workflow
 
-1. Draft **tailored first messages** referencing specific profile or reference details (with the source), warm and concise, with 1–2 easy questions.
-2. **NEVER send automatically.** The parent copies/sends, or explicitly approves a send by an agent that can do so.
-3. Track `last_contacted_at`, `au_pair_last_seen`, `au_pair_timezone`. Suggest good times to reach out in the candidate's time zone.
-4. **Flag threads approaching the 48-hour unresponsive cutoff.** Cultural Care chats can end as "Unresponsive 48+ hours". Warn at a configurable lead time. Default: **36 hours** since the last message awaiting reply (`followup_warning_hours` in the rubric).
-5. Note the **WhatsApp/iMessage transition**: Cultural Care shows a banner encouraging families to move to WhatsApp/iMessage. Once moved, tracking relies on parents telling you what happened.
-6. After sending (confirmed by parent), set stage to `Messaged` if earlier. Ask before changing stage if the family has been editing stages themselves; `stage` is parent-owned, so confirm the move to `Messaged`.
+1. Draft **tailored first messages** referencing specific profile or reference details (with the source), warm and concise, with 1–2 easy questions. When the rubric has a family and location pitch, weave in one or two honest details from it.
+2. **Optional native-language translation.** If the family does not share a language with the candidate, offer a draft in the candidate's language as well as the family's language. Keep the meaning faithful. Add a brief, natural transparency note so the candidate knows translation was AI-assisted, for example: "I wrote this with AI translation help so I could share our thoughts clearly."
+3. **NEVER send automatically.** The parent copies/sends, or explicitly approves a send by an agent that can do so.
+4. Track `last_contacted_at`, `au_pair_last_seen`, `au_pair_timezone`. Suggest good times to reach out in the candidate's time zone.
+5. **Flag threads approaching the 48-hour unresponsive cutoff.** Cultural Care chats can end as "Unresponsive 48+ hours". Warn at a configurable lead time. Default: **36 hours** since the last message awaiting reply (`followup_warning_hours` in the rubric).
+6. Note the **WhatsApp/iMessage transition**: Cultural Care shows a banner encouraging families to move to WhatsApp/iMessage. Once moved, tracking relies on parents telling you what happened. When mutual interest is clear, you may suggest a live video call as well.
+7. After sending (confirmed by parent), set stage to `Messaged` if earlier. Ask before changing stage if the family has been editing stages themselves; `stage` is parent-owned, so confirm the move to `Messaged`.
 
 Set `next_followup_due` to the warning time (default: last outbound message + 36 hours), which is before the 48-hour cutoff.
 

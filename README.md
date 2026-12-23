@@ -25,6 +25,32 @@ Tell your AI assistant:
 
 The assistant reads this repo, loads the catalog, and walks you through setup one question at a time. You do not need to edit config files or read this README to get started.
 
+## Why this exists
+
+Finding an au pair is a shared, time-sensitive process. Candidates are weighing several families at once, and families are reading profiles, writing thoughtful notes, and hoping a conversation takes root. These skills exist to make that work kinder, clearer, and easier to sustain.
+
+**A competitive, two-sided market where response rates matter.** Finding an au pair is a two-sided match. Candidates have options and active timelines. Families often spend hours reading profiles and writing messages, then meet unanswered threads or 48-hour chat timeouts. These skills help you focus on high-fit candidates first and raise your response rate with thoughtful, tailored outreach.
+
+**Moving quickly from agency chat to real conversation.** Agency portals work well for discovery and matching. Ongoing back-and-forth is easier in a live conversation. The workflow treats the portal as the discovery layer, helps you spot mutual interest early, and makes it simple to move to WhatsApp, iMessage, or a video call while momentum is still there.
+
+**Presenting your family and location honestly, at their best.** Families outside headline metro areas such as New York, Los Angeles, or Miami often wonder how to stand out. These skills help you articulate your real strengths: neighborhood, schools, community, lifestyle, schedule, and what makes your home a great year, in honest language.
+
+**Bridging the language gap transparently.** Many host families do not speak a candidate's native language. AI-assisted translation lets you share nuance clearly in the candidate's own language, with a simple, honest note that translation was AI-assisted, so both sides can connect with clarity from the first message.
+
+**Built for busy, non-technical families.** There is no new app to learn, no extra subscription, and no technical setup. Tell your AI assistant one sentence, answer a few plain-English questions, and keep a shared Google Sheet or CSV that both parents can view and edit anytime from a phone or laptop.
+
+## Skills included
+
+| Skill | Role | What it does |
+| --- | --- | --- |
+| `00-onboarding` | Core | Walks you through setup one question at a time, then scores a first real candidate. |
+| `01-family-rubric` | Core | Captures must-haves, dealbreakers, weighted priorities, and an honest family and location pitch. |
+| `02-candidate-scoring` | Core | Reads one profile deeply and scores it against your rubric, with verbatim quotes. |
+| `03-pipeline-crm` | Core | Keeps the shared shortlist: stages, votes, notes, and side-by-side comparisons. |
+| `04-outreach-followup` | Core | Drafts tailored messages, optional native-language translation, and follow-up timing. You send every message. |
+| `05-interview-coach` | Core | Prepares candidate-specific interview questions and turns debrief notes into updated scores. |
+| `06-search-monitor` | Optional | Watches saved searches for new high-fit candidates when your assistant can browse and schedule checks. |
+
 ## What it does
 
 - Captures your family's must-haves, dealbreakers, and weighted priorities in a short `family_rubric.md`.
