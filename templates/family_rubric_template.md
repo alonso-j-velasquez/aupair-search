@@ -8,7 +8,7 @@ children: ages only
 languages:
 pets:
 schedule_notes:
-family_location_pitch:
+family_location_pitch:  # honest home, neighborhood, schools, community, lifestyle, schedule, nearby nature/cities/transit/universities
 must_haves: [ { id, description } ]
 dealbreakers: [ { id, description } ]
 weighted_criteria: [ { id, description, weight_pct } ]   # weights sum to 100

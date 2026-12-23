@@ -165,3 +165,10 @@ If the current CSV or Sheet is not already in the chat, ask the user to paste or
 - Never delete rows unless the family asks.
 - Never commit real candidate data to the public repo.
 - Tracker row writes are not external actions. Sending messages and changing agency state stay behind the draft-only gate in `skills/04-outreach-followup/SKILL.md`.
+
+## Next step / Handoff
+
+- After a new high-fit row is logged, offer `skills/04-outreach-followup/SKILL.md` for a tailored first message, or `skills/05-interview-coach/SKILL.md` if a conversation is already planned.
+- After a comparison or "who is waiting" check, hand waiting threads to `skills/04-outreach-followup/SKILL.md`.
+- If a rename was flagged, keep the same row and continue with the current display name.
+- New profiles still go through `skills/02-candidate-scoring/SKILL.md` before they are treated as scored.

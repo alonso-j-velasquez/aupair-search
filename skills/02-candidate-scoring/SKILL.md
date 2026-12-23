@@ -122,3 +122,10 @@ Ask for the profile in sections (left-column facts, essays, interview, personali
 ## Data minimization
 
 Store the ten tracker fields only. `last_name` stays blank if the agency hides last names. Do not store contact details, photos, or documents unless the family asks. Full profile details stay on the original agency profile.
+
+## Next step / Handoff
+
+- Write or update the tracker row through `skills/03-pipeline-crm/SKILL.md`. If a known ID or link reappeared under a new name, keep the rename alert from that write.
+- If the family wants to pursue a high-fit candidate, offer `skills/04-outreach-followup/SKILL.md`.
+- If an interview is already planned, offer `skills/05-interview-coach/SKILL.md`.
+- If they want another profile scored, stay ready for the next `02` pass.

@@ -87,13 +87,12 @@ Run `skills/02-candidate-scoring/SKILL.md`, show the scorecard in chat, and writ
 
 Target: the family sees value in **under 5 minutes** after setup.
 
-Close with a short "what you can ask me next" list:
+Then offer the natural next step in one plain sentence. Do not stop at the scorecard:
 
-- "score another candidate"
-- "compare my top 3"
-- "draft a first message to …"
-- "who needs a follow-up?"
-- "prep me for tomorrow's interview"
+- If they want to reach out, run `skills/04-outreach-followup/SKILL.md` and draft a tailored first message that uses the family and location pitch.
+- If they already plan to talk, run `skills/05-interview-coach/SKILL.md` and prepare candidate-specific questions.
+
+They can also score another candidate, compare the shortlist, or check who needs a follow-up. Always name the next action so the family is not left hanging.
 
 ## Onboarding completion record
 
@@ -111,3 +110,14 @@ Store in the `family_rubric.md` footer:
 ## Resume
 
 If setup is incomplete, ask only the next unanswered question. If the family returns later, summarize where you left off in one sentence and continue.
+
+## Next step / Handoff
+
+Walk the family through this sequence without leaving a gap:
+
+1. `01-family-rubric` — capture preferences and the honest family and location pitch
+2. `02-candidate-scoring` — score the first real candidate
+3. `03-pipeline-crm` — log that candidate on the shared tracker
+4. Offer `04-outreach-followup` (tailored first message) or `05-interview-coach` (interview questions)
+
+Optional `06-search-monitor` can later feed new high-fit candidates back into `02`, `03`, and `04`.

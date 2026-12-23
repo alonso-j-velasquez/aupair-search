@@ -127,6 +127,19 @@ Speak in plain language. Do not say "skill", "manifest", or "adapter" unless ask
 2. Walk the family through setup **one question at a time**.
 3. Do not log into any agency site unless the family asks.
 4. Do not enable the optional search watch unless the agent has browser **and** routines, and the family says yes.
+5. Follow the end-to-end workflow in `manifest.json` → `workflow`. Do not leave the family between steps.
+
+## 5a. End-to-end workflow
+
+After install, string the skills in this order:
+
+1. `00-onboarding` — agency, tracker, then hand off to rubric setup
+2. `01-family-rubric` — must-haves, dealbreakers, weights, and an honest family and location pitch
+3. `02-candidate-scoring` — score the first real candidate with evidence
+4. `03-pipeline-crm` — log that candidate on the shared tracker
+5. Offer `04-outreach-followup` (tailored first message, location differentiation, optional translation, draft only) or `05-interview-coach` (candidate-specific questions)
+
+Later loops reuse the same chain: score → log → draft or interview. Optional `06-search-monitor` feeds new high-fit candidates back into `02`, `03`, and `04`. After each skill, name the next action.
 
 ---
 
@@ -138,3 +151,4 @@ Speak in plain language. Do not say "skill", "manifest", or "adapter" unless ask
 - [ ] Pipeline template available
 - [ ] No agency password requested
 - [ ] Onboarding started
+- [ ] End-to-end workflow known (`00` → `01` → `02` → `03` → `04` or `05`)

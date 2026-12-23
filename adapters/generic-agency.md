@@ -67,3 +67,4 @@ Score when the family says **"done"**. Show verbatim quotes in chat. Put a short
 - Track follow-ups from what the family reports if you cannot read the agency chat.
 - If a reminder should persist, append it to `notes` and preserve family-written notes.
 - If the agency uses a response-time cutoff, warn before it using the rubric's `followup_warning_hours` (default 36).
+- Once mutual interest appears, a draft may propose WhatsApp, iMessage, email, or a short video call if that fits the agency's messaging rules.

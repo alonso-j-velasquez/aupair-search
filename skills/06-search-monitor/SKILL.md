@@ -66,3 +66,9 @@ If those capabilities are missing, do not refuse the task. Fall back to on-deman
 ## Free-tier / no-browser fallback
 
 Offer an on-demand: **"paste your search results and I'll tell you who's new."** Score from the pasted cards. Output copy-pasteable CSV rows when Sheets or file tools are not connected.
+
+## Next step / Handoff
+
+- A digest is not the end of the search. For each surfaced candidate the family wants to pursue, run `skills/02-candidate-scoring/SKILL.md`, log through `skills/03-pipeline-crm/SKILL.md`, then offer `skills/04-outreach-followup/SKILL.md`.
+- If a known ID or link reappeared under a new name, keep the rename alert and the same tracker row.
+- Do not message anyone from the digest. Outreach stays draft-only in `04`.

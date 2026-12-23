@@ -1,6 +1,6 @@
 ---
 name: 01-family-rubric
-description: Use when capturing or changing must-haves, dealbreakers, weights, or the family pitch, including during onboarding. Do NOT use when scoring a candidate profile or updating shortlist rows.
+description: Use when capturing or changing must-haves, dealbreakers, weights, or the family and location pitch, including during onboarding or when outreach finds a thin pitch. Do NOT use when scoring a candidate profile or updating shortlist rows.
 ---
 
 # 01 — Family rubric
@@ -15,6 +15,7 @@ Capture the family's must-haves, dealbreakers, weighted priorities, and an hones
 - "change what we're looking for"
 - "add a dealbreaker"
 - Before scoring if no rubric exists
+- Before outreach if `family_location_pitch` is missing or thin
 
 ## Inputs
 
@@ -72,12 +73,22 @@ Downstream skills must read these weights from `family_rubric.md`. Do not leave 
 
 ### Family & Location Pitch
 
-Help the family capture a short, honest pitch they can reuse in outreach: real neighborhood, community, lifestyle, schedule, schools if relevant, and what makes their home a good year. Especially useful for families outside major metro areas.
+Help the family capture a short, honest pitch they can reuse in outreach. Families outside headline metro areas such as New York, Los Angeles, or Miami often need this most: the candidate should see why a year here is genuinely attractive.
 
-- Ask one plain question, for example: **"What would you want a candidate to know about your home, neighborhood, and daily life?"**
-- Keep the wording true. Help them name real strengths in specific, modest language.
+Cover the real differentiators, one topic at a time:
+
+- home and daily life
+- neighborhood and community
+- schools, if relevant
+- lifestyle and schedule
+- proximity to nature, cities, transit, or universities
+- what makes a year there genuinely great
+
+- Start with one plain question, for example: **"What would you want a candidate to know about your home, neighborhood, and daily life?"**
+- If the answer is thin, ask 1–2 brief follow-ups from the list above. Do not dump a questionnaire.
+- Keep the wording true. Help them name real strengths in specific, modest language. Never invent generic fluff.
 - Save the confirmed pitch in `family_rubric.md` as `family_location_pitch`.
-- Outreach drafts may draw on this pitch; they still need parent review before sending.
+- `skills/04-outreach-followup/SKILL.md` reuses this pitch. If it is still missing or thin at draft time, that skill asks 2–3 quick questions and saves the answers here before drafting. Outreach still needs parent review before sending.
 
 ### U.S. J-1 program sanity-check
 
@@ -121,3 +132,9 @@ Fully conversational. In web chats, output `family_rubric.md` as a copyable bloc
 ## Template outline
 
 Use `templates/family_rubric_template.md`. Keep the file compact so free-tier chats can re-read it before scoring.
+
+## Next step / Handoff
+
+- During onboarding, return to `skills/00-onboarding/SKILL.md` so the family can score a first real candidate.
+- If the family already has a profile in hand, hand off to `skills/02-candidate-scoring/SKILL.md`.
+- If this skill ran because outreach found a thin pitch, return to `skills/04-outreach-followup/SKILL.md` and draft.

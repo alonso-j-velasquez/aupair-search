@@ -146,4 +146,5 @@ Record `agency_candidate_id` when the au pair ID can be grabbed, and `original_p
 - Drafts only. The parent sends. Never send or change agency chat state automatically.
 - App-first: start in Cultural Care chat. Watch for pre-reply friction, warn at 36 hours, and treat 48 hours as the unresponsive cutoff.
 - After a confirmed send, append a follow-up reminder to `notes`. Preserve family-written notes already in the cell.
+- Once mutual interest appears, a draft may propose WhatsApp, iMessage, or a short video call. Keep using the optional off-app template only when the family wants contact details in the first or second message.
 - If the family moves to WhatsApp/iMessage, ask them to report replies; the agency chat may no longer be the source of truth.
