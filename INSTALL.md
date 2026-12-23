@@ -54,7 +54,8 @@ Graceful degradation (from the spec):
 | Persistence | Skill store + tracker file | Tracker file | Project/Gem instructions + tracker the user re-uploads or links |
 | Candidate intake | Path A: browser, user signs in | Path B: paste / screenshots / print-to-PDF | Path B |
 | Tracker write | Write CSV or Sheet directly; do not ask for confirmation on every row | Write CSV directly; do not ask for confirmation on every row | Print new/updated CSV rows for the user to paste; or edit Sheet if connected |
-| Search monitor (`06`) | Offered if browser + routines | On-demand paste of search-result cards | On-demand paste of search-result cards; output copy-pasteable CSV rows |
+| Monitor setup (`06`) | Offered if browser + routines, after explicit opt-in | Not offered | Not offered |
+| Batch check (`07`) | On demand or on schedule | On-demand paste of search-result cards | On-demand paste of search-result cards; output copy-pasteable CSV rows |
 | Follow-up reminders | Routine possible | On request in chat | On request in chat |
 
 ---
@@ -74,7 +75,22 @@ Some agents keep skills as folders. Others keep a **tool-based skill store** and
 5. Do not create a live `aupair_pipeline.csv` or `family_rubric.md` until onboarding asks for them.
 6. Go to **Section 5**.
 
-Install every skill, including optional `06-search-monitor`. Whether to *offer* the monitor is decided later from browser + routines.
+Install every skill, including optional `06-monitor-setup` and core `07-batch-check`. Whether to *offer* scheduled monitoring is decided later from browser + routines, and only after explicit opt-in.
+
+### Meta Muse
+
+Use this subsection when the agent is Meta Muse.
+
+1. Skill store format: save skills with `snake_case` names `aupair_00_onboarding` through `aupair_07_batch_check`. Put a `skill.yaml` beside each `SKILL.md`, and move the repo frontmatter into `skill.yaml`.
+2. Keep a working folder for relative paths: `adapters/`, `templates/`, `family_rubric.md`, and the tracker. Add a locations note so those relative references resolve from the skill store.
+3. After install, verify discoverability with skill search and confirm to the family that the guides are available.
+4. Credentials go through Secure Vault or the secure sign-in card only. Never put a password in chat, the repo, the tracker, prompts, logs, or memory.
+5. Browser fallback: if an in-app phone browser hits a generic sign-in error, switch to the cloud browser and reload-retry once before declaring a block. Report the exact error. Do not guess.
+6. Use tappable one-tap options for bounded choices, one question at a time: agency, intake mode, tracker type, driving importance, gating prompts, shortlist size, and the cut decision.
+7. Respect standing no-unprompted-contact rules. Search monitoring is explicit opt-in only. Never enable it during onboarding or a `TEST` run.
+8. If you amend a skill in the local skill store during a session, label that change **local-only** (not in GitHub) and summarize it so it can be upstreamed later.
+
+Then go to **Section 5**.
 
 ---
 
@@ -107,14 +123,15 @@ Speak in plain language. Do not say "skill", "manifest", or "adapter" unless ask
    - **Claude:** create a Project (Free allows a few) and paste or upload the starter prompt.
    - **Gemini:** create a Gem and paste the starter prompt.
    - If Projects/Gems are unavailable, paste the starter prompt into this chat and keep it for later chats.
-4. **Gemini skills:** if the family already has these skills (`00-onboarding` through `06-search-monitor`) saved in Gemini, they can invoke them by name or task. To add or update a skill, the family pastes the relevant `.md` file contents into the chat and asks Gemini to save or update it as a **Gemini skill** (not as local files). Individual skill files:
+4. **Gemini skills:** if the family already has these skills (`00-onboarding` through `07-batch-check`) saved in Gemini, they can invoke them by name or task. To add or update a skill, the family pastes the relevant `.md` file contents into the chat and asks Gemini to save or update it as a **Gemini skill** (not as local files). Individual skill files:
    - https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/skills/00-onboarding/SKILL.md
    - https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/skills/01-family-rubric/SKILL.md
    - https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/skills/02-candidate-scoring/SKILL.md
    - https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/skills/03-pipeline-crm/SKILL.md
    - https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/skills/04-outreach-followup/SKILL.md
    - https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/skills/05-interview-coach/SKILL.md
-   - https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/skills/06-search-monitor/SKILL.md
+   - https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/skills/06-monitor-setup/SKILL.md
+   - https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/skills/07-batch-check/SKILL.md
 5. Ask them to say **"let's start"** to begin onboarding.
 6. Explain in one line how they will save the tracker: paste the header (and later rows) into a private Google Sheet or a spreadsheet file.
 7. Go to **Section 5** using the starter prompt as the onboarding script.
@@ -126,7 +143,21 @@ Speak in plain language. Do not say "skill", "manifest", or "adapter" unless ask
 1. Launch onboarding: `skills/00-onboarding/SKILL.md` (or the onboarding section of the web-chat starter prompt).
 2. Walk the family through setup **one question at a time**.
 3. Do not log into any agency site unless the family asks.
-4. Do not enable the optional search watch unless the agent has browser **and** routines, and the family says yes.
+4. Do not enable the optional search watch unless the agent has browser **and** routines, and the family explicitly opts in with schedule, threshold, and notification surface. Never enable it during a `TEST` run.
+5. Follow the end-to-end workflow in `manifest.json` → `workflow`. Do not leave the family between steps.
+
+## 5a. End-to-end workflow
+
+After install, string the skills in this order:
+
+1. `00-onboarding` — agency, tracker, host-family profile, then rubric gaps
+2. `01-family-rubric` — read the profile first, then fill must-haves, dealbreakers, weights, driving standard, and an honest family and location pitch
+3. `02-candidate-scoring` — screen the list, then deep-score a sequential batch (default 5) with must-have and start-date gates above the fit score
+4. `03-pipeline-crm` — log each scored candidate, then read the rows back
+5. Prompt the cut decision, then carry chosen candidates into `04-outreach-followup` (English first, structured opener, location differentiation, draft only) and later `05-interview-coach`
+6. After the first shortlist and cut decision, offer optional `06-monitor-setup` as the final step of one-time setup
+
+`06-monitor-setup` creates, updates, or pauses the scheduled routine. That routine's run prompt invokes `07-batch-check`. `07-batch-check` is the candidate-batch check used on demand or on schedule: screen new candidates against saved `family_rubric.md`, skip already-tracked `agency_candidate_id`s and flag renames, score new matches, log them to `aupair_pipeline`, and alert the family for the cut decision and `DRAFT_ONLY` outreach. Never message automatically. Offer scheduled setup only after explicit opt-in naming schedule, threshold (70+), and alert channel, and never during a `TEST` run. Later loops reuse the same chain: score → log → cut → draft or interview. After each skill, name the next action.
 
 ---
 
@@ -138,3 +169,5 @@ Speak in plain language. Do not say "skill", "manifest", or "adapter" unless ask
 - [ ] Pipeline template available
 - [ ] No agency password requested
 - [ ] Onboarding started
+- [ ] End-to-end workflow known (`00` → `01` → `02` → `03` → cut decision → `04` then `05`)
+- [ ] Meta Muse skill names, `skill.yaml`, working-folder locations, and Secure Vault rules followed when the agent is Muse

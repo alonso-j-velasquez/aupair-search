@@ -62,9 +62,10 @@ If the family's notes describe a schedule that would break one of these limits, 
 
 Generate **candidate-specific questions probing weak spots**:
 
-- actual daily/highway driving vs. license year
+- actual commute / city vs. highway-country driving vs. license year
 - real hours with the target kid ages
-- reference follow-ups (hours, duties, employer)
+- reference follow-ups by tier (in-home host-family hours, personal/friend in-home hours, structured daycare/camp employer hours)
+- if the only childcare experience is structured center or camp work, probe unpredictable in-home situations, messy/gross care, and day-to-day improvisation
 - personality-report friction points, using the assessment named in the active adapter when one exists
 - gaps flagged as missing/unverified
 
@@ -101,3 +102,10 @@ When debriefing or prepping on voice (for example Gemini Live or a voice call), 
 ## Free-tier / no-browser fallback
 
 Fully conversational. Parents paste notes. If Sheets or file tools are not connected, output the updated 10-column CSV row for paste-back after the written debrief.
+
+## Next step / Handoff
+
+- After prep, the family runs the conversation. Do not send the invite.
+- After debrief, write takeaways through `skills/03-pipeline-crm/SKILL.md`.
+- If the family wants to continue the conversation, hand off to `skills/04-outreach-followup/SKILL.md` for the next draft.
+- If they are done with this candidate, they can score the next profile with `skills/02-candidate-scoring/SKILL.md`.

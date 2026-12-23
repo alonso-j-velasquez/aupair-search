@@ -1,13 +1,13 @@
 ---
 name: 01-family-rubric
-description: Use when capturing or changing must-haves, dealbreakers, weights, or the family pitch, including during onboarding. Do NOT use when scoring a candidate profile or updating shortlist rows.
+description: Use when capturing or changing must-haves, dealbreakers, weights, or the family and location pitch, including during onboarding or when outreach finds a thin pitch. Do NOT use when scoring a candidate profile or updating shortlist rows.
 ---
 
 # 01 — Family rubric
 
 ## Purpose
 
-Capture the family's must-haves, dealbreakers, weighted priorities, and an honest family and location pitch once, in a reusable `family_rubric.md`.
+Capture the family's must-haves, dealbreakers, weighted priorities, driving standard, and an honest family and location pitch once, in a reusable `family_rubric.md`. Read an existing host-family profile first, then ask only genuine gaps.
 
 ## When to use
 
@@ -15,17 +15,19 @@ Capture the family's must-haves, dealbreakers, weighted priorities, and an hones
 - "change what we're looking for"
 - "add a dealbreaker"
 - Before scoring if no rubric exists
+- Before outreach if `family_location_pitch` is missing or thin
 
 ## Inputs
 
 - Parent answers (conversation)
 - Optional existing rubric
+- Host-family profile from the agency portal or a paste, when one exists
 - Agency and intake mode from onboarding
-- Active agency adapter for any optional agency-specific profile signals
+- Active agency adapter for any optional agency-specific profile signals, host-family profile notes, and fields profiles rarely record
 
 ## Outputs
 
-- `family_rubric.md` (from `templates/family_rubric_template.md`)
+- `family_rubric.md` (from `templates/family_rubric_template.md`), including source attribution
 - A short summary in chat
 
 ## Common rules
@@ -38,13 +40,15 @@ Capture the family's must-haves, dealbreakers, weighted priorities, and an hones
 
 ## Workflow
 
+**Profile first.** Before preference questions, ask whether a host-family profile already exists on the agency portal or can be pasted. If it exists, read it first. Present a short summary for confirmation. Then ask **only genuine gaps**. Never re-ask a fact the profile already covers. If the profile contradicts itself, confirm the discrepancy with the family and keep the confirmed value.
+
 Interview **one topic at a time**. Offer examples. Accept "not sure" and mark the item as flexible.
 
-Cover:
+Cover gaps the profile does not already answer:
 
 1. Arrival window (earliest / latest)
 2. Kids' ages and care needs (ages only; no extra personal detail)
-3. Driving needs
+3. Driving standard (see below)
 4. Language
 5. Swimming
 6. Household vibe / pets
@@ -52,7 +56,29 @@ Cover:
 8. Weighted priorities
 9. Family & Location Pitch
 
+Typical gaps even when a profile exists: dealbreakers, weights, driving threshold, swimming requirement, and arrival window if missing.
+
 If the active adapter lists optional agency-specific profile signals, you may ask whether the family wants those signals considered later. Record the choice in `notes`. Do not invent agency fields that the adapter does not list.
+
+### Source attribution
+
+In `family_rubric.md`, record where each fact came from:
+
+- `profile` — taken from the host-family profile
+- `family` — answered by the family
+- `gap` — asked because the profile did not cover it
+
+Keep `source_attribution` compact. Do not invent a source.
+
+### Driving standard
+
+Years licensed and driving frequency are weak proxies. Ask for the family's real driving standard, for example:
+
+- daily commuting to work or school
+- needed for 1+ year
+- city streets vs. highway / country mix
+
+Save the confirmed standard in `driving_standard`. Scoring later must not infer commute ability from years licensed alone.
 
 ### Must-haves (pass/fail)
 
@@ -70,14 +96,30 @@ Each criterion gets a weight. Weights must sum to 100%. If parents give numbers 
 
 Downstream skills must read these weights from `family_rubric.md`. Do not leave scoring weights only in chat.
 
+### Reference strength
+
+When references or childcare experience are a weighted criterion, prefer real in-home babysitting or nannying over structured daycare, center, or camp roles. Record that preference in `notes` if the family confirms it.
+
+Tier order for later scoring, highest to lowest: (1) host / non-relative family in-home care with documented hours, (2) personal / friend / family-circle in-home care with documented hours, (3) structured institutional employer roles with hours. If a candidate's only experience is structured center or camp work, treat that as a caution to probe, not a bonus.
+
 ### Family & Location Pitch
 
-Help the family capture a short, honest pitch they can reuse in outreach: real neighborhood, community, lifestyle, schedule, schools if relevant, and what makes their home a good year. Especially useful for families outside major metro areas.
+Help the family capture a short, honest pitch they can reuse in outreach. Families outside headline metro areas such as New York, Los Angeles, or Miami often need this most: the candidate should see why a year here is genuinely attractive.
 
-- Ask one plain question, for example: **"What would you want a candidate to know about your home, neighborhood, and daily life?"**
-- Keep the wording true. Help them name real strengths in specific, modest language.
+Cover the real differentiators, one topic at a time:
+
+- home and daily life
+- neighborhood and community
+- schools, if relevant
+- lifestyle and schedule
+- proximity to nature, cities, transit, or universities
+- what makes a year there genuinely great
+
+- Start with one plain question, for example: **"What would you want a candidate to know about your home, neighborhood, and daily life?"**
+- If the answer is thin, ask 1–2 brief follow-ups from the list above. Do not dump a questionnaire.
+- Keep the wording true. Help them name real strengths in specific, modest language. Never invent generic fluff.
 - Save the confirmed pitch in `family_rubric.md` as `family_location_pitch`.
-- Outreach drafts may draw on this pitch; they still need parent review before sending.
+- `skills/04-outreach-followup/SKILL.md` reuses this pitch. If it is still missing or thin at draft time, that skill asks 2–3 quick questions and saves the answers here before drafting. Outreach still needs parent review before sending.
 
 ### U.S. J-1 program sanity-check
 
@@ -100,10 +142,14 @@ If the family's stated needs would break one of these limits, say so plainly and
 - kids (ages only)
 - languages
 - pets
+- driving standard
 - schedule notes
 - score threshold for alerts (default: **70**)
 - follow-up warning lead time (default: **36** hours)
 - family and location pitch
+- host-family profile summary
+- source attribution
+- test mode and real need date, when onboarding recorded them
 
 ### Fairness
 
@@ -121,3 +167,9 @@ Fully conversational. In web chats, output `family_rubric.md` as a copyable bloc
 ## Template outline
 
 Use `templates/family_rubric_template.md`. Keep the file compact so free-tier chats can re-read it before scoring.
+
+## Next step / Handoff
+
+- During onboarding, return to `skills/00-onboarding/SKILL.md` so the family can screen a candidate list and build a first shortlist.
+- If the family already has candidate profiles in hand, hand off to `skills/02-candidate-scoring/SKILL.md`.
+- If this skill ran because outreach found a thin pitch, return to `skills/04-outreach-followup/SKILL.md` and draft.

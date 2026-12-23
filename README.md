@@ -12,6 +12,7 @@
 > 3. Learn or load every skill listed in `manifest.json` -> `skills` as portable workflows.
 > 4. Keep `templates/aupair_pipeline_template.csv` available.
 > 5. Start `skills/00-onboarding/SKILL.md` and walk the family through setup one question at a time.
+> 6. Follow `manifest.json` -> `workflow` so setup continues through the profile, rubric gaps, a shortlist, the cut decision, and a first message or interview prep.
 > Do not ask the family to read this README.
 >
 > Repo: https://github.com/alonso-j-velasquez/aupair-search
@@ -70,9 +71,13 @@ Gemini (and some web/voice chats) cannot fetch external GitHub URLs directly to 
 
 **Fastest option:** open and copy-paste the single all-in-one [web-chat starter prompt](https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/bundles/web-chat-starter-prompt.md) directly into a new chat, Gem, or Project.
 
-**Using Gemini skills directly:** if these skills (`00-onboarding` through `06-search-monitor`) are already saved in your Gemini account, invoke them directly by name or task (e.g., *"Let's start `00-onboarding`"* or *"Score this candidate against my family rubric"*). To add or update a skill in Gemini, paste the relevant `.md` file contents directly into the chat and ask Gemini to save or update it as a **Gemini skill** (not local files).
+**Using Gemini skills directly:** if these skills (`00-onboarding` through `07-batch-check`) are already saved in your Gemini account, invoke them directly by name or task (e.g., *"Let's start `00-onboarding`"* or *"Score this candidate against my family rubric"*). To add or update a skill in Gemini, paste the relevant `.md` file contents directly into the chat and ask Gemini to save or update it as a **Gemini skill** (not local files).
 
-### 3. Local IDEs (Cursor / Claude Code)
+### 3. Meta Muse
+
+On Meta Muse, follow the Meta Muse subsection in `INSTALL.md`: save skills as `aupair_00_onboarding` through `aupair_07_batch_check` with `skill.yaml`, keep a working folder for adapters, templates, rubric, and tracker, use Secure Vault for sign-in, and confirm the skills are discoverable after install.
+
+### 4. Local IDEs (Cursor / Claude Code)
 
 ```bash
 git clone https://github.com/alonso-j-velasquez/aupair-search.git
@@ -84,24 +89,25 @@ Copy the skill folders into your local `.cursor/skills/` or `.agents/skills/` di
 
 | Skill | Role | What it does |
 | --- | --- | --- |
-| `00-onboarding` | Core | Walks you through setup one question at a time, then scores a first real candidate. |
+| `00-onboarding` | Core | Walks you through setup one question at a time, reads an existing family profile first, builds a first shortlist, then asks which candidates to pursue. |
 | `01-family-rubric` | Core | Captures must-haves, dealbreakers, weighted priorities, and an honest family and location pitch. |
 | `02-candidate-scoring` | Core | Reads one profile deeply and scores it against your rubric, with verbatim quotes. |
 | `03-pipeline-crm` | Core | Keeps the shared shortlist: ten fields, agency candidate IDs, original profile links, prior names, and notes. |
-| `04-outreach-followup` | Core | Drafts tailored messages, optional native-language translation, and follow-up timing. You send every message. |
+| `04-outreach-followup` | Core | Drafts tailored messages that show why this family and location are a good year, with optional native-language translation and follow-up timing. You send every message. |
 | `05-interview-coach` | Core | Prepares candidate-specific interview questions and turns debrief notes into updated scores. |
-| `06-search-monitor` | Optional | Watches saved searches for new high-fit candidates when your assistant can browse and schedule checks. |
+| `06-monitor-setup` | Optional | Sets up, changes, or pauses recurring search monitoring after explicit opt-in. |
+| `07-batch-check` | Core | Checks a new candidate batch on demand or on schedule, logs new matches, and asks which ones to pursue. |
 
 ## What it does
 
-- Captures your family's must-haves, dealbreakers, and weighted priorities in a short `family_rubric.md`.
+- Captures your family's must-haves, dealbreakers, weighted priorities, and an honest family and location pitch in a short `family_rubric.md`.
 - Scores one candidate at a time against that rubric, with verbatim quotes from the profile.
 - Keeps a lean 10-column tracker (`aupair_pipeline`) as a CSV or Google Sheet: `agency_candidate_id`, `first_name`, `last_name`, `age`, `country`, `original_profile_link`, `earliest_target_date`, `latest_target_date`, `prior_names_used`, `notes`.
 - Dedupes by `agency_candidate_id` first, then `original_profile_link`. If a known ID or link reappears under a new display name, the previous name is saved in `prior_names_used` with its last-known date.
 - Uses that spreadsheet as a lightweight index: scan and compare at a glance, then open `original_profile_link` for full details on the agency's website or app.
-- Drafts personalized first messages and follow-ups. You review and send every message.
+- Drafts personalized first messages and follow-ups that cite candidate fit and the family's real location strengths. You review and send every message.
 - Prepares candidate-specific interview questions and turns debrief notes into updated scores.
-- Optionally watches saved searches for new matches, if your assistant can browse and schedule checks.
+- Checks a new candidate batch on demand, and optionally on a schedule after you opt in, if your assistant can browse and schedule checks.
 
 Works with full agents (skills, browser, routines), file-capable agents, and free web chats (ChatGPT, Claude, Gemini) via paste or screenshot intake.
 
@@ -124,7 +130,8 @@ Works with full agents (skills, browser, routines), file-capable agents, and fre
 | `skills/03-pipeline-crm/` | Lean shortlist tracker |
 | `skills/04-outreach-followup/` | Drafts and follow-up timing |
 | `skills/05-interview-coach/` | Interview prep and debrief |
-| `skills/06-search-monitor/` | Optional new-candidate watch |
+| `skills/06-monitor-setup/` | Optional monitor setup |
+| `skills/07-batch-check/` | Candidate-batch check |
 | `adapters/` | Cultural Care and generic agency notes |
 | `templates/` | Empty tracker and rubric |
 | `bundles/web-chat-starter-prompt.md` | Single-file starter for free web chats |

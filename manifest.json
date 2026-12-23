@@ -8,12 +8,13 @@
   "web_chat_bundle": "bundles/web-chat-starter-prompt.md",
   "skills": [
     { "id": "00-onboarding",        "path": "skills/00-onboarding/SKILL.md",        "required": true,  "capabilities": [], "description": "Use when the family says \"let's start\", pastes the repo URL, or setup is incomplete. Do NOT use when scoring a pasted profile, comparing the shortlist, drafting outreach, or prepping an interview." },
-    { "id": "01-family-rubric",     "path": "skills/01-family-rubric/SKILL.md",     "required": true,  "capabilities": [], "description": "Use when capturing or changing must-haves, dealbreakers, weights, or the family pitch, including during onboarding. Do NOT use when scoring a candidate profile or updating shortlist rows." },
+    { "id": "01-family-rubric",     "path": "skills/01-family-rubric/SKILL.md",     "required": true,  "capabilities": [], "description": "Use when capturing or changing must-haves, dealbreakers, weights, or the family and location pitch, including during onboarding or when outreach finds a thin pitch. Do NOT use when scoring a candidate profile or updating shortlist rows." },
     { "id": "02-candidate-scoring", "path": "skills/02-candidate-scoring/SKILL.md", "required": true,  "capabilities": [], "description": "Use when the family pastes, screenshots, or opens a profile to evaluate, or asks to score or re-score one candidate. Do NOT use when comparing already-scored candidates, adding tracker rows, or drafting outreach." },
     { "id": "03-pipeline-crm",      "path": "skills/03-pipeline-crm/SKILL.md",      "required": true,  "capabilities": [], "description": "Use when comparing scored candidates, adding or updating shortlist rows, or showing who is waiting. Do NOT use when scoring a new profile from scratch or drafting a message to send." },
-    { "id": "04-outreach-followup", "path": "skills/04-outreach-followup/SKILL.md", "required": true,  "capabilities": [], "description": "Use when drafting a first message or reply, or checking 36-hour / 48-hour follow-ups. Do NOT use when scoring a profile or writing tracker identity fields." },
+    { "id": "04-outreach-followup", "path": "skills/04-outreach-followup/SKILL.md", "required": true,  "capabilities": [], "description": "Use when drafting a first message or reply, differentiating the family and location, translating outreach, proposing a live conversation, or checking 36-hour / 48-hour follow-ups. Do NOT use when scoring a profile or writing tracker identity fields." },
     { "id": "05-interview-coach",   "path": "skills/05-interview-coach/SKILL.md",   "required": true,  "capabilities": [], "description": "Use when prepping for an interview or debriefing after a call. Do NOT use when scoring a profile that has not been interviewed or drafting first outreach." },
-    { "id": "06-search-monitor",    "path": "skills/06-search-monitor/SKILL.md",    "required": false, "capabilities": ["browser", "routines"], "description": "Use when checking saved searches or scoring pasted search-result cards for new matches. Do NOT use when deeply scoring one full profile the family already opened." }
+    { "id": "06-monitor-setup",     "path": "skills/06-monitor-setup/SKILL.md",     "required": false, "capabilities": ["browser", "routines"], "description": "Use when setting up, changing, or pausing recurring search monitoring. Do NOT use when running a candidate-batch check right now or deeply scoring one pasted profile." },
+    { "id": "07-batch-check",       "path": "skills/07-batch-check/SKILL.md",       "required": true,  "capabilities": [], "description": "Use when checking a new candidate batch, manually or on a scheduled monitor run, against the saved rubric and tracker. Do NOT use when configuring or pausing the monitor schedule, or deeply scoring one standalone profile the family already opened." }
   ],
   "adapters": [
     { "id": "cultural-care",  "path": "adapters/cultural-care.md",  "default_for": ["Cultural Care"] },
@@ -25,5 +26,32 @@
   ],
   "bundles": [
     { "id": "web-chat-starter-prompt", "path": "bundles/web-chat-starter-prompt.md", "format": "markdown" }
-  ]
+  ],
+  "workflow": {
+    "sequence": [
+      "00-onboarding",
+      "01-family-rubric",
+      "02-candidate-scoring",
+      "03-pipeline-crm",
+      "04-outreach-followup",
+      "05-interview-coach"
+    ],
+    "optional_feed": {
+      "setup_skill": "06-monitor-setup",
+      "run_skill": "07-batch-check",
+      "when": "Final step of one-time onboarding, after the first shortlist and cut decision, and only after explicit opt-in.",
+      "loop": "07-batch-check screens new candidates against family_rubric.md, skips tracked agency_candidate_ids, flags renames, scores new matches, logs to aupair_pipeline, and alerts for the cut decision and DRAFT_ONLY outreach.",
+      "feeds": ["02-candidate-scoring", "03-pipeline-crm", "04-outreach-followup"]
+    },
+    "handoffs": {
+      "00-onboarding": "Run 01 from the host-family profile, screen a list, deep-score a batch with 02, log rows with 03, prompt the cut decision, carry chosen candidates into 04 and later 05, then offer optional 06-monitor-setup as the final setup step.",
+      "01-family-rubric": "Read the host-family profile first and ask only gaps. Return to 00 during onboarding, or go to 02 if candidate profiles are ready. If outreach found a thin pitch, return to 04 after saving.",
+      "02-candidate-scoring": "Write the row with 03. After a ranked shortlist, prompt the cut decision, then carry chosen candidates into 04. Use 05 if an interview is planned.",
+      "03-pipeline-crm": "Dedupe, write, and read back each row. After a shortlist batch, return ranked rows for the cut decision. New profiles still go through 02 first.",
+      "04-outreach-followup": "On a booked conversation, go to 05. On timeout, draft a light follow-up or move to the next high-fit candidate via 07 or 02 and 03.",
+      "05-interview-coach": "After debrief, update notes with 03. If the family continues, draft the next message with 04.",
+      "06-monitor-setup": "Create or update the routine whose run prompt invokes 07-batch-check. Never run setup questions during a scheduled check.",
+      "07-batch-check": "Score new matches with 02, log them with 03, alert for the cut decision, then offer DRAFT_ONLY outreach in 04. Never message automatically. Setup changes go back to 06-monitor-setup."
+    }
+  }
 }
