@@ -1,7 +1,0 @@
----
-description: Sync Au Pair Search project memory with Tess (Grok Bot)
-alwaysApply: true
----
-
-- At the start of every session, read the local Google Drive–synced file `00_project_memory.md` (in `Children/Au Pair - Nanny/aupair-search/00_project_memory.md`, Drive ID `1fV9zzvla28wtCbYFS0CEIsUAK_felcdZ`) before making architecture, spec, or product decisions.
-- Do not edit `00_project_memory.md` directly — Tess is the single writer. To push decisions, spec updates, or code milestones back to Grok Bot, run `/handoff`.
