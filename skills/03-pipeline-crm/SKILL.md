@@ -1,29 +1,30 @@
 ---
 name: 03-pipeline-crm
-description: Own the canonical 34-column aupair_pipeline CSV or Google Sheet. Add, update, dedupe by (agency, au_pair_id), track stages, preserve parent-edited columns, compare candidates, and export rows for web chats.
+description: Own the lean 8-column aupair_pipeline CSV or Google Sheet. Add, update, dedupe by original_profile_link or (first_name, last_name, country), preserve notes, compare candidates, and export rows for web chats.
 ---
 
 # 03 — Pipeline CRM
 
 ## Purpose
 
-Own the canonical `aupair_pipeline.csv` / Google Sheet: add, update, dedupe, stage tracking, parent votes and notes, comparisons, exports.
+Own the canonical `aupair_pipeline.csv` / Google Sheet as a lightweight index: a simple, scannable shortlist with notes. Add, update, dedupe, preserve family-written notes, compare candidates, and export rows.
+
+Families use the spreadsheet to orient themselves and compare candidates at a glance, then click `original_profile_link` to view full profile details on the agency's own website or app. This tool points back to the agency platform and leaves the full profile there.
 
 ## When to use
 
 - After scoring
 - "add to shortlist"
-- "move X to Interview 1"
 - "compare my top 3"
 - "show everyone we're waiting on"
 - "mark X as passed"
-- Parents report edits
+- Family reports edits
 
 ## Inputs
 
 - Current tracker
 - Rows from scoring
-- Parent instructions
+- Family instructions
 
 ## Outputs
 
@@ -34,89 +35,68 @@ Own the canonical `aupair_pipeline.csv` / Google Sheet: add, update, dedupe, sta
 
 - Read `family_rubric.md` and the current tracker before acting.
 - Re-read the tracker immediately before every write.
-- Every candidate is keyed by `(agency, au_pair_id)`.
+- Dedupe by `original_profile_link`, or by `(first_name, last_name, country)` when no link is available.
 - Never invent facts; mark unknowns as `Unknown`.
-- Dates are ISO 8601 (`YYYY-MM-DD`); timestamps are ISO 8601 with offset.
+- Dates are ISO 8601 (`YYYY-MM-DD`).
+- Keep `notes` preserved or appended-to. Never overwrite family-written notes on update.
 
-## Canonical schema (34 columns, exact order)
+## Canonical schema (8 columns, exact order)
 
 ```
-agency,au_pair_id,first_name,age,home_country,current_location,earliest_arrival,latest_arrival,stage,overall_score,must_have_pass,dealbreaker_flags,english_level,other_languages,driving_experience,driving_frequency,licensed_since,comfortable_ages,swimming,lived_away_from_home,references_summary,top_green_flags,top_red_flags,evidence_quotes,parent_a_vote,parent_b_vote,shared_notes,au_pair_last_seen,au_pair_timezone,last_contacted_at,next_followup_due,end_or_pass_reason,profile_captured_at,profile_url_or_ref
+first_name,last_name,age,country,original_profile_link,earliest_target_date,latest_target_date,notes
 ```
 
 - One row per candidate.
 - UTF-8, comma-separated, RFC 4180 quoting.
-- Multi-value cells use `; ` as separator.
 - Unknown values: `Unknown`. Not applicable / not captured: blank.
 - Header row must never be renamed or reordered.
-- Parents may add extra columns to the right; preserve them.
+- Do not add extra tracker columns. Anything beyond these eight fields goes in `notes` or stays in chat.
 
 ### Column notes
 
 | Column | Notes |
 | --- | --- |
-| `agency` | Part of the canonical key. Examples: `Cultural Care`, `Au Pair in America`, `Other`. |
-| `au_pair_id` | Canonical key within an agency. Keep leading zeros. Plain text in Sheets. |
-| `stage` | Parent-owned. See stages below. |
-| `overall_score` | Integer 0–100 from scoring. |
-| `must_have_pass` | `Yes` \| `Partial` \| `No` |
-| `dealbreaker_flags` | `; `-separated ids/short labels; blank if none. |
-| `parent_a_vote` / `parent_b_vote` | `Yes` \| `Maybe` \| `No` \| blank. Parent-owned. |
-| `shared_notes` | Parent-owned free text. |
-| `end_or_pass_reason` | Parent-owned. Required when moving to `Passed`. |
-| `profile_url_or_ref` | URL or reference such as `screenshots 2026-12-23`. |
+| `first_name` | Candidate's first name. |
+| `last_name` | Candidate's last name. Leave blank if the agency hides last names. |
+| `age` | Candidate's age. |
+| `country` | Candidate's home country. |
+| `original_profile_link` | Link to the agency profile where the host family can see all details. |
+| `earliest_target_date` | Earliest the au pair can come to the US / needs to find a match (`YYYY-MM-DD`). |
+| `latest_target_date` | Latest the au pair needs to find a match / come to the US (`YYYY-MM-DD`). |
+| `notes` | Free-text notes: score summary, green/red flags, follow-up reminders, interview takeaways, or anything the family wants to jot down. Preserve family-written notes on updates. |
 
 ## Deduplication
 
-1. Key = `(agency, au_pair_id)`, compared case-insensitively after trimming whitespace.
-2. If a row with the key exists, update it; never append a duplicate.
-3. If `au_pair_id` is missing, do not guess; ask the family, or add the row with `au_pair_id = UNKNOWN-<n>` and note it in `shared_notes` only with parent consent.
-4. Same person across two agencies = two rows (different keys); mention the possible duplicate in chat.
+1. If `original_profile_link` is present, that link is the key. Compare after trimming whitespace. Ignore trivial URL differences only when they clearly point to the same profile.
+2. If no link is available, key = `(first_name, last_name, country)`, compared case-insensitively after trimming whitespace. A blank `last_name` is allowed when the agency hides last names.
+3. If a matching row exists, update it; never append a duplicate.
+4. If neither a link nor enough name/country identity is available, ask the family. Do not guess.
 
-## Stages
+## Notes (preserve on update)
 
-`New` → `Shortlisted` → `Messaged` → `Interview 1` → `Interview 2` → `References` → `Finalist` → `Matched`
+`notes` is family-owned free text. On re-score, outreach, interview debrief, or refresh:
 
-`Passed` from any stage. Record `end_or_pass_reason` when moving to `Passed`.
+- Keep existing family-written notes.
+- Append new agent notes (score summary, flags, follow-up reminders, interview takeaways) rather than replacing the cell.
+- Never overwrite `notes` unless the family explicitly asks to rewrite them.
 
-Confirm stage changes to `Passed` or `Matched`. Never delete rows; use `Passed`.
-
-## Parent-owned columns (preserve on re-score)
-
-Never overwrite these unless a parent explicitly asks:
-
-- `stage`
-- `parent_a_vote`
-- `parent_b_vote`
-- `shared_notes`
-- `end_or_pass_reason`
-
-Agent-owned columns (scores, extracted facts, flags, quotes, capture time) may be refreshed. If a refreshed value contradicts a previous one, mention it in chat.
+Identity fields, dates, and the profile link may be refreshed when the source profile changes. If a refreshed value contradicts a previous one, mention it in chat.
 
 ## Safe-update rules
 
 1. Re-read the tracker immediately before writing.
-2. Preserve parent-owned columns on re-score or refresh.
+2. Preserve and append to `notes` on re-score or refresh.
 3. Never delete rows or columns; never rename headers.
-4. Never reorder rows silently; parents may sort freely, since identity is by key.
-5. For Google Sheets, keep values as plain text where leading zeros matter (`au_pair_id`).
-6. Respect parents' manual edits.
+4. Never reorder rows silently; the family may sort freely, since identity is by key.
+5. Respect the family's manual edits.
 
 ## Side-by-side comparison
 
-Markdown table in chat for 2–5 candidates:
-
-- key facts
-- must-have result
-- dealbreakers
-- overall score
-- top green/red flags
-- votes
-- stage
+Markdown table in chat for 2–5 candidates, using the eight tracker fields. If a score summary or flags live in `notes` or in the latest chat scorecard, include a short version in the comparison.
 
 ## CSV diff/export for free web chats
 
-Return the changed rows **with header** and say whether each is **new** or **updated**, plus the key `(agency, au_pair_id)`, so the user can paste into the right row.
+Return the changed rows **with header** and say whether each is **new** or **updated**, plus the key (`original_profile_link`, or `(first_name, last_name, country)`), so the user can paste into the right row.
 
 ## Free-tier / no-browser fallback
 
@@ -124,6 +104,6 @@ Ask the user to upload/paste the current CSV (or share the Sheet link if the cha
 
 ## Human-in-the-loop
 
-- Stage changes to `Passed` or `Matched` are confirmed.
-- Never delete rows.
+- Confirm before removing someone from active consideration; prefer a note over deleting the row.
+- Never delete rows unless the family asks.
 - Never commit real candidate data to the public repo.

@@ -20,15 +20,18 @@ Entry point after install. The family talks; you set everything up.
 
 - Read `family_rubric.md` and the current tracker before acting, if they exist.
 - Use the agency notes for field names and navigation (`adapters/cultural-care.md` or `adapters/generic-agency.md`).
-- Every candidate is keyed by `(agency, au_pair_id)`.
+- Dedupe candidates by `original_profile_link`, or by `(first_name, last_name, country)` when no link is available.
 - Never invent facts; mark unknowns as `Unknown`.
 - All outward actions need explicit parent approval.
 - Dates are ISO 8601 (`YYYY-MM-DD`); timestamps are ISO 8601 with offset.
 - Never ask for agency passwords. Never store credentials.
+- **The tool supports one agency at a time for now.** Many families search across multiple agencies. Multi-agency support is planned for a future version and is not currently in scope.
 
 ## Step 1: Agency and how you will read profiles
 
 Ask: **"Which au pair agency are you using?"** (Cultural Care or other.)
+
+Say clearly that this search uses **one agency at a time for now**. If they also look at other agencies, they can keep those searches separate; multi-agency support is planned later.
 
 - Cultural Care → use `adapters/cultural-care.md`.
 - Any other agency → use `adapters/generic-agency.md`.
@@ -49,16 +52,14 @@ Offer two options in plain words:
 - **"a Google Sheet you can open on your phone"** (recommended when Google is available)
 - **"a spreadsheet file (CSV)"**
 
-Create the tracker from `templates/aupair_pipeline_template.csv` (header row only), named `aupair_pipeline`.
+Create the tracker from `templates/aupair_pipeline_template.csv` (header row only), named `aupair_pipeline`. The tracker has eight columns: first name, last name, age, country, original profile link, earliest target date, latest target date, and notes. Explain that the spreadsheet is a lightweight index: the family scans and compares candidates there, then clicks the original profile link for full details on the agency's website or app.
 
-Ask who the two decision makers are. Use those names as Parent A and Parent B labels in votes. Store display names in the rubric, not in this public repo.
-
-Confirm both parents can access the tracker (share privately between them only). In a web chat, give exact paste/import steps:
+Confirm the family can access the tracker (share privately only with people they choose). In a web chat, give exact paste/import steps:
 
 1. Open Google Sheets (or Excel / Numbers).
 2. Create a blank sheet named `aupair_pipeline`.
 3. Paste the header row from the template into row 1.
-4. Share the sheet privately with the other parent.
+4. Share the sheet privately with anyone who should see it.
 
 ## Step 3: Family preferences
 
@@ -100,7 +101,6 @@ Store in the `family_rubric.md` footer:
 - adapter
 - intake mode
 - tracker type and location
-- Parent A/B labels
 - routine enabled (yes/no)
 - skipped steps
 - catalog version (`1.0.0`)

@@ -1,12 +1,12 @@
 # Cultural Care agency adapter (v1)
 
-Agency label for the tracker: `Cultural Care`
-
 Portal: `https://hostfamily.culturalcare.com/`
 
 Based on a live host-family portal audit on 2026-12-23, focused on search, shortlisting, and contacting.
 
 Use this adapter for field names, navigation, and contacting notes. Core scoring and tracker rules live in the skills.
+
+The tracker is a lean 8-column shortlist. Full profile details stay on the Cultural Care profile linked by `original_profile_link`.
 
 **Never store credentials** in the repo, CSV, prompts, or logs. The user signs in themselves, or the agent's platform vault fills the login.
 
@@ -44,34 +44,36 @@ Do not apply religion, national origin, or other sensitive filters as scoring cr
 ## 7.5 Shortlisting today
 
 - Only a flat **Favorites** bookmark (accessible from the profile page, not the list cards) and **Hide this au pair**.
-- No notes, custom tags, ratings, pipeline stages, side-by-side comparison, or export. The CSV/Sheet pipeline fills that gap.
+- No notes, custom tags, ratings, pipeline stages, side-by-side comparison, or export. The lean CSV/Sheet shortlist fills that gap.
 - Never favorite or hide a candidate without explicit parent approval for that specific action.
 
 ## 7.6 Profile extraction map (`#/ap-profile-detail`)
 
-| Profile area | Fields / sections | Maps to CSV |
+| Profile area | Fields / sections | Maps to tracker |
 | --- | --- | --- |
-| Left column (structured facts) | Au pair ID (copyable), driving license date and driving frequency, languages, swimming, education, diet/allergies, and other basics (age, country, location, arrival) | `au_pair_id`, `licensed_since`, `driving_frequency`, `other_languages`, `swimming`, `age`, `home_country`, `current_location`, `earliest_arrival`, `latest_arrival` |
-| Main: `About` | Bio text | evidence quotes, flags |
-| Main: media | Intro video and photos | qualitative only (video not transcribed in v1 unless the agent can) |
-| Main: `Childcare experience` | Essay | `comfortable_ages`, evidence quotes |
-| Main: `Why do I want to be an au pair?` | Essay | evidence quotes, flags |
-| Main: `Interview with Cultural Care` | English level + `Read full interview` | `english_level`, evidence quotes |
-| Main: `NeuroColor results` | Personality chart + `Read full report` | personality-fit scoring, interview probes |
-| Main: `References` | Reference cards: type, hours, employer, text + `Read more` | `references_summary`, evidence quotes |
+| Left column (structured facts) | First name, last name if shown, age, home country, arrival window, profile URL | `first_name`, `last_name`, `age`, `country`, `original_profile_link`, `earliest_target_date`, `latest_target_date` |
+| Main: `About` | Bio text | scoring in chat; short takeaways may go in `notes` |
+| Main: media | Intro video and photos | qualitative only (video not transcribed in v1 unless the agent can); stay on the agency profile |
+| Main: `Childcare experience` | Essay | scoring in chat; short takeaways may go in `notes` |
+| Main: `Why do I want to be an au pair?` | Essay | scoring in chat; short takeaways may go in `notes` |
+| Main: `Interview with Cultural Care` | English level + `Read full interview` | scoring in chat; short takeaways may go in `notes` |
+| Main: `NeuroColor results` | Personality chart + `Read full report` | personality-fit scoring and interview probes in chat |
+| Main: `References` | Reference cards: type, hours, employer, text + `Read more` | scoring in chat; short takeaways may go in `notes` |
 
 - Always expand `Read full interview`, `Read full report`, and `Read more` on references to get the full text.
+- Leave `last_name` blank if Cultural Care hides last names.
+- Driving, languages, swimming, current location, au pair ID, and other profile facts stay on the agency profile. Use them for scoring in chat. Do not copy the full profile into the tracker.
 - **Side effect:** opening a profile calls `matching/viewed` (marks it as viewed on the account). Mention this once during onboarding. The search monitor scores from list cards first and opens profiles only as the family configured.
 
 ## 7.7 Chat and Archive mechanics (`#/home`, `#/archived-chats`)
 
 - Plain text + attachment messaging; shows `Last seen` and the au pair's local time; video/phone call icons; system match-request events.
 - Banner encouraging families to move to WhatsApp/iMessage.
-- Chats frequently end for: *Unresponsive 48+ hours*, *Arrival date*, *Close to decision with another host family* (structured end reasons; record in `end_or_pass_reason`).
+- Chats frequently end for: *Unresponsive 48+ hours*, *Arrival date*, *Close to decision with another host family*. If the family wants that recorded, append it to `notes`.
 - No native message templates, follow-up reminders, notes, or interview scheduler.
 - The Chat `⋮` menu was not inspected in the audit. Do not assume its actions.
 
-Follow-up default: warn at **36 hours** since the last message awaiting reply, before the 48-hour unresponsive cutoff.
+Follow-up default: warn at **36 hours** since the last message awaiting reply, before the 48-hour unresponsive cutoff. Persist a reminder in `notes` when useful.
 
 ## 7.8 Dual intake modes
 
@@ -82,7 +84,7 @@ Follow-up default: warn at **36 hours** since the last message awaiting reply, b
 3. Enable accessibility per page. If **Au pairs** blanks, reload.
 4. Read list cards and profiles. Expand full sections.
 5. Read chat state (`Last seen`, local time, last messages) when tracking follow-ups.
-6. Write results to the tracker.
+6. Write the 8-column shortlist row. Keep full details on the original profile.
 7. Stay read-only unless the parent approves a specific action (message, favorite, hide, match request, end chat, gating prompt, account settings).
 
 If the family is Matched, do not answer the "what you're looking for" prompt without asking.
@@ -93,7 +95,7 @@ For free-tier users and any agent without a signed-in browser:
 
 1. Family copies profile text, takes screenshots section by section, or uses print-to-PDF.
 2. Collect in this order, a few screenshots or pastes at a time:
-   - left-column facts (including au pair ID)
+   - left-column facts (including the profile link if they can copy it)
    - About
    - Childcare experience
    - Why do I want to be an au pair?
@@ -104,10 +106,10 @@ For free-tier users and any agent without a signed-in browser:
 4. Paste chat snippets for follow-up tracking (`Last seen`, local time, last messages).
 5. `Search by au pair ID` helps find a candidate again.
 
-Record `profile_url_or_ref` as the profile URL when known, otherwise a reference such as `screenshots YYYY-MM-DD`.
+Record `original_profile_link` as the profile URL when known. If no URL is available, leave the link blank and dedupe by `(first_name, last_name, country)`.
 
 ## Contacting notes
 
 - Drafts only. The parent sends.
-- After a confirmed send, update `last_contacted_at` and `next_followup_due`.
+- After a confirmed send, append a follow-up reminder to `notes`. Preserve family-written notes already in the cell.
 - If the family moves to WhatsApp/iMessage, ask them to report replies; the agency chat may no longer be the source of truth.

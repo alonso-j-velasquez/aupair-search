@@ -15,7 +15,13 @@
 
 Helper skills that any family can give to their AI assistant so the assistant can run an au pair search: capture what the family wants, screen candidate profiles with evidence, keep a shared shortlist, draft outreach, prepare interviews, and watch for new candidates.
 
-The conversation with your assistant is the interface. The shared record is a CSV or Google Sheet both parents can open on a phone.
+The conversation with your assistant is the interface. The shared record is a lean 8-column CSV or Google Sheet both parents can open on a phone.
+
+**The tool supports one agency at a time for now.** Many families search across multiple agencies. Multi-agency support is planned for a future version and is not currently in scope.
+
+## Spreadsheet as a lightweight index
+
+The CSV/spreadsheet is intentionally a lightweight index. Families use it to orient themselves and compare candidates at a glance, then click `original_profile_link` to view full profile details on the agency's own website or app. This tool points back to the agency platform and leaves the full profile there.
 
 ## One-sentence install
 
@@ -46,7 +52,7 @@ Finding an au pair is a shared, time-sensitive process. Candidates are weighing 
 | `00-onboarding` | Core | Walks you through setup one question at a time, then scores a first real candidate. |
 | `01-family-rubric` | Core | Captures must-haves, dealbreakers, weighted priorities, and an honest family and location pitch. |
 | `02-candidate-scoring` | Core | Reads one profile deeply and scores it against your rubric, with verbatim quotes. |
-| `03-pipeline-crm` | Core | Keeps the shared shortlist: stages, votes, notes, and side-by-side comparisons. |
+| `03-pipeline-crm` | Core | Keeps the shared shortlist: eight fields, original profile links, and notes. |
 | `04-outreach-followup` | Core | Drafts tailored messages, optional native-language translation, and follow-up timing. You send every message. |
 | `05-interview-coach` | Core | Prepares candidate-specific interview questions and turns debrief notes into updated scores. |
 | `06-search-monitor` | Optional | Watches saved searches for new high-fit candidates when your assistant can browse and schedule checks. |
@@ -55,7 +61,8 @@ Finding an au pair is a shared, time-sensitive process. Candidates are weighing 
 
 - Captures your family's must-haves, dealbreakers, and weighted priorities in a short `family_rubric.md`.
 - Scores one candidate at a time against that rubric, with verbatim quotes from the profile.
-- Keeps a 34-column tracker (`aupair_pipeline`) as a CSV or Google Sheet.
+- Keeps a lean 8-column tracker (`aupair_pipeline`) as a CSV or Google Sheet: `first_name`, `last_name`, `age`, `country`, `original_profile_link`, `earliest_target_date`, `latest_target_date`, `notes`.
+- Uses that spreadsheet as a lightweight index: scan and compare at a glance, then open `original_profile_link` for full details on the agency's website or app.
 - Drafts personalized first messages and follow-ups. You review and send every message.
 - Prepares candidate-specific interview questions and turns debrief notes into updated scores.
 - Optionally watches saved searches for new matches, if your assistant can browse and schedule checks.
@@ -78,7 +85,7 @@ Works with full agents (skills, browser, routines), file-capable agents, and fre
 | `skills/00-onboarding/` | Conversational setup |
 | `skills/01-family-rubric/` | Family preferences |
 | `skills/02-candidate-scoring/` | Evidence-backed scoring |
-| `skills/03-pipeline-crm/` | Tracker, stages, comparisons |
+| `skills/03-pipeline-crm/` | Lean shortlist tracker |
 | `skills/04-outreach-followup/` | Drafts and follow-up timing |
 | `skills/05-interview-coach/` | Interview prep and debrief |
 | `skills/06-search-monitor/` | Optional new-candidate watch |

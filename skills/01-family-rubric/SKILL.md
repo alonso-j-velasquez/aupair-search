@@ -56,7 +56,7 @@ Requirements a candidate must meet (examples: arrival inside window, driving lic
 
 ### Dealbreakers (auto-flag)
 
-Conditions that flag a candidate regardless of score (examples: cannot drive at all if driving is essential, unwilling with pets, arrival outside window). Recorded later in `dealbreaker_flags`.
+Conditions that flag a candidate regardless of score (examples: cannot drive at all if driving is essential, unwilling with pets, arrival outside window). Recorded later in chat and in the candidate's `notes`.
 
 ### Weighted criteria (1–5 scale, totaling 100%)
 
@@ -80,7 +80,6 @@ Help the family capture a short, honest pitch they can reuse in outreach: real n
 - languages
 - pets
 - schedule notes
-- Parent A/B labels
 - score threshold for alerts (default: **70**)
 - follow-up warning lead time (default: **36** hours)
 - family and location pitch
