@@ -20,7 +20,7 @@ Entry point after install. The family talks; you set everything up.
 
 - Read `family_rubric.md` and the current tracker before acting, if they exist.
 - Use the agency notes for field names and navigation (`adapters/cultural-care.md` or `adapters/generic-agency.md`).
-- Dedupe candidates by `original_profile_link`, or by `(first_name, last_name, country)` when no link is available.
+- Dedupe candidates by `agency_candidate_id` first, then by `original_profile_link`, and only as a last resort by `(first_name, last_name, country)`. Name-only matching can miss renames.
 - Never invent facts; mark unknowns as `Unknown`.
 - All outward actions need explicit parent approval.
 - Dates are ISO 8601 (`YYYY-MM-DD`); timestamps are ISO 8601 with offset.
@@ -52,7 +52,7 @@ Offer two options in plain words:
 - **"a Google Sheet you can open on your phone"** (recommended when Google is available)
 - **"a spreadsheet file (CSV)"**
 
-Create the tracker from `templates/aupair_pipeline_template.csv` (header row only), named `aupair_pipeline`. The tracker has eight columns: first name, last name, age, country, original profile link, earliest target date, latest target date, and notes. Explain that the spreadsheet is a lightweight index: the family scans and compares candidates there, then clicks the original profile link for full details on the agency's website or app.
+Create the tracker from `templates/aupair_pipeline_template.csv` (header row only), named `aupair_pipeline`. The tracker has ten columns: agency candidate ID, first name, last name, age, country, original profile link, earliest target date, latest target date, prior names used, and notes. Explain that the spreadsheet is a lightweight index: the family scans and compares candidates there, then clicks the original profile link for full details on the agency's website or app. Tracking follows the agency candidate ID so a renamed profile still matches the same row.
 
 Confirm the family can access the tracker (share privately only with people they choose). In a web chat, give exact paste/import steps:
 

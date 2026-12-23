@@ -19,7 +19,7 @@ Draft personalized outreach and track follow-ups so conversations don't die.
 ## Inputs
 
 - `family_rubric.md` and the current tracker
-- Candidate row from the 8-column tracker, plus the original profile when available
+- Candidate row from the 10-column tracker, plus the original profile when available
 - Evidence quotes from chat or from `notes`
 - Rubric, including `family_location_pitch` when present
 - Chat state if available (last seen, candidate local time, last messages)
@@ -36,10 +36,10 @@ Draft personalized outreach and track follow-ups so conversations don't die.
 
 - Read `family_rubric.md` and `aupair_pipeline.csv` (or the linked Google Sheet) first. If a needed field such as `followup_warning_hours` is missing, ask only for that field. Do not invent a default in this skill.
 - Use the agency adapter for contacting notes, messaging norms, cutoff timing, and any optional off-app handoff templates.
-- Dedupe by `original_profile_link`, or by `(first_name, last_name, country)` when no link is available.
+- Dedupe by `agency_candidate_id` first, then by `original_profile_link`, and only as a last resort by `(first_name, last_name, country)`.
 - Never invent facts or quotes.
 - Timestamps are ISO 8601 with offset.
-- Tracker writes use only the eight columns in `skills/03-pipeline-crm/SKILL.md`. Extra follow-up detail goes in `notes` or stays in chat.
+- Tracker writes use only the ten columns in `skills/03-pipeline-crm/SKILL.md`. Extra follow-up detail goes in `notes` or stays in chat.
 - After a confirmed send, write follow-up notes through `skills/03-pipeline-crm/SKILL.md`. That tracker write does not need a second confirmation.
 
 ## Workflow
@@ -60,7 +60,7 @@ Draft personalized outreach and track follow-ups so conversations don't die.
 
 ## Free-tier / no-browser fallback
 
-Parents paste the chat thread or describe it. Compute follow-up timing from what they report. Output drafts in chat. If a reminder should persist and Sheets/file tools are not connected, output the updated 8-column CSV row for paste-back.
+Parents paste the chat thread or describe it. Compute follow-up timing from what they report. Output drafts in chat. If a reminder should persist and Sheets/file tools are not connected, output the updated 10-column CSV row for paste-back.
 
 ## Follow-up list format
 

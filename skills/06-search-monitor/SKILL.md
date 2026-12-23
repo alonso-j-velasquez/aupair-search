@@ -20,28 +20,28 @@ If those capabilities are missing, do not refuse the task. Fall back to on-deman
 
 - `family_rubric.md` and the current tracker
 - Saved searches (use the active adapter's navigation notes)
-- Tracker rows, keyed by `original_profile_link` or `(first_name, last_name, country)`
+- Tracker rows, keyed by `agency_candidate_id`, then `original_profile_link`, then `(first_name, last_name, country)`
 - Rubric and threshold
 - Adapter navigation notes
 
 ## Outputs
 
 - Short digest of candidates that are newly added, newly active, or newly have high chat availability, **and** score at or above the threshold
-- New 8-column tracker rows when the family asks to add them
+- New 10-column tracker rows when the family asks to add them
 
 ## Common rules
 
 - Read `family_rubric.md` and `aupair_pipeline.csv` (or the linked Google Sheet) first. If `alert_score_threshold` is missing, ask only for that field. Do not invent a default in this skill.
 - Use the agency adapter for navigation and any view-guard notes.
-- Dedupe by `original_profile_link`, or by `(first_name, last_name, country)` when no link is available.
+- Dedupe by `agency_candidate_id` first, then by `original_profile_link`, and only as a last resort by `(first_name, last_name, country)`. Name-only matching can miss renames.
 - Never invent facts.
 - Read `alert_score_threshold` from the rubric.
 - Default check frequency: **twice daily**. Keep checks infrequent and respect agency site load.
-- New rows use only: `first_name,last_name,age,country,original_profile_link,earliest_target_date,latest_target_date,notes`. Put a short score summary in `notes`.
+- New rows use only: `agency_candidate_id,first_name,last_name,age,country,original_profile_link,earliest_target_date,latest_target_date,prior_names_used,notes`. Put a short score summary in `notes`.
 
 ## Workflow
 
-1. Diff results against existing tracker rows by `original_profile_link`, or by `(first_name, last_name, country)` when a card has no profile link.
+1. Diff results against existing tracker rows by `agency_candidate_id` when a card or URL exposes an ID, then by `original_profile_link`, and only as a last resort by `(first_name, last_name, country)` when a card has neither an ID nor a profile link. If a known ID or link reappears under a different display name, treat it as the same candidate, record the previous name in `prior_names_used`, and flag the rename.
 2. Surface only **newly added**, **newly active**, or **newly high "Most available chats"** candidates above the score threshold.
 3. Read-only on the agency site: never hide candidates, favorite, message, or change saved searches.
 4. **Card-first scoring:** follow the active adapter's view-guard notes. Score from list cards first when opening a profile has a side effect.
@@ -61,7 +61,7 @@ If those capabilities are missing, do not refuse the task. Fall back to on-deman
 ## Tool-boundary fallbacks
 
 - **Browser + routines available:** run the scheduled watch, read the tracker, and write agreed rows directly.
-- **Web or voice chat without live file, Sheets, browser, or routine tools:** do not refuse or claim this skill cannot run. Ask the family to paste search-result cards, score from those cards, and output copy-pasteable 8-column CSV rows for anyone they want to add.
+- **Web or voice chat without live file, Sheets, browser, or routine tools:** do not refuse or claim this skill cannot run. Ask the family to paste search-result cards, score from those cards, and output copy-pasteable 10-column CSV rows for anyone they want to add.
 
 ## Free-tier / no-browser fallback
 

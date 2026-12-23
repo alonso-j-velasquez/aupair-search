@@ -18,7 +18,7 @@ Prepare candidate-specific interviews and turn debriefs into updated tracker not
 ## Inputs
 
 - `family_rubric.md` and the current tracker
-- Candidate row from the 8-column tracker
+- Candidate row from the 10-column tracker
 - Original profile via `original_profile_link` when available
 - Evidence quotes, missing-info list, rubric
 - Post-call notes or transcript from parents
@@ -36,10 +36,10 @@ Prepare candidate-specific interviews and turn debriefs into updated tracker not
 
 - Read `family_rubric.md` and `aupair_pipeline.csv` (or the linked Google Sheet) first. If a needed field is missing, ask only for that field. Do not invent defaults.
 - Use the agency adapter for field names.
-- Dedupe by `original_profile_link`, or by `(first_name, last_name, country)` when no link is available.
+- Dedupe by `agency_candidate_id` first, then by `original_profile_link`, and only as a last resort by `(first_name, last_name, country)`.
 - Never invent facts; mark unknowns as `Unknown`.
 - Timestamps are ISO 8601 with offset.
-- Tracker writes use only the eight columns in `skills/03-pipeline-crm/SKILL.md`.
+- Tracker writes use only the ten columns in `skills/03-pipeline-crm/SKILL.md`.
 
 ## U.S. J-1 program sanity-check
 
@@ -100,4 +100,4 @@ When debriefing or prepping on voice (for example Gemini Live or a voice call), 
 
 ## Free-tier / no-browser fallback
 
-Fully conversational. Parents paste notes. If Sheets or file tools are not connected, output the updated 8-column CSV row for paste-back after the written debrief.
+Fully conversational. Parents paste notes. If Sheets or file tools are not connected, output the updated 10-column CSV row for paste-back after the written debrief.

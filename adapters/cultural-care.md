@@ -6,7 +6,7 @@ Based on a live host-family portal audit on 2026-12-23, focused on search, short
 
 Use this adapter for field names, navigation, and contacting notes. Core scoring and tracker rules live in the skills.
 
-The tracker is a lean 8-column shortlist. Full profile details stay on the Cultural Care profile linked by `original_profile_link`.
+The tracker is a lean 10-column shortlist. Full profile details stay on the Cultural Care profile linked by `original_profile_link`. Track identity by Cultural Care's unique candidate ID, because display names can change.
 
 **Never store credentials** in the repo, CSV, prompts, or logs. The user signs in themselves, or the agent's platform vault fills the login.
 
@@ -51,7 +51,7 @@ Do not apply religion, national origin, or other sensitive filters as scoring cr
 
 | Profile area | Fields / sections | Maps to tracker |
 | --- | --- | --- |
-| Left column (structured facts) | First name, last name if shown, age, home country, arrival window, profile URL | `first_name`, `last_name`, `age`, `country`, `original_profile_link`, `earliest_target_date`, `latest_target_date` |
+| Left column (structured facts) | Au pair / candidate ID, first name, last name if shown, age, home country, arrival window, profile URL | `agency_candidate_id`, `first_name`, `last_name`, `age`, `country`, `original_profile_link`, `earliest_target_date`, `latest_target_date` |
 | Main: `About` | Bio text | scoring in chat; short takeaways may go in `notes` |
 | Main: media | Intro video and photos | qualitative only (video not transcribed in v1 unless the agent can); stay on the agency profile |
 | Main: `Childcare experience` | Essay | scoring in chat; short takeaways may go in `notes` |
@@ -62,7 +62,9 @@ Do not apply religion, national origin, or other sensitive filters as scoring cr
 
 - Always expand `Read full interview`, `Read full report`, and `Read more` on references to get the full text.
 - Leave `last_name` blank if Cultural Care hides last names.
-- Driving, languages, swimming, current location, au pair ID, and other profile facts stay on the agency profile. Use them for scoring in chat. Do not copy the full profile into the tracker.
+- Driving, languages, swimming, current location, and other profile facts stay on the agency profile. Use them for scoring in chat. Do not copy the full profile into the tracker.
+- **Unique candidate ID:** grab Cultural Care's unique candidate ID from the profile URL `#/ap-profile-detail/...` when the ID is in that path, or from the profile page identifier / displayed au pair ID. Store it in `agency_candidate_id`. `Search by au pair ID` can recover the same profile later.
+- **Display-name changes:** Cultural Care candidates may change display names while keeping the same underlying profile/candidate ID. Match on `agency_candidate_id`. If the ID reappears under a different name, follow the rename rule in `skills/03-pipeline-crm/SKILL.md`.
 - **Side effect / view guard:** opening a full profile calls `matching/viewed` (marks it as viewed on the account) and can surface activity. Mention this once during onboarding. Score from list cards first. Open a full profile only as the family configured.
 
 ## Optional agency-specific profile signals
@@ -115,7 +117,7 @@ Keep the first agency-app message short. Offer the off-app contact and family pr
 3. Enable accessibility per page. If **Au pairs** blanks, reload.
 4. Read list cards and profiles. Expand full sections.
 5. Read chat state (`Last seen`, local time, last messages) when tracking follow-ups.
-6. Write the 8-column shortlist row. Keep full details on the original profile.
+6. Write the 10-column shortlist row, including `agency_candidate_id` when it can be grabbed. Keep full details on the original profile.
 7. Stay read-only unless the parent approves a specific action (message, favorite, hide, match request, end chat, gating prompt, account settings).
 
 If the family is Matched, do not answer the "what you're looking for" prompt without asking.
@@ -126,7 +128,7 @@ For free-tier users and any agent without a signed-in browser:
 
 1. Family copies profile text, takes screenshots section by section, or uses print-to-PDF.
 2. Collect in this order, a few screenshots or pastes at a time:
-   - left-column facts (including the profile link if they can copy it)
+   - left-column facts (including the au pair ID and profile link if they can copy them)
    - About
    - Childcare experience
    - Why do I want to be an au pair?
@@ -137,7 +139,7 @@ For free-tier users and any agent without a signed-in browser:
 4. Paste chat snippets for follow-up tracking (`Last seen`, local time, last messages).
 5. `Search by au pair ID` helps find a candidate again.
 
-Record `original_profile_link` as the profile URL when known. If no URL is available, leave the link blank and dedupe by `(first_name, last_name, country)`.
+Record `agency_candidate_id` when the au pair ID can be grabbed, and `original_profile_link` as the profile URL when known. If neither an ID nor a URL is available, leave those fields blank and dedupe by `(first_name, last_name, country)`. Name-only matching can miss renames.
 
 ## Contacting notes
 
