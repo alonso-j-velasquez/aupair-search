@@ -54,7 +54,8 @@ Graceful degradation (from the spec):
 | Persistence | Skill store + tracker file | Tracker file | Project/Gem instructions + tracker the user re-uploads or links |
 | Candidate intake | Path A: browser, user signs in | Path B: paste / screenshots / print-to-PDF | Path B |
 | Tracker write | Write CSV or Sheet directly; do not ask for confirmation on every row | Write CSV directly; do not ask for confirmation on every row | Print new/updated CSV rows for the user to paste; or edit Sheet if connected |
-| Search monitor (`06`) | Offered if browser + routines | On-demand paste of search-result cards | On-demand paste of search-result cards; output copy-pasteable CSV rows |
+| Monitor setup (`06`) | Offered if browser + routines, after explicit opt-in | Not offered | Not offered |
+| Batch check (`07`) | On demand or on schedule | On-demand paste of search-result cards | On-demand paste of search-result cards; output copy-pasteable CSV rows |
 | Follow-up reminders | Routine possible | On request in chat | On request in chat |
 
 ---
@@ -74,13 +75,13 @@ Some agents keep skills as folders. Others keep a **tool-based skill store** and
 5. Do not create a live `aupair_pipeline.csv` or `family_rubric.md` until onboarding asks for them.
 6. Go to **Section 5**.
 
-Install every skill, including optional `06-search-monitor`. Whether to *offer* the monitor is decided later from browser + routines, and only after explicit opt-in.
+Install every skill, including optional `06-monitor-setup` and core `07-batch-check`. Whether to *offer* scheduled monitoring is decided later from browser + routines, and only after explicit opt-in.
 
 ### Meta Muse
 
 Use this subsection when the agent is Meta Muse.
 
-1. Skill store format: save skills with `snake_case` names `aupair_00_onboarding` through `aupair_06_search_monitor`. Put a `skill.yaml` beside each `SKILL.md`, and move the repo frontmatter into `skill.yaml`.
+1. Skill store format: save skills with `snake_case` names `aupair_00_onboarding` through `aupair_07_batch_check`. Put a `skill.yaml` beside each `SKILL.md`, and move the repo frontmatter into `skill.yaml`.
 2. Keep a working folder for relative paths: `adapters/`, `templates/`, `family_rubric.md`, and the tracker. Add a locations note so those relative references resolve from the skill store.
 3. After install, verify discoverability with skill search and confirm to the family that the guides are available.
 4. Credentials go through Secure Vault or the secure sign-in card only. Never put a password in chat, the repo, the tracker, prompts, logs, or memory.
@@ -122,14 +123,15 @@ Speak in plain language. Do not say "skill", "manifest", or "adapter" unless ask
    - **Claude:** create a Project (Free allows a few) and paste or upload the starter prompt.
    - **Gemini:** create a Gem and paste the starter prompt.
    - If Projects/Gems are unavailable, paste the starter prompt into this chat and keep it for later chats.
-4. **Gemini skills:** if the family already has these skills (`00-onboarding` through `06-search-monitor`) saved in Gemini, they can invoke them by name or task. To add or update a skill, the family pastes the relevant `.md` file contents into the chat and asks Gemini to save or update it as a **Gemini skill** (not as local files). Individual skill files:
+4. **Gemini skills:** if the family already has these skills (`00-onboarding` through `07-batch-check`) saved in Gemini, they can invoke them by name or task. To add or update a skill, the family pastes the relevant `.md` file contents into the chat and asks Gemini to save or update it as a **Gemini skill** (not as local files). Individual skill files:
    - https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/skills/00-onboarding/SKILL.md
    - https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/skills/01-family-rubric/SKILL.md
    - https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/skills/02-candidate-scoring/SKILL.md
    - https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/skills/03-pipeline-crm/SKILL.md
    - https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/skills/04-outreach-followup/SKILL.md
    - https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/skills/05-interview-coach/SKILL.md
-   - https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/skills/06-search-monitor/SKILL.md
+   - https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/skills/06-monitor-setup/SKILL.md
+   - https://raw.githubusercontent.com/alonso-j-velasquez/aupair-search/main/skills/07-batch-check/SKILL.md
 5. Ask them to say **"let's start"** to begin onboarding.
 6. Explain in one line how they will save the tracker: paste the header (and later rows) into a private Google Sheet or a spreadsheet file.
 7. Go to **Section 5** using the starter prompt as the onboarding script.
@@ -153,9 +155,9 @@ After install, string the skills in this order:
 3. `02-candidate-scoring` — screen the list, then deep-score a sequential batch (default 5) with must-have and start-date gates above the fit score
 4. `03-pipeline-crm` — log each scored candidate, then read the rows back
 5. Prompt the cut decision, then carry chosen candidates into `04-outreach-followup` (English first, structured opener, location differentiation, draft only) and later `05-interview-coach`
-6. After the first shortlist and cut decision, offer optional `06-search-monitor` as the final step of one-time setup
+6. After the first shortlist and cut decision, offer optional `06-monitor-setup` as the final step of one-time setup
 
-`06-search-monitor` is the optional periodic re-run of the shortlist loop: screen new candidates against saved `family_rubric.md`, skip already-tracked `agency_candidate_id`s and flag renames, score new matches, log them to `aupair_pipeline`, and alert the family for the cut decision and `DRAFT_ONLY` outreach. Never message automatically. Offer it only after explicit opt-in naming schedule, threshold (70+), and alert channel, and never during a `TEST` run. Later loops reuse the same chain: score → log → cut → draft or interview. After each skill, name the next action.
+`06-monitor-setup` creates, updates, or pauses the scheduled routine. That routine's run prompt invokes `07-batch-check`. `07-batch-check` is the candidate-batch check used on demand or on schedule: screen new candidates against saved `family_rubric.md`, skip already-tracked `agency_candidate_id`s and flag renames, score new matches, log them to `aupair_pipeline`, and alert the family for the cut decision and `DRAFT_ONLY` outreach. Never message automatically. Offer scheduled setup only after explicit opt-in naming schedule, threshold (70+), and alert channel, and never during a `TEST` run. Later loops reuse the same chain: score → log → cut → draft or interview. After each skill, name the next action.
 
 ---
 

@@ -14,7 +14,7 @@ Read one candidate profile deeply and score it against the rubric with verbatim 
 - "score this candidate"
 - "what do you think of this candidate"
 - Onboarding Step 4
-- Search monitor hits
+- Batch-check hits
 - Re-score after a rubric change or new info (interview, references)
 
 ## Inputs

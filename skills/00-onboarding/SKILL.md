@@ -113,9 +113,9 @@ Only offer this if you actually support scheduled routines **and** browser acces
 
 > "Want me to re-run this shortlist check twice a day and tell you here about new matches at or above 70?"
 
-`skills/06-search-monitor/SKILL.md` is that periodic re-run: screen new candidates against the saved rubric, skip already-tracked IDs, flag renames, score new matches, log them, and alert the family for the next cut decision. Outreach stays draft-only.
+If they say yes, run `skills/06-monitor-setup/SKILL.md`. That skill creates the routine. Later scheduled runs invoke `skills/07-batch-check/SKILL.md`: screen new candidates against the saved rubric, skip already-tracked IDs, flag renames, score new matches, log them, and alert the family for the next cut decision. Outreach stays draft-only.
 
-Otherwise skip silently. Do not mention this step on free web chats or file-only agents without a browser.
+Otherwise skip silently. Do not mention this step on free web chats or file-only agents without a browser. They can still paste a new list later for an on-demand batch check.
 
 ## Onboarding completion record
 
@@ -146,4 +146,4 @@ Walk the family through this sequence without leaving a gap:
 2. `02-candidate-scoring` — screen the list, then deep-score a sequential batch (default 5)
 3. `03-pipeline-crm` — log each scored candidate on the shared tracker
 4. Prompt the cut decision, then carry chosen candidates into `04-outreach-followup` and later `05-interview-coach`
-5. After that first shortlist and cut decision, offer optional `06-search-monitor` as the periodic re-run of the same loop, and only after explicit opt-in
+5. After that first shortlist and cut decision, offer optional `06-monitor-setup` as the final setup step, and only after explicit opt-in. Scheduled runs and later on-demand list checks use `07-batch-check`.
